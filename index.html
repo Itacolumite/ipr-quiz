@@ -4570,6 +4570,12 @@ body.archive .main {
   padding-top: 8px;
   border-top: 1px dashed #93c5fd;
 }
+.rc-ref-ho {
+  margin-top: 4px;
+  padding-left: 10px;
+  border-left: 2px solid #93c5fd;
+  font-weight: 600;
+}
 
 /* Trap 4-choice popup modal overlay */
 .rc-mcq-backdrop {
@@ -10528,7 +10534,10 @@ document.addEventListener('keydown', function(e){
   var STORAGE_KEY = "bepatRecall.v1";
   var suppressChange = false; // true while merging remote data, so sync does not loop
   var LAW_ORDER = ["\uc0c1\ud45c\ubc95", "\ud2b9\ud5c8\ubc95", "\ub514\uc790\uc778\ubcf4\ud638\ubc95"];
-  var REF_RE = /\uc81c(\d+)\uc870(\uc758\d+)?/g;
+  var REF_RE = /\uc81c(\d+)\uc870(\uc758\d+)?(?:\s*\uc81c(\d+)\ud56d)?(?:\s*\uc81c(\d+)\ud638(?:\uc758(\d+))?)?/g;
+  var CIRCLED_NUMS = "\u2460\u2461\u2462\u2463\u2464\u2465\u2466\u2467\u2468\u2469\u246a\u246b\u246c\u246d\u246e\u246f\u2470\u2471\u2472\u2473";
+  var AMEND_NOTE_RE = /\s*(?:<[^>]+>|\[(?:\uc804\ubb38\uac1c\uc815|\ubcf8\uc870\uc2e0\uc124|\uc81c\ubaa9\uac1c\uc815|\uac1c\uc815|\uc2e0\uc124|\uc885\uc804|\uc2dc\ud589\uc77c)[^\]]*\])/g;
+  var HO_START_RE = /^\d+(?:\uc758\d+)?\./;
 
   var NUMBER_PAIRS = {
     "30\uc77c": "3\uac1c\uc6d4",
@@ -10568,6 +10577,7 @@ document.addEventListener('keydown', function(e){
   };
 
   var db = null;
+  var articleTextByLaw = {};
   var blankPoolByLaw = {};
   var cardById = {};
   var cardsByLawArt = {};
@@ -10782,6 +10792,28 @@ document.addEventListener('keydown', function(e){
       // fallback empty
     }
     db = parsed;
+    articleTextByLaw = {};
+    try {
+      var artEl = document.getElementById("article-data");
+      if (artEl && artEl.textContent) {
+        var artJson = JSON.parse(artEl.textContent);
+        if (artJson && typeof artJson === "object") {
+          LAW_ORDER.forEach(function (law) {
+            var rows = artJson[law];
+            if (!Array.isArray(rows)) return;
+            var map = {};
+            rows.forEach(function (row) {
+              if (Array.isArray(row) && row.length >= 3) {
+                map[String(row[0])] = { title: String(row[1] || ""), text: String(row[2] || "") };
+              }
+            });
+            articleTextByLaw[law] = map;
+          });
+        }
+      }
+    } catch (e) {
+      // fallback to card.refs gist
+    }
     cardById = {};
     cardsByLawArt = {};
     blankPoolByLaw = {};
@@ -11302,8 +11334,135 @@ document.addEventListener('keydown', function(e){
     }
   }
 
+  function makeRefKey(artNum, paraNum, hoNum) {
+    if (hoNum) return artNum + "|" + (paraNum || "") + "|" + hoNum;
+    if (paraNum) return artNum + "|" + paraNum;
+    return artNum;
+  }
+
+  function parseRefKey(refKey) {
+    var parts = String(refKey || "").split("|");
+    return {
+      artNum: parts[0] || "",
+      paraNum: parts[1] || "",
+      hoNum: parts[2] || ""
+    };
+  }
+
+  function formatRefLabel(artNum, paraNum, hoNum, title) {
+    var s = "\uc81c" + artNum + "\uc870";
+    if (paraNum) s += " \uc81c" + paraNum + "\ud56d";
+    if (hoNum) {
+      var hoParts = hoNum.split("\uc758");
+      s += " \uc81c" + hoParts[0] + "\ud638" + (hoParts[1] ? "\uc758" + hoParts[1] : "");
+    }
+    if (title) s += "(" + title + ")";
+    return s;
+  }
+
+  function clipText(str, maxLen) {
+    var s = String(str || "").trim();
+    return s.length > maxLen ? (s.slice(0, maxLen) + "\u2026") : s;
+  }
+
+  function getArticleLines(law, artNum) {
+    var lawMap = articleTextByLaw[law];
+    var entry = lawMap ? lawMap[String(artNum)] : null;
+    if (!entry || !entry.text) return null;
+    var lines = entry.text
+      .split("\n")
+      .map(function (ln) { return ln.replace(AMEND_NOTE_RE, "").trim(); })
+      .filter(function (ln) { return ln.length > 0; });
+    return { title: entry.title || "", lines: lines };
+  }
+
+  function extractHoBlock(blockLines, hoNum) {
+    var prefix = hoNum + ".";
+    var start = -1;
+    for (var i = 0; i < blockLines.length; i++) {
+      if (blockLines[i].indexOf(prefix) === 0) {
+        start = i;
+        break;
+      }
+    }
+    if (start < 0) return "";
+    var out = [blockLines[start]];
+    for (var j = start + 1; j < blockLines.length; j++) {
+      var ln = blockLines[j];
+      if (HO_START_RE.test(ln) || CIRCLED_NUMS.indexOf(ln.charAt(0)) >= 0) break;
+      out.push(ln);
+    }
+    return out.join(" ");
+  }
+
+  function resolveRefDisplay(card, refKey) {
+    var p = parseRefKey(refKey);
+    var fallback = (card.refs && card.refs[p.artNum]) ? card.refs[p.artNum] : null;
+    var artData = getArticleLines(card.law, p.artNum);
+    var title = (artData && artData.title) || (fallback && fallback.title) || "";
+    var label = formatRefLabel(p.artNum, p.paraNum, p.hoNum, title);
+    var body = "";
+
+    if (artData && artData.lines.length) {
+      var lines = artData.lines;
+      if (p.paraNum) {
+        var pIdxNum = Number(p.paraNum);
+        var marker = (pIdxNum >= 1 && pIdxNum <= CIRCLED_NUMS.length) ? CIRCLED_NUMS.charAt(pIdxNum - 1) : "";
+        var start = -1;
+        if (marker) {
+          for (var i = 0; i < lines.length; i++) {
+            if (lines[i].charAt(0) === marker) {
+              start = i;
+              break;
+            }
+          }
+        }
+        var paraLines = [];
+        if (start >= 0) {
+          paraLines.push(lines[start]);
+          for (var j = start + 1; j < lines.length; j++) {
+            if (CIRCLED_NUMS.indexOf(lines[j].charAt(0)) >= 0) break;
+            paraLines.push(lines[j]);
+          }
+        } else if (pIdxNum === 1 && CIRCLED_NUMS.indexOf(lines[0].charAt(0)) < 0) {
+          paraLines = lines.slice();
+        }
+
+        if (paraLines.length) {
+          if (p.hoNum) {
+            var hoTxt = extractHoBlock(paraLines, p.hoNum);
+            if (hoTxt) {
+              body = clipText(paraLines[0], 130) + "\n" + clipText(hoTxt, 260);
+            } else {
+              body = clipText(paraLines[0], 280);
+            }
+          } else {
+            body = clipText(paraLines[0], 280);
+          }
+        }
+      } else if (p.hoNum) {
+        var directHo = extractHoBlock(lines, p.hoNum);
+        if (directHo) {
+          var intro = HO_START_RE.test(lines[0]) ? "" : (clipText(lines[0], 110) + "\n");
+          body = intro + clipText(directHo, 260);
+        }
+      }
+
+      if (!body) {
+        body = clipText(lines[0], 200);
+      }
+    }
+
+    if (!body && fallback) {
+      body = fallback.gist || "";
+    }
+    if (!title && !body) return null;
+    return { label: label, title: title, body: body };
+  }
+
   function renderTextWithRefs(text, card) {
     var refs = card.refs || {};
+    var lawMap = articleTextByLaw[card.law] || {};
     var out = "";
     var last = 0;
     REF_RE.lastIndex = 0;
@@ -11311,12 +11470,16 @@ document.addEventListener('keydown', function(e){
     while ((m = REF_RE.exec(text)) !== null) {
       var idx = m.index;
       var num = m[1] + (m[2] || "");
+      var paraNum = m[3] || "";
+      var hoNum = m[4] ? (m[4] + (m[5] ? "\uc758" + m[5] : "")) : "";
       var prefix = text.slice(Math.max(0, idx - 3), idx);
       out += esc(text.slice(last, idx + m[0].length));
-      if (num !== String(card.article) && refs[num] && prefix.indexOf("\u300d") < 0) {
-        var isOpen = !!(cardRuntime && cardRuntime.openRefs[num]);
-        var label = isOpen ? ("? " + refs[num].title) : "?";
-        out += '<button type="button" class="rc-ref-chip' + (isOpen ? " open" : "") + '" data-rc-ref="' + esc(num) + '">' + esc(label) + "</button>";
+      var refInfo = refs[num] || lawMap[num];
+      if (num !== String(card.article) && refInfo && prefix.indexOf("\u300d") < 0) {
+        var refKey = makeRefKey(num, paraNum, hoNum);
+        var isOpen = !!(cardRuntime && cardRuntime.openRefs[refKey]);
+        var label = isOpen ? ("? " + (refInfo.title || "")) : "?";
+        out += '<button type="button" class="rc-ref-chip' + (isOpen ? " open" : "") + '" data-rc-ref="' + esc(refKey) + '">' + esc(label) + "</button>";
       }
       last = idx + m[0].length;
     }
@@ -11366,14 +11529,21 @@ document.addEventListener('keydown', function(e){
 
     // Open ref gists box
     var openRefKeys = Object.keys(cardRuntime.openRefs || {}).filter(function (k) { return cardRuntime.openRefs[k]; });
-    if (openRefKeys.length && card.refs) {
-      html += '<div class="rc-ref-box">';
-      openRefKeys.forEach(function (num) {
-        var info = card.refs[num];
+    if (openRefKeys.length) {
+      var refItemsHtml = "";
+      openRefKeys.forEach(function (refKey) {
+        var info = resolveRefDisplay(card, refKey);
         if (!info) return;
-        html += '<div class="rc-ref-item"><strong>\uc81c' + esc(num) + "\uc870(" + esc(info.title) + ")</strong> " + esc(info.gist) + "</div>";
+        var bodyParts = String(info.body || "").split("\n");
+        var bodyHtml = esc(bodyParts[0] || "");
+        if (bodyParts.length > 1) {
+          bodyHtml += '<div class="rc-ref-ho">' + esc(bodyParts.slice(1).join(" ")) + "</div>";
+        }
+        refItemsHtml += '<div class="rc-ref-item"><strong>' + esc(info.label) + "</strong> " + bodyHtml + "</div>";
       });
-      html += "</div>";
+      if (refItemsHtml) {
+        html += '<div class="rc-ref-box">' + refItemsHtml + "</div>";
+      }
     }
 
     // Active 4-choice popup modal for number|modal|subject blank

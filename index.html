@@ -7369,6 +7369,31 @@ if (sciState.tab === 'pdrill') {
 }
 
 var sciRetrying = {}; // in-memory retry tracking { [qid]: true }
+var sciWrongSnap = { subj: '', ids: null }; // 오답 노트 풀이 중 방금 맞힌 문항 즉시 이탈 방지 스냅샷
+function resetSciWrongSnap(){ sciWrongSnap.subj = ''; sciWrongSnap.ids = null; }
+function getSciWrongSnapshotQs(subj){
+  var sData = SCIENCE[subj] || { questions: [] };
+  var allQs = sData.questions || [];
+  var liveWrong = allQs.filter(function(q){
+    var rec = sciLog[q.id];
+    return (rec && !rec.correct) || sciRetrying[q.id];
+  });
+  var byId = {};
+  allQs.forEach(function(q){ byId[q.id] = q; });
+  var liveSet = {};
+  liveWrong.forEach(function(q){ liveSet[q.id] = true; });
+  var wrongQs;
+  if(sciWrongSnap.subj === subj && Array.isArray(sciWrongSnap.ids) && sciWrongSnap.ids.length){
+    wrongQs = sciWrongSnap.ids.map(function(id){ return byId[id]; }).filter(Boolean);
+  } else {
+    wrongQs = liveWrong.slice();
+    sciWrongSnap.subj = subj;
+    sciWrongSnap.ids = wrongQs.map(function(q){ return q.id; });
+  }
+  var staleCount = 0;
+  wrongQs.forEach(function(q){ if(!liveSet[q.id]) staleCount++; });
+  return { wrongQs: wrongQs, liveCount: liveWrong.length, staleCount: staleCount };
+}
 function sciKstDay(ts){ return new Date((ts || 0) + 9 * 3600e3).toISOString().slice(0, 10); }
 var sciTimerHandle = null;
 var sciAutoNextHandle = null;
@@ -7602,6 +7627,7 @@ var domainBtn = document.getElementById('domain-btn');
 if(domainBtn){
   domainBtn.addEventListener('click', function(){
     clearSciTimers();
+    resetSciWrongSnap();
     domainMode = 'science';
     saveJson(DOMAIN_KEY, domainMode);
     render();
@@ -7613,9 +7639,11 @@ var iprQuickBtn = document.getElementById('ipr-quick-btn');
 if(iprQuickBtn){
   iprQuickBtn.addEventListener('click', function(){
     clearSciTimers();
+    resetSciWrongSnap();
     domainMode = 'law';
     saveJson(DOMAIN_KEY, domainMode);
     if(mode === 'exam' && exam.law === '민법'){
+      if(typeof resetExamSnap === 'function') resetExamSnap();
       exam.law = '특허법';
       exam.round = null;
       exam.part = '';
@@ -7638,12 +7666,14 @@ var civilQuickBtn = document.getElementById('civil-quick-btn');
 if(civilQuickBtn){
   civilQuickBtn.addEventListener('click', function(){
     clearSciTimers();
+    resetSciWrongSnap();
     domainMode = 'law';
     saveJson(DOMAIN_KEY, domainMode);
     if(mode !== 'exam' && mode !== 'browse' && mode !== 'matrix' && mode !== 'cases'){
       mode = 'exam';
     }
     if(mode === 'exam'){
+      if(typeof resetExamSnap === 'function') resetExamSnap();
       delete exam.case;
       delete exam.matrixDrill;
       exam.law = '민법';
@@ -7673,6 +7703,7 @@ if(civilQuickBtn){
   if(btn){
     btn.addEventListener('click', function(){
       clearSciTimers();
+      resetSciWrongSnap();
       sciState.tab = t;
       saveJson(SCI_STATE_KEY, sciState);
       render();
@@ -7720,6 +7751,7 @@ function renderScienceTabs(){
   sciTabsEl.querySelectorAll('.tab').forEach(function(btn){
     btn.addEventListener('click', function(){
       clearSciTimers();
+      resetSciWrongSnap();
       var nextSubj = this.getAttribute('data-sci-subj');
       sciState.subj = nextSubj;
       if(nextSubj === SCI_DRILL_SUBJ && sciState.tab === 'concept'){
@@ -8368,8 +8400,9 @@ function bindSciCardEvents(container, subj, qs, isWrongTab){
       // List mode: replace card DOM in place
       var oldCard = document.getElementById('card-' + qid);
       if(oldCard){
+        var cardIdx = (qs || []).findIndex(function(it){ return it.id === qid; });
         var tmp = document.createElement('div');
-        tmp.innerHTML = renderSciQuestionCard(subj, q);
+        tmp.innerHTML = renderSciQuestionCard(subj, q, cardIdx >= 0 ? cardIdx : undefined, qs ? qs.length : 0);
         var newCard = tmp.firstElementChild;
         oldCard.parentNode.replaceChild(newCard, oldCard);
         bindSciCardEvents(newCard, subj, qs, isWrongTab);
@@ -8395,8 +8428,9 @@ function bindSciCardEvents(container, subj, qs, isWrongTab){
 
       var oldCard = document.getElementById('card-' + qid);
       if(oldCard){
+        var cardIdx2 = (qs || []).findIndex(function(it){ return it.id === qid; });
         var tmp = document.createElement('div');
-        tmp.innerHTML = renderSciQuestionCard(subj, q);
+        tmp.innerHTML = renderSciQuestionCard(subj, q, cardIdx2 >= 0 ? cardIdx2 : undefined, qs ? qs.length : 0);
         var newCard = tmp.firstElementChild;
         oldCard.parentNode.replaceChild(newCard, oldCard);
         bindSciCardEvents(newCard, subj, qs, isWrongTab);
@@ -8436,7 +8470,7 @@ document.addEventListener('keydown', function(e){
   var subj = sciState.subj;
   var isWrongTab = (sciState.tab === 'wrong');
   var qs = isWrongTab
-    ? ((SCIENCE[subj] && SCIENCE[subj].questions) || []).filter(function(q){ var r = sciLog[q.id]; return r && !r.correct; })
+    ? getSciWrongSnapshotQs(subj).wrongQs
     : getFilteredSciQuestions(subj);
   if(!qs.length) return;
 
@@ -8603,13 +8637,10 @@ function renderSciConcepts(){
 // ── 3. 오답 노트 (WRONG) ──
 function renderSciWrong(){
   var subj = sciState.subj;
-  var sData = SCIENCE[subj] || { questions: [] };
-  var allQs = sData.questions || [];
-
-  var wrongQs = allQs.filter(function(q){
-    var rec = sciLog[q.id];
-    return (rec && !rec.correct) || sciRetrying[q.id];
-  });
+  var snap = getSciWrongSnapshotQs(subj);
+  var wrongQs = snap.wrongQs;
+  var liveWrongCount = snap.liveCount;
+  var staleWrongCount = snap.staleCount;
 
   if(sciState.wrongIdx >= wrongQs.length) sciState.wrongIdx = Math.max(0, wrongQs.length - 1);
   if(sciState.wrongIdx < 0) sciState.wrongIdx = 0;
@@ -8620,6 +8651,9 @@ function renderSciWrong(){
   html += '    <span style="font-size:14.5px;font-weight:800">❌ ' + subj + ' 오답 노트: 총 <b>' + wrongQs.length + '</b>문항</span>';
   html += '  </div>';
   html += '  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">';
+  if(staleWrongCount > 0){
+    html += '    <button type="button" id="sci-refresh-wrong-btn" class="sci-btn-outline">↻ 목록 새로고침 (' + liveWrongCount + '건 남음)</button>';
+  }
   if(wrongQs.length > 0){
     html += '    <button type="button" id="sci-retry-all-wrong-btn" class="sci-btn-outline sci-btn-danger">⚡ 오답 전 문항 다시 풀기</button>';
   }
@@ -8654,6 +8688,15 @@ function renderSciWrong(){
   }
 
   area.innerHTML = html;
+
+  var refreshWrongBtn = document.getElementById('sci-refresh-wrong-btn');
+  if(refreshWrongBtn){
+    refreshWrongBtn.addEventListener('click', function(){
+      resetSciWrongSnap();
+      sciState.wrongIdx = 0;
+      render();
+    });
+  }
 
   var retryAllBtn = document.getElementById('sci-retry-all-wrong-btn');
   if(retryAllBtn){
@@ -13999,12 +14042,16 @@ function render(){
   document.body.classList.toggle('domain-law', domainMode === 'law');
 
   if(domainMode === 'science'){
+    if(typeof resetExamSnap === 'function') resetExamSnap();
     renderScienceMode();
     return;
   } else {
     if(typeof paintTabCounts === 'function') paintTabCounts();
   }
 
+    if(prevRecallMode==='exam'&&mode!=='exam'&&typeof resetExamSnap==='function'){
+      resetExamSnap();
+    }
     if(prevRecallMode==='recall'&&mode!=='recall'&&window.RecallMode&&window.RecallMode.unmount){
       window.RecallMode.unmount();
     }
@@ -16302,6 +16349,9 @@ function render(){
 
       invalidateQueues();
 
+      if(typeof resetExamSnap==='function') resetExamSnap();
+      if(typeof resetSciWrongSnap==='function') resetSciWrongSnap();
+
       updateDataSummary();
 
       render();
@@ -18005,6 +18055,16 @@ function render(){
 
   var currentExamList=[];
 
+  // 필터/모아보기(애매 정답·전체 오답·안 푼 것·틀린 것·즐겨찾기·메모·약점 공략) 중에는
+  // 방금 푼 문항이 목록에서 즉시 사라지거나 재정렬로 튀지 않도록 현재 세션 ID 순서를 고정한다.
+  var examSessionSnap = { baseKey: '', allIds: null, listKey: '', ids: null };
+  function resetExamSnap(){
+    examSessionSnap.baseKey = '';
+    examSessionSnap.allIds = null;
+    examSessionSnap.listKey = '';
+    examSessionSnap.ids = null;
+  }
+
   var exam=loadJson(EXAM_KEY,{law:'특허법',round:null,shown:20,filter:'all',pol:'',kind:'',viewMode:'single',idx:0,timer:false,autoNext:false});
 
   if(!exam.viewMode)exam.viewMode='single';
@@ -19175,6 +19235,8 @@ function render(){
     var db=OXDB[exam.law]||{},rounds=Object.keys(db.byRound||{}).map(Number).sort(function(a,b){return b-a;});
 
     if(exam.round!=='fav'&&exam.round!=='note'&&exam.round!=='wrong'&&exam.round!=='unsure'&&(exam.round===null||rounds.indexOf(exam.round)<0))exam.round=rounds[0]||null;
+    if((exam.round==='wrong'||exam.round==='unsure') && (exam.filter==='todo'||exam.filter==='wrong'||exam.filter==='unsure')) exam.filter='all';
+    if((exam.round==='fav'&&exam.filter==='fav') || (exam.round==='note'&&exam.filter==='note')) exam.filter='all';
 
     var totalFavCount=0, totalNoteCount=0, totalWrongCount=0, totalSureWrongCount=0, totalUnsureCount=0;
     // 오답·약점 목록 정렬 순서: 확신 오답 → 오답 → 애매 정답 → 미풀이 → 정답
@@ -19200,6 +19262,10 @@ function render(){
     }
 
     var all=[];
+    var byId={};
+    for(var rkAll in (db.byRound||{})){
+      (db.byRound[rkAll]||[]).forEach(function(q){ byId[q.i]=q; });
+    }
 
     if(exam.matrixDrill && exam.matrixDrill.qids && exam.matrixDrill.qids.length){
 
@@ -19271,21 +19337,35 @@ function render(){
 
     }
 
-    var done=all.filter(function(q){return oxLog[q.i];});
+    var normCase = exam.case ? exam.case.replace(/s+/g, '') : null;
+
+    var baseSnapKey = [
+      exam.law || '',
+      String(exam.round === null ? '' : exam.round),
+      normCase || '',
+      exam.matrixDrill ? (exam.matrixDrill.catTitle + '|' + exam.matrixDrill.drillType + '|' + (exam.matrixDrill.qids || []).length) : ''
+    ].join('::');
+
+    var snapAll = all;
+    if(examSessionSnap.baseKey === baseSnapKey && Array.isArray(examSessionSnap.allIds) && examSessionSnap.allIds.length){
+      snapAll = examSessionSnap.allIds.map(function(id){ return byId[id]; }).filter(Boolean);
+    }else{
+      examSessionSnap.baseKey = baseSnapKey;
+      examSessionSnap.allIds = all.map(function(q){ return q.i; });
+    }
+
+    var done=snapAll.filter(function(q){return oxLog[q.i];});
 
     var right=done.filter(function(q){return oxLog[q.i].pick===q.a;}).length;
 
     var wrong=done.length-right;
 
-    var favCount=all.filter(function(q){return bookmarks[q.i];}).length;
+    var favCount=snapAll.filter(function(q){return bookmarks[q.i];}).length;
 
-    var noteCount=all.filter(function(q){return hasNote(q.i);}).length;
+    var noteCount=snapAll.filter(function(q){return hasNote(q.i);}).length;
 
-    // 필터: 전체 / 아직 안 푼 것 / 틀린 것 / 즐겨찾기 / 메모
-
-    var normCase = exam.case ? exam.case.replace(/s+/g, '') : null;
-
-    var list=all.filter(function(q){
+    // 필터: 전체 / 아직 안 푼 것 / 틀린 것 / 애매 정답 / 즐겨찾기 / 메모
+    var liveList=all.filter(function(q){
 
       if(normCase){
 
@@ -19319,6 +19399,29 @@ function render(){
       return true;
 
     });
+
+    var listSnapKey = [
+      baseSnapKey,
+      exam.filter || 'all',
+      exam.part || '',
+      exam.pol || '',
+      exam.kind || ''
+    ].join('::');
+
+    var liveSet={};
+    liveList.forEach(function(q){ liveSet[q.i]=true; });
+
+    var list;
+    if(examSessionSnap.listKey === listSnapKey && Array.isArray(examSessionSnap.ids) && examSessionSnap.ids.length){
+      list = examSessionSnap.ids.map(function(id){ return byId[id]; }).filter(Boolean);
+    }else{
+      list = liveList.slice();
+      examSessionSnap.listKey = listSnapKey;
+      examSessionSnap.ids = list.map(function(q){ return q.i; });
+    }
+
+    var staleCount = 0;
+    list.forEach(function(q){ if(!liveSet[q.i]) staleCount++; });
 
     clearExamTimers();
 
@@ -19394,16 +19497,16 @@ function render(){
 
       +'</div>';
 
-    var filterOptions=[['all','전체 '+all.length]];
+    var filterOptions=[['all','전체 '+snapAll.length]];
 
     if(exam.round!=='wrong'&&exam.round!=='unsure'){
 
-      filterOptions.push(['todo','안 푼 것 '+(all.length-done.length)]);
+      filterOptions.push(['todo','안 푼 것 '+(snapAll.length-done.length)]);
 
       filterOptions.push(['wrong','틀린 것 '+wrong]);
 
-      var unsureInAll=all.filter(function(q){return oxState(oxLog[q.i],q)==='unsure';}).length;
-      if(unsureInAll) filterOptions.push(['unsure','애매 정답 '+unsureInAll]);
+      var unsureInAll=snapAll.filter(function(q){return oxState(oxLog[q.i],q)==='unsure';}).length;
+      if(unsureInAll || exam.filter==='unsure') filterOptions.push(['unsure','애매 정답 '+unsureInAll]);
 
     }
 
@@ -19445,7 +19548,7 @@ function render(){
 
     var pols=[],kinds=[],parts=[];
 
-    all.forEach(function(q){
+    snapAll.forEach(function(q){
 
       if(q.p&&pols.indexOf(q.p)<0)pols.push(q.p);
 
@@ -19680,6 +19783,16 @@ function render(){
 
 
 
+    var refreshFilterBtnHtml = staleCount > 0
+
+      ? '<button type="button" class="retry-toggle-btn" id="exam-refresh-filter" title="방금 푼/해제된 ' + staleCount + '건 제외">'
+
+        + '↻ 목록 새로고침 (' + liveList.length + '건 남음)'
+
+        + '</button>'
+
+      : '';
+
     html+='<div class="card">'
 
       + caseBanner
@@ -19698,7 +19811,9 @@ function render(){
 
       + '</div>'
 
-      + '<div style="display:flex;align-items:center;gap:6px">'
+      + '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">'
+
+      + refreshFilterBtnHtml
 
       + retryAllBtnHtml
 
@@ -19880,7 +19995,23 @@ function render(){
 
       }
 
+      if(e.target.closest('#exam-refresh-filter')){
+
+        resetExamSnap();
+
+        exam.idx = 0;
+
+        saveJson(EXAM_KEY, exam);
+
+        renderExam();
+
+        return;
+
+      }
+
       if(e.target.closest('#clear-matrix-drill')){
+
+        resetExamSnap();
 
         delete exam.matrixDrill;
 
@@ -19895,6 +20026,8 @@ function render(){
       }
 
       if(e.target.closest('#clear-case-filter') || e.target.closest('.exam-case-banner-clear')){
+
+        resetExamSnap();
 
         delete exam.case;
 
@@ -20060,6 +20193,8 @@ function render(){
 
       if(e.target.closest('#exam-go-solve')){
 
+        resetExamSnap();
+
         delete exam.case;
 
         delete exam.matrixDrill;
@@ -20086,19 +20221,19 @@ function render(){
 
       var lb=e.target.closest('[data-elaw]');
 
-      if(lb){delete exam.case; delete exam.matrixDrill; exam.law=lb.getAttribute('data-elaw');exam.round=null;exam.part='';exam.shown=20;exam.idx=0;saveJson(EXAM_KEY,exam);render();return;}
+      if(lb){resetExamSnap(); delete exam.case; delete exam.matrixDrill; exam.law=lb.getAttribute('data-elaw');exam.round=null;exam.part='';exam.shown=20;exam.idx=0;saveJson(EXAM_KEY,exam);render();return;}
 
       var ptb=e.target.closest('[data-epart]');
 
-      if(ptb){exam.part=ptb.getAttribute('data-epart');exam.shown=20;exam.idx=0;saveJson(EXAM_KEY,exam);render();return;}
+      if(ptb){resetExamSnap(); exam.part=ptb.getAttribute('data-epart');exam.shown=20;exam.idx=0;saveJson(EXAM_KEY,exam);render();return;}
 
       var pb=e.target.closest('[data-epol]');
 
-      if(pb){exam.pol=pb.getAttribute('data-epol');exam.shown=20;exam.idx=0;saveJson(EXAM_KEY,exam);render();return;}
+      if(pb){resetExamSnap(); exam.pol=pb.getAttribute('data-epol');exam.shown=20;exam.idx=0;saveJson(EXAM_KEY,exam);render();return;}
 
       var kb=e.target.closest('[data-ekind]');
 
-      if(kb){exam.kind=kb.getAttribute('data-ekind');exam.shown=20;exam.idx=0;saveJson(EXAM_KEY,exam);render();return;}
+      if(kb){resetExamSnap(); exam.kind=kb.getAttribute('data-ekind');exam.shown=20;exam.idx=0;saveJson(EXAM_KEY,exam);render();return;}
 
       var bmb=e.target.closest('[data-bm]');
 
@@ -20108,11 +20243,13 @@ function render(){
 
       var fb=e.target.closest('[data-efilter]');
 
-      if(fb){delete exam.case; exam.filter=fb.getAttribute('data-efilter');exam.shown=20;exam.idx=0;saveJson(EXAM_KEY,exam);render();return;}
+      if(fb){resetExamSnap(); delete exam.case; exam.filter=fb.getAttribute('data-efilter');exam.shown=20;exam.idx=0;saveJson(EXAM_KEY,exam);render();return;}
 
       var rb=e.target.closest('[data-eround]');
 
       if(rb){
+
+        resetExamSnap();
 
         delete exam.case;
 
@@ -20121,6 +20258,7 @@ function render(){
         var rVal=rb.getAttribute('data-eround');
 
         exam.round=(rVal==='fav'||rVal==='note'||rVal==='wrong'||rVal==='unsure')?rVal:Number(rVal);
+        if(exam.round==='fav'||exam.round==='note'||exam.round==='wrong'||exam.round==='unsure') exam.filter='all';
 
         exam.shown=20;
 
@@ -20801,6 +20939,8 @@ function render(){
 
         if(match && match.length){
 
+          if(typeof resetExamSnap==='function') resetExamSnap();
+
           mode = 'exam';
 
           exam.law = match[0].law;
@@ -20812,6 +20952,8 @@ function render(){
           exam.filter = 'all';
 
           exam.shown = 20;
+
+          exam.idx = 0;
 
           saveJson(EXAM_KEY, exam);
 
@@ -20980,6 +21122,8 @@ function render(){
 
     }
 
+    if(typeof resetExamSnap === 'function') resetExamSnap();
+
     (qids || []).forEach(function(id){
 
       examRetrying[id] = true;
@@ -21003,6 +21147,8 @@ function render(){
     exam.filter = 'all';
 
     exam.shown = 20;
+
+    exam.idx = 0;
 
     saveJson(EXAM_KEY, exam);
 
@@ -22980,6 +23126,8 @@ function render(){
 
             });
 
+            if(typeof resetExamSnap==='function') resetExamSnap();
+
             mode = 'exam';
 
             exam.law = targetLaw;
@@ -22993,6 +23141,8 @@ function render(){
             exam.filter = 'all';
 
             exam.shown = 20;
+
+            exam.idx = 0;
 
             var wldb = OXDB[targetLaw] || {};
 
@@ -23035,6 +23185,8 @@ function render(){
 
 
         if(e.target.closest('#today-exam-wrong')){
+
+          if(typeof resetExamSnap==='function') resetExamSnap();
 
           mode = 'exam';
 
@@ -23081,6 +23233,8 @@ function render(){
           exam.filter = 'all';
 
           exam.shown = 20;
+
+          exam.idx = 0;
 
           var wldb2 = OXDB[targetLaw2] || {};
 
@@ -23152,7 +23306,7 @@ function render(){
     render();
   });
 
-  document.getElementById('mode-exam').addEventListener('click',function(){mode='exam';render();});
+  document.getElementById('mode-exam').addEventListener('click',function(){if(typeof resetExamSnap==='function')resetExamSnap();mode='exam';render();});
 
   var mqModeBtn=document.getElementById('mode-quiz');
   if(mqModeBtn)mqModeBtn.addEventListener('click',function(){mode='quiz';render();});

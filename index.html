@@ -15181,7 +15181,7 @@ document.addEventListener('keydown', function(e){
       });
       html += "</select>";
       html += '<label class="sw-toggle-lbl"><input type="checkbox" id="sw-pair-toggle"' + (st.pairMode ? " checked" : "") + "> \ud83d\udd17 \ub300\uc870 \uc9dd \uc5f0\ub2ec\uc544</label>";
-      html += '<button type="button" class="sw-act-btn" id="sw-wshuffle">\ud83c\udfb2 \uac00\uc911\uce58 \uc154\ud50c (\ud83d\udd25\u00d72)</button>';
+      html += '<button type="button" class="sw-act-btn" id="sw-wshuffle">\ud83c\udfb2 \uac00\uc911\uce58 \uc154\ud50c (w\u00d73\u00b7\ud83d\udd25\u00d72)</button>';
       html += '<button type="button" class="sw-act-btn" id="sw-order-reset">\u21ba \uc21c\uc11c\ub300\ub85c</button>';
       html += "</div>";
 
@@ -19286,16 +19286,14 @@ function render(){
 
       var questionText = rawText.slice(splitIdx + 2).trim();
 
-      qBody = vwMemoHtml
-            + stemPromptHtml
+      qBody = stemPromptHtml
             + '<div class="ox-scenario"><div class="ox-scenario-title">📋 [사례 사실관계]</div>' + esc(scenarioText) + '</div>'
             + '<div class="omr-ox-q oxq"><b>' + formatOxBlockText(questionText, false) + '</b></div>'
             + figHtml;
 
     } else {
 
-      qBody = vwMemoHtml
-            + stemPromptHtml
+      qBody = stemPromptHtml
             + '<div class="omr-ox-q oxq">' + formatOxBlockText(rawText, false) + '</div>'
             + figHtml;
 
@@ -19405,6 +19403,8 @@ function render(){
         +retryNote
 
         +(q.e?'<div class="omr-ex oxexpl">'+renderExplain(q.e)+'</div>':'')
+
+        +vwMemoHtml
 
         +'<div class="oxstem">출처 — '+esc(String(q.s||'').split('[BOX]').join('').split('[/BOX]').join('').trim())+'</div>'
 

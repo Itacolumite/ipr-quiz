@@ -1482,27 +1482,83 @@ body.dark .today-task-check.checked{color:#34D399}
     padding: 0 !important;
   }
 
-  /* Hide Science elements in Law mode, hide Law elements in Science mode */
+  /* Hide Science/Civil elements in Law mode, hide Law elements in Science/Civil mode */
   #sci-hud-brand,
   #law-hud-brand,
+  #civil-modebar,
   #science-modebar,
   #science-tabs {
     display: none;
   }
 
-  body.domain-law.browse #law-hud-brand {
+  body.domain-law.browse #law-hud-brand,
+  body.domain-civil #law-hud-brand {
     display: inline-flex;
   }
-  body.domain-law.browse .hud {
+  body.domain-law.browse .hud,
+  body.domain-civil .hud {
     display: flex;
     justify-content: space-between;
     align-items: center;
+  }
+  body.domain-civil .hud {
+    background: #f0fdfa;
+    border-bottom-color: #99f6e4;
+  }
+  body.dark.domain-civil .hud {
+    background: #0d2424;
+    border-bottom-color: #115e59;
+  }
+  body.domain-civil #law-modebar,
+  body.domain-civil #science-modebar,
+  body.domain-civil #tabs,
+  body.domain-civil #science-tabs,
+  body.domain-civil #new-sel,
+  body.domain-civil #ch-sel,
+  body.domain-civil .meter,
+  body.domain-civil #score,
+  body.domain-civil #mnemonics-btn,
+  body.domain-civil #sci-hud-brand {
+    display: none !important;
+  }
+  body.domain-civil #civil-modebar {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 6px;
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 8px 16px;
+  }
+  body.domain-civil #civil-modebar .modebtn.active {
+    background: #0f766e;
+    border-color: #0f766e;
+    color: #fff;
+  }
+  body.dark.domain-civil #civil-modebar .modebtn.active {
+    background: #14b8a6;
+    border-color: #2dd4bf;
+    color: #042f2e;
+  }
+  @media (max-width: 680px) {
+    body.domain-civil #civil-modebar {
+      display: flex !important;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 6px 10px;
+    }
+    body.domain-civil #civil-modebar::-webkit-scrollbar { display: none; }
+    body.domain-civil #civil-modebar .modebtn {
+      flex: 0 0 auto;
+      padding: 8px 11px;
+    }
   }
   body.domain-law:not(.browse) .hud {
     grid-template-columns: auto auto 1fr auto auto;
   }
 
   body.domain-science #law-modebar,
+  body.domain-science #civil-modebar,
   body.domain-science #tabs,
   body.domain-science #new-sel,
   body.domain-science #ch-sel,
@@ -7243,6 +7299,7 @@ body.dark .ci-empty { background: #1e293b; border-color: #475569; color: #cbd5e1
 /* Global SRS Hub & Domain Home (body.domain-home) styles */
 
 body.domain-home #law-modebar,
+body.domain-home #civil-modebar,
 body.domain-home #science-modebar,
 body.domain-home #tabs,
 body.domain-home #science-tabs,
@@ -7707,22 +7764,575 @@ body.dark .srs-hub code {
   color: #c7d2fe;
 }
 
+/* Civil Law Concept & Requirements Module (window.CivilConcept) - prefix: cvc- */
+.cvc-wrap {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 6px 2px 96px;
+}
+
+.cvc-hero {
+  background: linear-gradient(135deg, #f0fdfa 0%, #ecfeff 100%);
+  border: 1px solid #99f6e4;
+  border-radius: 16px;
+  padding: 18px 16px;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 8px rgba(15, 118, 110, 0.06);
+}
+body.dark .cvc-hero {
+  background: linear-gradient(135deg, #0f2926 0%, #10252e 100%);
+  border-color: #115e59;
+}
+.cvc-hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+.cvc-hero-title {
+  font-size: 18px;
+  font-weight: 900;
+  color: #0f766e;
+  letter-spacing: -0.02em;
+}
+body.dark .cvc-hero-title { color: #5eead4; }
+.cvc-hero-stat {
+  font-size: 13px;
+  font-weight: 700;
+  color: #115e59;
+  margin-bottom: 12px;
+}
+body.dark .cvc-hero-stat { color: #99f6e4; }
+
+.cvc-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 10px;
+}
+@media (max-width: 480px) {
+  .cvc-quick-grid { grid-template-columns: 1fr; }
+}
+
+.cvc-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-radius: 11px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #1e293b;
+  font-size: 13.5px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
+  text-align: center;
+}
+.cvc-btn:hover { background: #f8fafc; border-color: #94a3b8; }
+.cvc-btn:active { transform: scale(0.985); }
+.cvc-btn:disabled { opacity: 0.48; cursor: not-allowed; }
+body.dark .cvc-btn {
+  background: #1e293b;
+  color: #f1f5f9;
+  border-color: #334155;
+}
+body.dark .cvc-btn:hover { background: #263449; }
+
+.cvc-btn-primary {
+  background: linear-gradient(135deg, #0f766e, #0d9488);
+  color: #ffffff;
+  border-color: #0f766e;
+  box-shadow: 0 2px 6px rgba(13, 148, 136, 0.25);
+}
+.cvc-btn-primary:hover { background: linear-gradient(135deg, #115e59, #0f766e); color: #fff; border-color: #115e59; }
+body.dark .cvc-btn-primary {
+  background: linear-gradient(135deg, #0d9488, #14b8a6);
+  color: #042f2e;
+  border-color: #2dd4bf;
+}
+
+.cvc-btn-req {
+  background: linear-gradient(135deg, #0369a1, #0284c7);
+  color: #ffffff;
+  border-color: #0369a1;
+  box-shadow: 0 2px 6px rgba(2, 132, 199, 0.22);
+}
+.cvc-btn-req:hover { background: linear-gradient(135deg, #075985, #0369a1); color: #fff; border-color: #075985; }
+body.dark .cvc-btn-req {
+  background: linear-gradient(135deg, #0284c7, #38bdf8);
+  color: #082f49;
+  border-color: #7dd3fc;
+}
+
+.cvc-btn-sm {
+  padding: 6px 10px;
+  font-size: 12.5px;
+  border-radius: 9px;
+}
+
+.cvc-sublinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.cvc-sublinks .cvc-btn {
+  flex: 1 1 auto;
+  font-size: 12.5px;
+  padding: 8px 10px;
+}
+
+.cvc-mode-seg {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin: 10px 0 6px;
+}
+.cvc-mode-btn {
+  padding: 8px 6px;
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.cvc-mode-btn.active {
+  background: #0f766e;
+  color: #ffffff;
+  border-color: #0f766e;
+}
+body.dark .cvc-mode-btn { background: #0f172a; color: #94a3b8; border-color: #334155; }
+body.dark .cvc-mode-btn.active { background: #14b8a6; color: #042f2e; border-color: #2dd4bf; }
+.cvc-mode-hint {
+  font-size: 12px;
+  color: #64748b;
+  margin-bottom: 10px;
+}
+body.dark .cvc-mode-hint { color: #94a3b8; }
+
+.cvc-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 16px;
+  margin-bottom: 14px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+body.dark .cvc-card {
+  background: #151c2c;
+  border-color: #263248;
+}
+
+.cvc-sec-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.cvc-sec-title {
+  font-size: 15px;
+  font-weight: 900;
+  color: #0f172a;
+}
+body.dark .cvc-sec-title { color: #f1f5f9; }
+.cvc-sec-badge {
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #ccfbf1;
+  color: #0f766e;
+}
+body.dark .cvc-sec-badge { background: #134e4a; color: #5eead4; }
+.cvc-sec-badge.req {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+body.dark .cvc-sec-badge.req { background: #0c4a6e; color: #7dd3fc; }
+
+.cvc-deck-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+@media (max-width: 520px) {
+  .cvc-deck-grid { grid-template-columns: 1fr; }
+}
+.cvc-deck-item {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+  padding: 11px 12px;
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease, transform 0.1s ease, background 0.15s ease;
+}
+.cvc-deck-item:hover {
+  border-color: #0d9488;
+  background: #f0fdfa;
+}
+.cvc-deck-item:active { transform: scale(0.99); }
+body.dark .cvc-deck-item {
+  background: #1a2438;
+  border-color: #2d3b55;
+}
+body.dark .cvc-deck-item:hover {
+  border-color: #2dd4bf;
+  background: #143038;
+}
+.cvc-deck-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+.cvc-deck-name {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #0f172a;
+}
+body.dark .cvc-deck-name { color: #f1f5f9; }
+.cvc-deck-cnt {
+  font-size: 12px;
+  font-weight: 800;
+  color: #0f766e;
+  white-space: nowrap;
+}
+body.dark .cvc-deck-cnt { color: #5eead4; }
+.cvc-deck-meta {
+  font-size: 11.5px;
+  color: #64748b;
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+body.dark .cvc-deck-meta { color: #94a3b8; }
+.cvc-bar {
+  height: 5px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+body.dark .cvc-bar { background: #334155; }
+.cvc-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #0f766e, #14b8a6);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+.cvc-bar-fill.req {
+  background: linear-gradient(90deg, #0369a1, #38bdf8);
+}
+
+/* Session view */
+.cvc-sess-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.cvc-sess-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: #334155;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body.dark .cvc-sess-title { color: #cbd5e1; }
+.cvc-sess-prog {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #0f766e;
+  white-space: nowrap;
+}
+body.dark .cvc-sess-prog { color: #5eead4; }
+
+.cvc-qcard {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 16px;
+  padding: 18px 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+}
+body.dark .cvc-qcard {
+  background: #151c2c;
+  border-color: #2d3b55;
+}
+.cvc-qhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.cvc-tags {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.cvc-pill {
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #334155;
+}
+.cvc-pill.ox { background: #ccfbf1; color: #0f766e; }
+.cvc-pill.recall { background: #e0f2fe; color: #0369a1; }
+.cvc-pill.wrong { background: #fee2e2; color: #b91c1c; }
+body.dark .cvc-pill { background: #1e293b; color: #cbd5e1; }
+body.dark .cvc-pill.ox { background: #134e4a; color: #5eead4; }
+body.dark .cvc-pill.recall { background: #0c4a6e; color: #7dd3fc; }
+body.dark .cvc-pill.wrong { background: #450a0a; color: #fca5a5; }
+
+.cvc-fav-btn {
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  border-radius: 9px;
+  padding: 4px 9px;
+  font-size: 14px;
+  cursor: pointer;
+}
+.cvc-fav-btn.on { background: #fef3c7; border-color: #f59e0b; }
+body.dark .cvc-fav-btn { background: #1e293b; border-color: #334155; }
+body.dark .cvc-fav-btn.on { background: #451a03; border-color: #d97706; }
+
+.cvc-stem {
+  font-size: 16.5px;
+  line-height: 1.72;
+  font-weight: 700;
+  color: #0f172a;
+  word-break: keep-all;
+  margin-bottom: 16px;
+}
+body.dark .cvc-stem { color: #f8fafc; }
+
+.cvc-ox-btns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.cvc-ox-btn {
+  padding: 15px 12px;
+  border-radius: 13px;
+  border: 2px solid #cbd5e1;
+  background: #f8fafc;
+  font-size: 20px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: transform 0.1s ease, border-color 0.15s ease, background 0.15s ease;
+}
+.cvc-ox-btn.o { color: #0f766e; }
+.cvc-ox-btn.x { color: #dc2626; }
+.cvc-ox-btn:hover { background: #ffffff; border-color: #0d9488; }
+.cvc-ox-btn.picked-ok { background: #dcfce7; border-color: #16a34a; color: #15803d; }
+.cvc-ox-btn.picked-bad { background: #fee2e2; border-color: #dc2626; color: #b91c1c; }
+.cvc-ox-btn.reveal-ans { border-color: #16a34a; box-shadow: 0 0 0 2px rgba(22, 163, 74, 0.18); }
+body.dark .cvc-ox-btn { background: #1e293b; border-color: #334155; }
+body.dark .cvc-ox-btn.o { color: #5eead4; }
+body.dark .cvc-ox-btn.x { color: #fca5a5; }
+body.dark .cvc-ox-btn.picked-ok { background: #052e16; border-color: #22c55e; color: #86efac; }
+body.dark .cvc-ox-btn.picked-bad { background: #450a0a; border-color: #ef4444; color: #fca5a5; }
+
+.cvc-verdict {
+  padding: 10px 13px;
+  border-radius: 11px;
+  font-size: 14px;
+  font-weight: 800;
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.cvc-verdict.ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+.cvc-verdict.bad { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+body.dark .cvc-verdict.ok { background: #052e16; color: #86efac; border-color: #166534; }
+body.dark .cvc-verdict.bad { background: #450a0a; color: #fca5a5; border-color: #991b1b; }
+
+.cvc-ans-box {
+  margin-top: 12px;
+  padding: 14px;
+  border-radius: 12px;
+  background: #f0fdfa;
+  border: 1px solid #99f6e4;
+  font-size: 14.5px;
+  line-height: 1.72;
+  color: #0f172a;
+  word-break: keep-all;
+}
+body.dark .cvc-ans-box {
+  background: #0d2b29;
+  border-color: #115e59;
+  color: #f1f5f9;
+}
+.cvc-ans-lbl {
+  font-size: 11.5px;
+  font-weight: 900;
+  color: #0f766e;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+body.dark .cvc-ans-lbl { color: #5eead4; }
+
+.cvc-explain {
+  margin-top: 10px;
+  padding: 13px 14px;
+  border-radius: 12px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  font-size: 13.8px;
+  line-height: 1.7;
+  color: #334155;
+  word-break: keep-all;
+}
+body.dark .cvc-explain {
+  background: #111827;
+  border-color: #263248;
+  color: #cbd5e1;
+}
+.cvc-exp-tag {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 900;
+  padding: 1px 7px;
+  border-radius: 6px;
+  margin-right: 4px;
+}
+.cvc-exp-tag.eff { background: #dbeafe; color: #1d4ed8; }
+.cvc-exp-tag.trap { background: #fef3c7; color: #b45309; }
+body.dark .cvc-exp-tag.eff { background: #1e3a8a; color: #93c5fd; }
+body.dark .cvc-exp-tag.trap { background: #451a03; color: #fcd34d; }
+
+.cvc-ref-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 6px;
+  margin-left: 3px;
+  border-radius: 999px;
+  border: 1px solid #14b8a6;
+  background: #f0fdfa;
+  color: #0f766e;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1.5;
+  cursor: pointer;
+  vertical-align: baseline;
+}
+.cvc-ref-chip.open {
+  background: #0f766e;
+  color: #ffffff;
+}
+body.dark .cvc-ref-chip { background: #134e4a; color: #5eead4; border-color: #2dd4bf; }
+body.dark .cvc-ref-chip.open { background: #2dd4bf; color: #042f2e; }
+
+.cvc-ref-box {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #ecfeff;
+  border: 1px solid #a5f3fc;
+  font-size: 12.8px;
+  line-height: 1.6;
+  color: #164e63;
+}
+body.dark .cvc-ref-box {
+  background: #083344;
+  border-color: #155e75;
+  color: #cffafe;
+}
+.cvc-ref-item + .cvc-ref-item {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed #67e8f9;
+}
+body.dark .cvc-ref-item + .cvc-ref-item { border-top-color: #155e75; }
+
+.cvc-grade-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+.cvc-grade-btn {
+  padding: 12px 8px;
+  border-radius: 11px;
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.cvc-grade-btn.again { border-color: #fca5a5; color: #b91c1c; background: #fef2f2; }
+.cvc-grade-btn.unsure { border-color: #fcd34d; color: #b45309; background: #fffbeb; }
+.cvc-grade-btn.good { border-color: #86efac; color: #15803d; background: #f0fdf4; }
+body.dark .cvc-grade-btn.again { background: #450a0a; border-color: #dc2626; color: #fca5a5; }
+body.dark .cvc-grade-btn.unsure { background: #451a03; border-color: #d97706; color: #fcd34d; }
+body.dark .cvc-grade-btn.good { background: #052e16; border-color: #16a34a; color: #86efac; }
+
+.cvc-next-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.cvc-list-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 0;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: 13px;
+}
+.cvc-list-row:last-child { border-bottom: 0; }
+body.dark .cvc-list-row { border-bottom-color: #1e293b; }
+.cvc-list-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 /* Responsive HUD brand and button layout fix (prevent overlap on <= 680px) */
 .law-hud-brand, .sci-hud-brand { overflow: hidden; }
 .law-hud-brand .sci-brand-title, .sci-hud-brand .sci-brand-title { overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 680px) {
   body.domain-law.browse .hud,
+  body.domain-civil .hud,
   body.domain-science .hud {
     flex-wrap: wrap !important;
     gap: 6px 10px !important;
     padding: 8px 12px !important;
   }
   body.domain-law.browse #law-hud-brand,
+  body.domain-civil #law-hud-brand,
   body.domain-science #sci-hud-brand {
     flex: 1 1 100%;
     max-width: 100%;
   }
   body.domain-law.browse .hud-btns,
+  body.domain-civil .hud-btns,
   body.domain-science .hud-btns {
     width: 100%;
     justify-content: space-between;
@@ -7802,7 +8412,7 @@ body.dark .srs-hub code {
 <script type="application/json" id="patent-mnemonics">[{"name":"보이기산","art":"1","desc":"특허법 제1조(목적): 발명 [보]호·장려, 그 [이]용 도모, [기]술 발전 촉진, [산]업발전 이바지"},{"name":"자기창고","art":"2","desc":"특허법 제2조제1호(발명): [자]연법칙 이용, [기]술적 사상의, [창]작으로서, [고]도한 것"},{"name":"생사양대수수청","art":"2","desc":"특허법 제2조제3호가목(물건실시): [생]산·[사]용·[양]도·[대]여·[수]출 또는 [수]입, 양도·대여의 [청]약(전시 포함)"},{"name":"사사청","art":"2","desc":"특허법 제2조제3호나목(방법실시): 그 방법의 [사]용, 그 방법의 [사]용을 [청]약하는 행위"},{"name":"나물.사양대수수청","art":"2","desc":"특허법 제2조제3호다목(제법실시): [나]목 외에 그 방법에 의하여 생산한 [물]건을 [사]용·[양]도·[대]여·[수]출·[수]입, [청]약"},{"name":"출존신청국거복특","art":"6","desc":"특허법 제6조(특별수권): [출]원 취하/포기, [존]속기간연장 취하, [신]청 취하, [청]구 취하, [국]내우선권 주장/취하, [거]절결정불복심판 청구, [복]대리인 선임, [특]허출원의 분할"},{"name":"출존신청국거","art":"11","desc":"특허법 제11조 암기 두문자 [출존신청국거]"},{"name":"거재","art":"17","desc":"특허법 제17조 암기 두문자 [거재]"},{"name":"사소2.기만1","art":"17","desc":"특허법 제17조 암기 두문자 [사소2.기만1]"},{"name":"행대방수","art":"46","desc":"특허법 제46조 암기 두문자 [행대방수]"},{"name":"출대발발","art":"42","desc":"특허법 제42조 암기 두문자 [출대발발]"},{"name":"발청명.필도.요","art":"42","desc":"특허법 제42조 암기 두문자 [발청명.필도.요]"},{"name":"구방기물결등","art":"42","desc":"특허법 제42조 암기 두문자 [구방기물결등]"},{"name":"심재","art":"61","desc":"특허법 제61조 암기 두문자 [심재]"},{"name":"배다단","art":"67","desc":"특허법 제67조 암기 두문자 [배다단]"},{"name":"공공반전","art":"29","desc":"특허법 제29조 암기 두문자 [공공반전]"},{"name":"무취포거확","art":"36","desc":"특허법 제36조 암기 두문자 [무취포거확]"},{"name":"공서양속.공중위생","art":"32","desc":"특허법 제32조 암기 두문자 [공서양속.공중위생]"},{"name":"감오불신","art":"47","desc":"특허법 제47조 암기 두문자 [감오불신]"},{"name":"보거특","art":"52","desc":"특허법 제52조 암기 두문자 [보거특]"},{"name":"확공조국","art":"52","desc":"특허법 제52조 암기 두문자 [확공조국]"},{"name":"출취표","art":"52","desc":"특허법 제52조 암기 두문자 [출취표]"},{"name":"신진선확","art":"54","desc":"특허법 제54조 암기 두문자 [신진선확]"},{"name":"출취국연","art":"54","desc":"특허법 제54조 암기 두문자 [출취국연]"},{"name":"분분변.무취포거확.등","art":"55","desc":"특허법 제55조 암기 두문자 [분분변.무취포거확.등]"},{"name":"신진선확.공물이.선디생독","art":"55","desc":"특허법 제55조 암기 두문자 [신진선확.공물이.선디생독]"},{"name":"무취포거확.등.우주취","art":"56","desc":"특허법 제56조 암기 두문자 [무취포거확.등.우주취]"},{"name":"간생자.공소","art":"65","desc":"특허법 제65조 암기 두문자 [간생자.공소]"},{"name":"무취포거확.취무","art":"65","desc":"특허법 제65조 암기 두문자 [무취포거확.취무]"},{"name":"생양대수수청","art":"127","desc":"특허법 제127조 암기 두문자 [생양대수수청]"},{"name":"청기내이","art":"90","desc":"특허법 제90조 암기 두문자 [청기내이]"},{"name":"정분분변.국결","art":"95","desc":"특허법 제95조 암기 두문자 [정분분변.국결]"},{"name":"기이","art":"95","desc":"특허법 제95조 암기 두문자 [기이]"},{"name":"특실디유.디상","art":"98","desc":"특허법 제98조 암기 두문자 [특실디유.디상]"},{"name":"사상일동","art":"100","desc":"특허법 제100조 암기 두문자 [사상일동]"},{"name":"동","art":"100","desc":"특허법 제100조 암기 두문자 [동]"},{"name":"전.등통","art":"105","desc":"특허법 제105조 암기 두문자 [전.등통]"},{"name":"불불공불수","art":"107","desc":"특허법 제107조 암기 두문자 [불불공불수]"},{"name":"자타.범기대","art":"140","desc":"특허법 제140조 암기 두문자 [자타.범기대]"},{"name":"당참거","art":"162","desc":"특허법 제162조 암기 두문자 [당참거]"},{"name":"감오불","art":"136","desc":"특허법 제136조 암기 두문자 [감오불]"},{"name":"출공결심등","art":"136","desc":"특허법 제136조 암기 두문자 [출공결심등]"},{"name":"신진선확.공공특","art":"183","desc":"특허법 제183조 암기 두문자 [신진선확.공공특]"},{"name":"국영일","art":"193","desc":"특허법 제193조 암기 두문자 [국영일]"},{"name":"출발청필도요","art":"193","desc":"특허법 제193조 암기 두문자 [출발청필도요]"},{"name":"인언발청표지성","art":"194","desc":"특허법 제194조 암기 두문자 [인언발청표지성]"},{"name":"행대방명요","art":"195","desc":"특허법 제195조 암기 두문자 [행대방명요]"},{"name":"발청도.최명도","art":"199","desc":"특허법 제199조 암기 두문자 [발청도.최명도]"},{"name":"발청도설요","art":"201","desc":"특허법 제201조 암기 두문자 [발청도설요]"},{"name":"발청도설","art":"201","desc":"특허법 제201조 암기 두문자 [발청도설]"},{"name":"번국수.기심","art":"208","desc":"특허법 제208조 암기 두문자 [번국수.기심]"},{"name":"번국수","art":"209","desc":"특허법 제209조 암기 두문자 [번국수]"},{"name":"번국수.면연","art":"210","desc":"특허법 제210조 암기 두문자 [번국수.면연]"},{"name":"침허거.외비","art":"230","desc":"특허법 제230조 암기 두문자 [침허거.외비]"},{"name":"알적가반무","art":"","desc":"특허를 받을 수 있는 권리의 이전: [알] 수 없는 자에 대한 이전 취급 및 요건"},{"name":"통공정신청거양불보","art":"","desc":"타인 발명 출원 시(제34조/제35조): [통]지, [공]지예외, [정]당권리자, [신]규성, [청]구, [거]절이유, [양]도, [불]복, [보]상금"},{"name":"전일명묵","art":"","desc":"대법원 판례: 지분이전 약정의 [전]부 또는 [일]부, [명]시적 또는 [묵]시적 인정 법리"},{"name":"불다인상","art":"","desc":"특허법 제29조제1항(공지): [불]특정 [다]수인에게 [인]식될 수 있는 [상]태"},{"name":"형신실독","art":"","desc":"특허법 제136조/제137조(정정요건): [형]식적 요건, [신]규사항 추가금지, [실]질적 확장·변경 금지, [독]립특허요건"},{"name":"각자대표.출존신청국거","art":"11","desc":"특허법 제11조(복수당사자): 각자대표 원칙, 공동수행 예외([출]원 취하/포기, [존]속기간연장 취하, [신]청 취하, [청]구 취하, [국]내우선권 주장/취하, [거]절결정불복심판 청구)"},{"name":"통반.목효달예.구객","art":"","desc":"대법원 2017후523(발명의 완성): [통]상의 기술자가 [반]복 실시할 수 있고, [목]적하는 기술적 [효]과의 [달]성 가능성을 [예]상할 수 있을 정도로 [구]체적, [객]관적 구성"},{"name":"청기출기발전.반발구실한","art":"","desc":"대법원 2017후523(발명 완성 판단방법): [청]구범위 [기]준, [출]원당시 [기]술수준 고려, [발]명의 설명 [전]체 고려, 반드시 [반]드시 [발]명의 설명 중 [구]체적 [실]시례에 [한]정되는 것은 아님"},{"name":"생사양대수수청양대","art":"127","desc":"특허권 침해(제127조 간주침해): 물건 전용품 [생]산·[사]용·[양]도·[대]여·[수]출·[수]입 또는 [청]약"}]</script>
 
 <script type="application/json" id="patent-bullets">[{"no":1,"page":3,"art":"","mnemonics":[],"snippet":"정리 < (1/11) >"},{"no":2,"page":3,"art":"","mnemonics":[],"snippet":"< (1/11) >"},{"no":3,"page":3,"art":"","mnemonics":[],"snippet":"(1/11) >"},{"no":4,"page":3,"art":"","mnemonics":[],"snippet":""},{"no":5,"page":3,"art":"","mnemonics":[],"snippet":"제조"},{"no":6,"page":3,"art":"","mnemonics":[],"snippet":"제조 < +"},{"no":7,"page":3,"art":"","mnemonics":[],"snippet":"제조 < + 5"},{"no":8,"page":3,"art":"","mnemonics":[],"snippet":"제조 < + 5 >"},{"no":9,"page":3,"art":"","mnemonics":[],"snippet":"제조 < + 5 > 令"},{"no":10,"page":3,"art":"","mnemonics":[],"snippet":"제조 < + 5 > 令"},{"no":11,"page":3,"art":"","mnemonics":[],"snippet":"제조 < + 5 > 令 원칙"},{"no":12,"page":3,"art":"","mnemonics":[],"snippet":"5 > 令 원칙 [ ] 예외 군 발명 출원 ["},{"no":13,"page":4,"art":"","mnemonics":[],"snippet":"정리 < (6/11) > 대발행보특 계출고업실 (@) 권출조서 (@) 심우 금단"},{"no":14,"page":4,"art":"","mnemonics":[],"snippet":". (@) (@) 경부타 계 계정심우취답부 . 우 취 (@) 답"},{"no":15,"page":4,"art":"","mnemonics":[],"snippet":"중허양화추회역 . (@) 추 침사민형기 유보업실정효남 . 서 서처압증권 권 ("},{"no":16,"page":4,"art":"","mnemonics":[],"snippet":"실양크화보 화⋅ ⋅ 경부타 계 계항무신중포답소부 . 중 포 (@) 답"},{"no":17,"page":5,"art":"2","mnemonics":["자기창고"],"snippet":"- 5 - 2.1.1 발명의 성립성 자기창고 자 기 창 고 통반목효달예구객"},{"no":18,"page":5,"art":"","mnemonics":[],"snippet":"기 창 고 통반목효달예구객 . . 통 반 목 효"},{"no":19,"page":6,"art":"2","mnemonics":[],"snippet":"- 6 - 2.1.2 미완성 발명의 법적 취급 @ 통경용기파 통 경 용 기"},{"no":20,"page":6,"art":"2","mnemonics":[],"snippet":"미완성 발명의 법적 취급 @ 통경용기파 통 경 용 기 파"},{"no":21,"page":6,"art":"","mnemonics":[],"snippet":"용 기 파"},{"no":22,"page":7,"art":"33","mnemonics":[],"snippet":"- 7 - 2.2.1 특허를 받을 수 있는 권리 (@) 2.2.2 발명자 적격 2.2.3 특허를 받을 수 있는 권리의 이전"},{"no":23,"page":7,"art":"33","mnemonics":[],"snippet":"2.2.1 특허를 받을 수 있는 권리 (@) 2.2.2 발명자 적격 2.2.3 특허를 받을 수 있는 권리의 이전"},{"no":24,"page":7,"art":"33","mnemonics":["알적가반무"],"snippet":"(@) 2.2.2 발명자 적격 2.2.3 특허를 받을 수 있는 권리의 이전 알적가반무 원칙 ["},{"no":25,"page":7,"art":"33","mnemonics":["알적가반무"],"snippet":"2.2.3 특허를 받을 수 있는 권리의 이전 알적가반무 원칙 [ ] 예외 ["},{"no":26,"page":7,"art":"33","mnemonics":["알적가반무"],"snippet":"2.2.3 특허를 받을 수 있는 권리의 이전 알적가반무 원칙 [ ] 예외 [ ]"},{"no":27,"page":7,"art":"","mnemonics":[],"snippet":"가 반 무"},{"no":28,"page":7,"art":"","mnemonics":[],"snippet":"반 무"},{"no":29,"page":8,"art":"33","mnemonics":[],"snippet":"- 8 - 2.2.4 특허를 받을 수 있는 권리의 공유 성반아범민공규준 . 성 반 아 범"},{"no":30,"page":8,"art":"33","mnemonics":[],"snippet":"2.2.4 특허를 받을 수 있는 권리의 공유 성반아범민공규준 . 성 반 아 범 민"},{"no":31,"page":8,"art":"","mnemonics":[],"snippet":"공 규 준 (@)"},{"no":32,"page":9,"art":"","mnemonics":[],"snippet":"- 9 - 2.3.1 타인의 발명을 보고 출원한 경우 기 사 창 실 기 @"},{"no":33,"page":9,"art":"","mnemonics":[],"snippet":"창 실 기 @ 통 보 채 변 효 특"},{"no":34,"page":9,"art":"","mnemonics":["통공정신청거양불보"],"snippet":"창 실 기 하선공확정 공 확 정 통공정신청거양불보 ."},{"no":35,"page":9,"art":"","mnemonics":["통공정신청거양불보"],"snippet":"공 확 정 통공정신청거양불보 . . ⋅ – –"},{"no":36,"page":10,"art":"","mnemonics":[],"snippet":"- 10 - 2.3.2 하나의 발명에 여러 명이 관여한 경우 기사창실기발완실상협 . 객관적 요건 [ ] ① 기"},{"no":37,"page":10,"art":"","mnemonics":[],"snippet":"실 상 협 단순아제실관자설 . 단순 아 제 실 관"},{"no":38,"page":10,"art":"","mnemonics":[],"snippet":"수 방 조⋅지 실통발구완 실 통 발 구 완"},{"no":39,"page":10,"art":"","mnemonics":[],"snippet":"발 구 완 단합출출합출거양불보 ."},{"no":40,"page":11,"art":"","mnemonics":["전일명묵"],"snippet":"- 11 - 묵시적 지분이전 - 判例 전일명묵 . 전 일 명 묵 역기관출경제"},{"no":41,"page":11,"art":"","mnemonics":[],"snippet":"경 제 최근 중간 양도인 사건 ① (@) 관련 법규 [ ] 결론 [ ] ②"},{"no":42,"page":12,"art":"42의2","mnemonics":[],"snippet":"- 12 - 2.4.2 청구범위유예제도 빠 123 유예기간 [ ] 1"},{"no":43,"page":12,"art":"42의2","mnemonics":[],"snippet":"2.4.2 청구범위유예제도 빠 123 유예기간 [ ] 1 2"},{"no":44,"page":12,"art":"42의3","mnemonics":[],"snippet":"] 2.4.3 외국어출원제도 빠 123 제출기간 [ ] 1"},{"no":45,"page":12,"art":"42의3","mnemonics":[],"snippet":"2.4.3 외국어출원제도 빠 123 제출기간 [ ] 1 2"},{"no":46,"page":12,"art":"","mnemonics":[],"snippet":"제출기간 도과 시 [ ] 보심국 시기적 요건 [ ] 보 심 국 효과"},{"no":47,"page":13,"art":"","mnemonics":[],"snippet":"- 13 - 2.5.1 심사청구"},{"no":48,"page":13,"art":"","mnemonics":[],"snippet":"2.5.1 심사청구"},{"no":49,"page":13,"art":"","mnemonics":[],"snippet":"심사청구"},{"no":50,"page":14,"art":"","mnemonics":[],"snippet":"- 14 - 2.5.2 거절이유 관련 심사관의 조치 2.5.3 거절이유 관련 출원인의 조치 @"},{"no":51,"page":14,"art":"","mnemonics":[],"snippet":"2.5.2 거절이유 관련 심사관의 조치 2.5.3 거절이유 관련 출원인의 조치 @ @"},{"no":52,"page":14,"art":"","mnemonics":[],"snippet":"거절이유 관련 심사관의 조치 2.5.3 거절이유 관련 출원인의 조치 @ @"},{"no":53,"page":14,"art":"","mnemonics":[],"snippet":"2.5.3 거절이유 관련 출원인의 조치 @ @ 방취재분분변국공출이정무재 . ."},{"no":54,"page":14,"art":"","mnemonics":[],"snippet":"거절이유 관련 출원인의 조치 @ @ 방취재분분변국공출이정무재 . . . 방"},{"no":55,"page":14,"art":"","mnemonics":[],"snippet":"@ @ 방취재분분변국공출이정무재 . . . 방 취⋅ 재"},{"no":56,"page":15,"art":"29","mnemonics":["불다인상"],"snippet":"- 15 - 2.6.3 신규성 2.6.4 신규성 상실사유 불다인상 불 다 인"},{"no":57,"page":15,"art":"29","mnemonics":["불다인상"],"snippet":"2.6.4 신규성 상실사유 불다인상 불 다 인 상 불다인상"},{"no":58,"page":15,"art":"","mnemonics":["불다인상"],"snippet":"다 인 상 불다인상 불 다 인 상 불다인상"},{"no":59,"page":15,"art":"","mnemonics":["불다인상"],"snippet":"다 인 상 불다인상 불 다 인 상 문도사등 문"},{"no":60,"page":15,"art":"","mnemonics":["동"],"snippet":"( ) - 判例 명선개물동구속인용특내발신부통출인마 . . . . 명 선"},{"no":61,"page":16,"art":"","mnemonics":["동"],"snippet":"- 16 - 2.6.5 동일성 판단방법 기표형기사실착판 . 기 표 형 기 사"},{"no":62,"page":16,"art":"","mnemonics":["동"],"snippet":"실 착 판 구동효참 . 구 동 효 참 내재적 동일 - 判例"},{"no":63,"page":16,"art":"","mnemonics":["동"],"snippet":"효 참 내재적 동일 - 判例 협의의 동일 - 判例 과 구 주 부 새"},{"no":64,"page":16,"art":"","mnemonics":["동"],"snippet":"내재적 동일 - 判例 협의의 동일 - 判例 과 구 주 부 새 효 미"},{"no":65,"page":16,"art":"29","mnemonics":["동"],"snippet":"미 차 선출원주의 및 확대된 선출원주의 규정에서의 동일 범위 - 判例 통 보 채 변 효 특 차"},{"no":66,"page":17,"art":"29","mnemonics":[],"snippet":"- 17 - 2.6.6 진보성 전제 [ ] ① 통 출 선"},{"no":67,"page":17,"art":"","mnemonics":[],"snippet":"출기통선대 2.6.8 선행발명 확정 다선사특기당통용 . 원칙 [ ] ① 다"},{"no":68,"page":17,"art":"","mnemonics":[],"snippet":"당 통 용 선전통합다선제종 . 전체적 고려 [ ] ① 선"},{"no":69,"page":18,"art":"","mnemonics":[],"snippet":"- 18 - 2.6.9 용이성 판단방법 구 따 효 고 , ,"},{"no":70,"page":18,"art":"","mnemonics":[],"snippet":"효 고 , , 참 이 단 (@)"},{"no":71,"page":18,"art":"","mnemonics":[],"snippet":", , 참 이 단 (@) 참작가능 단정불가 ["},{"no":72,"page":18,"art":"","mnemonics":[],"snippet":"이 단 (@) 참작가능 단정불가 [ ] 하 참 만 인"},{"no":73,"page":18,"art":"","mnemonics":[],"snippet":"진 아 만 특허법 제 조 제항 명문 [ 29 2 ] ①"},{"no":74,"page":19,"art":"29","mnemonics":[],"snippet":"- 19 - 2.6.10 결합발명 진보성 각구 유 결 전 기사 복분개공특유구따결전효고"},{"no":75,"page":19,"art":"","mnemonics":[],"snippet":"결 전 기사 복분개공특유구따결전효고 . . 전제 [ ] ①"},{"no":76,"page":19,"art":"","mnemonics":["동"],"snippet":"전 효 고 암동선제출당수상기경요등 . 문헌동기 i) [ ] 암⋅동 선"},{"no":77,"page":19,"art":"","mnemonics":[],"snippet":"경 요 등"},{"no":78,"page":20,"art":"","mnemonics":["동"],"snippet":"- 20 - 2.6.15 용이실시 요건 과실특지부않당발정이동재 . . 과 실 특 지"},{"no":79,"page":20,"art":"","mnemonics":["동"],"snippet":"동 재 물건발명의 경우 - 判例 물 자 생 사 효과 관련 [ ]"},{"no":80,"page":20,"art":"","mnemonics":[],"snippet":"충 예 제법발명의 경우 - 判例 2.6.16 배경기술 기재요건 관련 문제 배경기술의 공지성 전합 - 判例"},{"no":81,"page":20,"art":"","mnemonics":[],"snippet":"배경기술의 공지성 전합 - 判例"},{"no":82,"page":21,"art":"","mnemonics":[],"snippet":"- 21 - 2.6.17 뒷받침 요건 (@) 용이실시 요건과 구별 [ ] 쉽 ( ) √"},{"no":83,"page":21,"art":"","mnemonics":[],"snippet":"일 2.6.18 명확성 요건 구불용원발명파개 . 원칙 청구범위 기준 [ - ]"},{"no":84,"page":21,"art":"","mnemonics":[],"snippet":"명확성 요건 관련 심사기준 - 임선비부상이 . 0 임 선 비 부"},{"no":85,"page":22,"art":"","mnemonics":[],"snippet":"- 22 - 2.6.19 다항제 기재방법 다청인않인한부구 . 다 청 인 않 인"},{"no":86,"page":22,"art":"","mnemonics":[],"snippet":"일 생 바 종적삭번택인먼순 . 종 적 삭 번 택"},{"no":87,"page":22,"art":"","mnemonics":["동"],"snippet":"인 먼 순 청간기상동상기특기특선개개선신진 . . . 청 간 기"},{"no":88,"page":23,"art":"30","mnemonics":[],"snippet":"- 23 - 2.7.1 공지예외주장제도 권공출 1 권 공 1 출"},{"no":89,"page":23,"art":"30","mnemonics":[],"snippet":"2.7.1 공지예외주장제도 권공출 1 권 공 1 출"},{"no":90,"page":23,"art":"","mnemonics":[],"snippet":"공 1 출 출취증등전보 3 . 출 취 3 증 등"},{"no":91,"page":23,"art":"","mnemonics":["동"],"snippet":"진 반 증 ⋅ 공지발명 출원발명과 동일 불요 - 判例 신"},{"no":92,"page":23,"art":"","mnemonics":["동"],"snippet":"출원발명과 동일 불요 - 判例 신 진 공 출 개 동 복수의 공지 - 判例"},{"no":93,"page":23,"art":"","mnemonics":["동"],"snippet":"개 동 복수의 공지 - 判例"},{"no":94,"page":24,"art":"","mnemonics":[],"snippet":"- 24 - 2.7.2 보정제도 ⋅ 자특거의결재 . . [ ① 자진보정]"},{"no":95,"page":24,"art":"","mnemonics":[],"snippet":"보정제도 ⋅ 자특거의결재 . . [ ① 자진보정] 특 최초최후"},{"no":96,"page":24,"art":"","mnemonics":[],"snippet":"신 형 새"},{"no":97,"page":25,"art":"","mnemonics":[],"snippet":"47 2 法 신규사항추가금지 - 判例 명 기 통 마 이"},{"no":98,"page":25,"art":"","mnemonics":[],"snippet":"法 신규사항추가금지 - 判例 명 기 통 마 이 이익제도 객체적 요건 관련 判例"},{"no":99,"page":25,"art":"","mnemonics":[],"snippet":"마 이 이익제도 객체적 요건 관련 判例 제자 피해 가능성 보정과 마찬가지 [ 3 - ] ①"},{"no":100,"page":26,"art":"","mnemonics":[],"snippet":"- 26 - 2.7.3 보정각하 후결 후 결 신형새 신"},{"no":101,"page":26,"art":"","mnemonics":[],"snippet":"2.7.3 보정각하 후결 후 결 신형새 신 형"},{"no":102,"page":26,"art":"","mnemonics":[],"snippet":"후결 후 결 신형새 신 형 새 청삭인새 청 삭"},{"no":103,"page":26,"art":"","mnemonics":[],"snippet":"인 새 새로운 거절이유 - 判例 보 인 새 2.7.4 재심사제도 2.7.5"},{"no":104,"page":26,"art":"","mnemonics":[],"snippet":"새 2.7.4 재심사제도 2.7.5 거절결정불복심판"},{"no":105,"page":26,"art":"","mnemonics":[],"snippet":"2.7.5 거절결정불복심판"},{"no":106,"page":27,"art":"","mnemonics":["보거특","출취표"],"snippet":"정리 < (2/11) > 13.2 원최보거특출취표 . 원 최 보 거"},{"no":107,"page":27,"art":"","mnemonics":[],"snippet":"[ ] ① 12.32 거최청거발거기 거 최 청 거 발"},{"no":108,"page":27,"art":"","mnemonics":["출취표"],"snippet":"[ ] ③ 13.2 원최최거출취표 . 원 최 최 거"},{"no":109,"page":28,"art":"","mnemonics":["출취국연","동"],"snippet":"정리 < (2/11) > 12345.1 선최정동출취국연증 1. 선 최 ⋅정 동"},{"no":110,"page":28,"art":"","mnemonics":["출취표"],"snippet":"진 선 확 12.3 선계최출취표 1. 선 계 최 1"},{"no":111,"page":29,"art":"30","mnemonics":[],"snippet":"분할출원제도 우선권주장 문제 독립성 문제 – 공지예외주장 종속성 관련 대법원 判例 – 특허법 제 조 제항 문언 [ 52"},{"no":112,"page":29,"art":"30","mnemonics":[],"snippet":"공지예외주장 종속성 관련 대법원 判例 – 특허법 제 조 제항 문언 [ 52 2 ] ①"},{"no":113,"page":29,"art":"","mnemonics":[],"snippet":"2.7.10 국내우선권주장제도 국내우선권주장의 주체적 요건 관련 判例 특허법 제 조 제항 문리해석 [ 55 1 ] ①"},{"no":114,"page":30,"art":"","mnemonics":[],"snippet":"- 30 - 4.1.4 특허권의 이전"},{"no":115,"page":30,"art":"","mnemonics":[],"snippet":"4.1.4 특허권의 이전"},{"no":116,"page":31,"art":"","mnemonics":[],"snippet":"- 31 - 4.1.5 특허권의 공유 원칙 [ ] ① 예외 [ ]"},{"no":117,"page":31,"art":"","mnemonics":[],"snippet":"] ② ⋅ 합무일조특명특특특공민적 9924. . . 99 2 4"},{"no":118,"page":31,"art":"","mnemonics":[],"snippet":"공 민 적 분금특규민공규적 9924. . 99 2 4"},{"no":119,"page":31,"art":"","mnemonics":[],"snippet":"민 적 분금특규민공규적 9924. . 99 2 4 분"},{"no":120,"page":32,"art":"","mnemonics":[],"snippet":"- 32 - 4.1.6 특허권의 존속기간 4.1.7 특허표시 ⋅ ⋅"},{"no":121,"page":32,"art":"","mnemonics":[],"snippet":"4.1.6 특허권의 존속기간 4.1.7 특허표시 ⋅ ⋅"},{"no":122,"page":32,"art":"","mnemonics":[],"snippet":"특허권의 존속기간 4.1.7 특허표시 ⋅ ⋅"},{"no":123,"page":32,"art":"","mnemonics":[],"snippet":"4.1.7 특허표시 ⋅ ⋅"},{"no":124,"page":32,"art":"","mnemonics":[],"snippet":"⋅ ⋅"},{"no":125,"page":33,"art":"","mnemonics":[],"snippet":"- 33 - 4.2.1 침해 (@) 유보업실정효남 . (@) 유 보"},{"no":126,"page":33,"art":"","mnemonics":[],"snippet":"침해 (@) 유보업실정효남 . (@) 유 보 업 실"},{"no":127,"page":33,"art":"","mnemonics":[],"snippet":"남 4.2.2 특허법상 실시 ⋅ ⋅ ⋅"},{"no":128,"page":33,"art":"","mnemonics":[],"snippet":"⋅ ⋅ ⋅"},{"no":129,"page":33,"art":"","mnemonics":[],"snippet":"⋅ ⋅"},{"no":130,"page":34,"art":"","mnemonics":[],"snippet":"- 34 - 4.2.3 청구범위 해석 ⋅ 청문기발참기객합 . . 청 문 기"},{"no":131,"page":34,"art":"","mnemonics":[],"snippet":"기 객 ⋅합 청문기발참기객합 . . 청 문 기 발"},{"no":132,"page":35,"art":"","mnemonics":[],"snippet":"제한 해석 가부 - 判例"},{"no":133,"page":36,"art":"","mnemonics":[],"snippet":"- 36 - 4.2.4 보호범위 속부판단 청 구 유 결 그 포"},{"no":134,"page":36,"art":"","mnemonics":[],"snippet":"4.2.4 보호범위 속부판단 청 구 유 결 그 포 수출 후 완성 예정"},{"no":135,"page":36,"art":"","mnemonics":[],"snippet":"특허물건의 국내생산 간주 - 判例 요건 [ ] 효과 [ ] (@)"},{"no":136,"page":36,"art":"","mnemonics":[],"snippet":"[ ] (@) 새요그일균 . 새 요 그 일 균"},{"no":137,"page":37,"art":"","mnemonics":[],"snippet":"- 37 - 4.2.5 균등론 과작구자의 . 과 작 구 자"},{"no":138,"page":37,"art":"","mnemonics":[],"snippet":"4.2.5 균등론 과작구자의 . 과 작 구 자 의"},{"no":139,"page":37,"art":"","mnemonics":[],"snippet":"구 자 의 발공참특특해기기기핵 . . 발 공 참 특"},{"no":140,"page":37,"art":"","mnemonics":[],"snippet":"기 기 핵 @ 균등 판단 시 과제해결원리 고려 이유 [ ] ① 과제해결원리 파악 시 공지기술 참작 이유 ["},{"no":141,"page":38,"art":"","mnemonics":[],"snippet":"- 38 - ① ( ) ★ 판단의 중심 [ ] ② (@)"},{"no":142,"page":38,"art":"","mnemonics":[],"snippet":"결론 [ ]"},{"no":143,"page":38,"art":"","mnemonics":[],"snippet":"[ ]"},{"no":144,"page":38,"art":"","mnemonics":[],"snippet":"]"},{"no":145,"page":39,"art":"30","mnemonics":[],"snippet":"- 39 - 4.2.6 자유기술의 항변 공만공용권 공 만 공 용 권 공지예외주장과 자유기술의 항변 - 判例"},{"no":146,"page":39,"art":"30","mnemonics":[],"snippet":"용 권 공지예외주장과 자유기술의 항변 - 判例 공 문 취 자 본 기 문언침해 시 자유기술의 항변의 허용여부 대법원"},{"no":147,"page":39,"art":"29","mnemonics":[],"snippet":"문언침해 시 자유기술의 항변의 허용여부 대법원 : 判例 ① (@) 권리범위확인심판에서 특허발명의 진보성 심리문제 [ ] 자유실시기술 법리의 실익 [ ]"},{"no":148,"page":40,"art":"","mnemonics":[],"snippet":"- 40 - 4.2.7 의식적 제외이론 명심출등참 명 심 출 등 참"},{"no":149,"page":40,"art":"","mnemonics":[],"snippet":"4.2.7 의식적 제외이론 명심출등참 명 심 출 등 참 청구범위 감축이 있었던 경우 - 判例"},{"no":150,"page":40,"art":"","mnemonics":[],"snippet":"등 참 청구범위 감축이 있었던 경우 - 判例 감전후사모제단여종제의인 . . 감 전 후 사"},{"no":151,"page":40,"art":"","mnemonics":[],"snippet":"의 인 선행기술 회피 보정 외 다른 사정 - 判例 기 의 정 분할출원에서 원출원 경과 고려 가부 - 判例"},{"no":152,"page":40,"art":"","mnemonics":[],"snippet":"의 정 분할출원에서 원출원 경과 고려 가부 - 判例"},{"no":153,"page":41,"art":"","mnemonics":[],"snippet":"- 41 - 4.2.8 간접침해 직접침해 요부 독립설과 종속성 判例 – 공용성 관련 물건 생산 -"},{"no":154,"page":41,"art":"","mnemonics":[],"snippet":"4.2.8 간접침해 직접침해 요부 독립설과 종속성 判例 – 공용성 관련 물건 생산 - 判例"},{"no":155,"page":41,"art":"","mnemonics":[],"snippet":"직접침해 요부 독립설과 종속성 判例 – 공용성 관련 물건 생산 - 判例 간접침해 취지 ["},{"no":156,"page":41,"art":"","mnemonics":[],"snippet":"물건 생산 - 判例 간접침해 취지 [ ] ① 물건 생산의 의미 [ ]"},{"no":157,"page":41,"art":"","mnemonics":["동"],"snippet":"공용성 관련 문언침해 외의 문제 - 동균 동 균"},{"no":158,"page":42,"art":"","mnemonics":[],"snippet":"타용도 관련 - 判例 사통승경상실다이실일사가 . 사 통 승 경 상"},{"no":159,"page":42,"art":"","mnemonics":[],"snippet":": 法 判例 미수 기수 반제품 수출 사건 간접침해 한계 [ ]"},{"no":160,"page":42,"art":"","mnemonics":[],"snippet":"미수 기수 반제품 수출 사건 간접침해 한계 [ ] 속지주의 원칙 [ ] 생산 의미의 제한"},{"no":161,"page":43,"art":"","mnemonics":[],"snippet":"- , : 判例 간접침해 한계 [ ] 구체적인 논거 [ ] 실"},{"no":162,"page":43,"art":"","mnemonics":[],"snippet":"- , 判例 소모품 [ ] 요건 [ ] 본"},{"no":163,"page":44,"art":"","mnemonics":["동"],"snippet":"- 44 - 4.2.9 생략침해 4.2.11 복수주체침해이론 ‧ 의사공동"},{"no":164,"page":44,"art":"","mnemonics":["동"],"snippet":"4.2.11 복수주체침해이론 ‧ 의사공동 (i) [ ] 행위공동"},{"no":165,"page":44,"art":"","mnemonics":["동"],"snippet":"4.2.11 복수주체침해이론 ‧ 의사공동 (i) [ ] 행위공동 (ii) ["},{"no":166,"page":44,"art":"","mnemonics":["동"],"snippet":"‧ 의사공동 (i) [ ] 행위공동 (ii) [ ] 결론"},{"no":167,"page":45,"art":"128","mnemonics":[],"snippet":"- 45 - 4.3.5 침해금지청구 등 4.3.6 손해배상청구 – 침 고 손 인"},{"no":168,"page":45,"art":"128","mnemonics":[],"snippet":"4.3.6 손해배상청구 – 침 고 손 인 침고손인 4.3.7 특허권자의 단위수량당 이익액 법리"},{"no":169,"page":45,"art":"","mnemonics":[],"snippet":"침고손인 4.3.7 특허권자의 단위수량당 이익액 법리 –"},{"no":170,"page":45,"art":"","mnemonics":[],"snippet":"4.3.7 특허권자의 단위수량당 이익액 법리 –"},{"no":171,"page":46,"art":"","mnemonics":[],"snippet":"- 46 - 4.3.8 침해자의 이익액 법리 4.3.9 합리적인 실시료 법리"},{"no":172,"page":46,"art":"","mnemonics":[],"snippet":"4.3.8 침해자의 이익액 법리 4.3.9 합리적인 실시료 법리"},{"no":173,"page":46,"art":"","mnemonics":[],"snippet":"침해자의 이익액 법리 4.3.9 합리적인 실시료 법리"},{"no":174,"page":46,"art":"","mnemonics":[],"snippet":"4.3.9 합리적인 실시료 법리"},{"no":175,"page":46,"art":"","mnemonics":[],"snippet":"4.3.9 합리적인 실시료 법리"},{"no":176,"page":46,"art":"","mnemonics":[],"snippet":"4.3.9 합리적인 실시료 법리"},{"no":177,"page":46,"art":"","mnemonics":[],"snippet":"합리적인 실시료 법리"},{"no":178,"page":47,"art":"128","mnemonics":[],"snippet":"- 47 - 4.3.10 상당한 손해액 법리 4.3.11 징벌적 손해배상 제도 4.3.13 과실의 추정"},{"no":179,"page":47,"art":"128","mnemonics":[],"snippet":"4.3.10 상당한 손해액 법리 4.3.11 징벌적 손해배상 제도 4.3.13 과실의 추정"},{"no":180,"page":47,"art":"128","mnemonics":[],"snippet":"4.3.11 징벌적 손해배상 제도 4.3.13 과실의 추정 특 존"},{"no":181,"page":47,"art":"128","mnemonics":[],"snippet":"4.3.11 징벌적 손해배상 제도 4.3.13 과실의 추정 특 존 알"},{"no":182,"page":47,"art":"","mnemonics":[],"snippet":"4.3.13 과실의 추정 특 존 알 권 속 않"},{"no":183,"page":47,"art":"","mnemonics":[],"snippet":"4.3.13 과실의 추정 특 존 알 권 속 않 정"},{"no":184,"page":48,"art":"","mnemonics":[],"snippet":"- 48 - 4.3.17 침해죄 침가인용의 침 가 인 용"},{"no":185,"page":48,"art":"","mnemonics":[],"snippet":"4.3.17 침해죄 침가인용의 침 가 인 용 의"},{"no":186,"page":48,"art":"","mnemonics":[],"snippet":"침해죄 침가인용의 침 가 인 용 의"},{"no":187,"page":48,"art":"","mnemonics":[],"snippet":"인 용 의 4.4.1 법률상 특허권 효력 제한 ․ ․"},{"no":188,"page":48,"art":"","mnemonics":[],"snippet":"4.4.1 법률상 특허권 효력 제한 ․ ․"},{"no":189,"page":48,"art":"","mnemonics":[],"snippet":"4.4.1 법률상 특허권 효력 제한 ․ ․"},{"no":190,"page":48,"art":"","mnemonics":[],"snippet":"․ ․"},{"no":191,"page":48,"art":"","mnemonics":[],"snippet":"․ ․"},{"no":192,"page":49,"art":"","mnemonics":[],"snippet":"4.4.2 특허권 하자 관련 항변 당부남자 무효심판 존재의의 [ ] ① 유효성 인정 [ ]"},{"no":193,"page":49,"art":"","mnemonics":[],"snippet":"[ ] ③ 권리남용 여부 [ ] ① 법원의 심리 판단 가부"},{"no":194,"page":49,"art":"","mnemonics":[],"snippet":"] ③ 권리남용 여부 [ ] ① 법원의 심리 판단 가부 ["},{"no":195,"page":49,"art":"","mnemonics":[],"snippet":"② ⋅ ⋅ 공 만 공 용 권"},{"no":196,"page":50,"art":"","mnemonics":[],"snippet":", - 判例 사공보형실공목 . 논거 [ ] ① 사적재산 한계"},{"no":197,"page":50,"art":"136","mnemonics":[],"snippet":"⋅ ⋅ 정정의 재항변 년 2020"},{"no":198,"page":51,"art":"","mnemonics":[],"snippet":"- 51 - 4.5.1 소진이론 특 목 달 소 특 효"},{"no":199,"page":51,"art":"","mnemonics":[],"snippet":"4.5.1 소진이론 특 목 달 소 특 효 미"},{"no":200,"page":51,"art":"","mnemonics":[],"snippet":"4.5.2 방법발명 소진 判例 방 실 구 물 특 목 달"},{"no":201,"page":52,"art":"","mnemonics":[],"snippet":"- 52 - 4.5.3 계약 위반 판매 실시권 범위 초과 [ ] ② 부수적인 계약조건 위반 [ ]"},{"no":202,"page":52,"art":"","mnemonics":[],"snippet":"[ ] ③ 4.5.4 국제적 소진 4.5.5 부품 교체 수리"},{"no":203,"page":52,"art":"","mnemonics":[],"snippet":"4.5.4 국제적 소진 4.5.5 부품 교체 수리 [ ] ②"},{"no":204,"page":52,"art":"","mnemonics":["동"],"snippet":"4.5.5 부품 교체 수리 [ ] ② 동 유 수"},{"no":205,"page":53,"art":"","mnemonics":[],"snippet":"- 53 - 4.6.1 허가 등에 따른 존속기간연장 허가 등의 요건 [ ] ① 출원 요건 ["},{"no":206,"page":53,"art":"","mnemonics":[],"snippet":"4.6.1 허가 등에 따른 존속기간연장 허가 등의 요건 [ ] ① 출원 요건 [ ]"},{"no":207,"page":54,"art":"","mnemonics":[],"snippet":"- : 判例 시 조 형 내 유 약 준"},{"no":208,"page":54,"art":"","mnemonics":[],"snippet":"존 대 무효심판 관련 효력범위 관련 대법원 - 判例 유"},{"no":209,"page":54,"art":"","mnemonics":[],"snippet":"대 무효심판 관련 효력범위 관련 대법원 - 判例 유 치"},{"no":210,"page":54,"art":"","mnemonics":["동"],"snippet":"대법원 - 判例 유 치 용 동 중 염 차"},{"no":211,"page":55,"art":"","mnemonics":[],"snippet":"- 55 - 4.7.1 이용관계 새요그일균 . 이용관계 효과 [ ] ① 이용관계 성립요건"},{"no":212,"page":55,"art":"","mnemonics":[],"snippet":"균 4.7.2 이용관계 성립 시 권리관계 조정 상 경 가 중 기 진 (@)"},{"no":213,"page":55,"art":"","mnemonics":[],"snippet":"진 (@) – 크 (@) – 크"},{"no":214,"page":56,"art":"","mnemonics":[],"snippet":"정리 < (7/11) > 선공설 선 공 설 출선국실준 출"},{"no":215,"page":56,"art":"","mnemonics":[],"snippet":"< (7/11) > 선공설 선 공 설 출선국실준 출 선"},{"no":216,"page":56,"art":"","mnemonics":[],"snippet":"등 무 통 청선국사준중모등 . 청 선 국 사 준"},{"no":217,"page":57,"art":"","mnemonics":["동"],"snippet":"- 57 - 6.1.3 공동심판 6.1.6 중복심판금지 · 당"},{"no":218,"page":57,"art":"","mnemonics":["동"],"snippet":"6.1.3 공동심판 6.1.6 중복심판금지 · 당 심"},{"no":219,"page":57,"art":"","mnemonics":[],"snippet":"6.1.6 중복심판금지 · 당 심 계 판단시점 선행심판 계속의 기준시점 대법원"},{"no":220,"page":57,"art":"","mnemonics":[],"snippet":"중복심판금지 · 당 심 계 판단시점 선행심판 계속의 기준시점 대법원 - :"},{"no":221,"page":57,"art":"","mnemonics":[],"snippet":"- : 判例 일사부재리 전합 이유 [ ] 判例 ① 일사부재리와 공통점 및 차이점"},{"no":222,"page":58,"art":"","mnemonics":[],"snippet":"- 58 - 6.1.7 일사부재리 · 본 심 사 증 본안심결 확정 관련"},{"no":223,"page":58,"art":"","mnemonics":[],"snippet":"일사부재리 · 본 심 사 증 본안심결 확정 관련 각하심결 대법원 -"},{"no":224,"page":58,"art":"","mnemonics":[],"snippet":"- : 判例 기본 [ ] ① 특허법 제 조 배경 ["},{"no":225,"page":58,"art":"","mnemonics":[],"snippet":"무효사유가 추가된 경우 - 判例 적부 관련 일사부재리 위반 여부 [ - ] ① 본안 관련"},{"no":226,"page":59,"art":"","mnemonics":["동"],"snippet":"- 59 - 동일증거 관련 - 判例 실질적 저촉 존재 [ ] ① 실질적 저촉 부존재 [ ]"},{"no":227,"page":59,"art":"","mnemonics":[],"snippet":"] ② 판단시점 관련 종래 의 문제점 가지 [ 2 ] 判例 ①"},{"no":228,"page":59,"art":"","mnemonics":[],"snippet":"[ ] ④ 심리대상 [ ] ① 심리범위 ["},{"no":229,"page":59,"art":"","mnemonics":[],"snippet":"] ④ 심리대상 [ ] ① 심리범위 [ ]"},{"no":230,"page":60,"art":"","mnemonics":[],"snippet":"- 60 - 6.2.1 무효심판 총설 관련 논점 무권리자 출원 무효심판 청구인 적격 - 본안판단 시에는 특허여부 결정시를 기준으로 무권리자인지 판단 < >"},{"no":231,"page":60,"art":"","mnemonics":[],"snippet":"관련 논점 무권리자 출원 무효심판 청구인 적격 - 본안판단 시에는 특허여부 결정시를 기준으로 무권리자인지 판단 < > 6.2.2 실시권자의 청구인 적격문제 특허법 제"},{"no":232,"page":60,"art":"","mnemonics":[],"snippet":"> 6.2.2 실시권자의 청구인 적격문제 특허법 제 조 제항의 이해관계인 법리 [ 133 1 ] ①"},{"no":233,"page":61,"art":"","mnemonics":[],"snippet":"- 61 - 6.2.3 실시권 설정과 무효심결 문제 예외사유 가지 [ 2 ] ① 기 지급 실시료 ["},{"no":234,"page":61,"art":"128","mnemonics":[],"snippet":"[ ] ③ 예외 [ ] ① 채무불이행 손해배상 [ ②"},{"no":235,"page":62,"art":"136","mnemonics":["형신실독"],"snippet":"- 62 - 6.2.4 특허권 이전과 무효심결 문제 6.3.1 정정심판 총설 ⋅ 형신실독"},{"no":236,"page":62,"art":"136","mnemonics":["형신실독"],"snippet":"6.2.4 특허권 이전과 무효심결 문제 6.3.1 정정심판 총설 ⋅ 형신실독 형"},{"no":237,"page":62,"art":"136","mnemonics":["형신실독"],"snippet":"6.3.1 정정심판 총설 ⋅ 형신실독 형 신 ⋅ 독"},{"no":238,"page":62,"art":"136","mnemonics":["형신실독"],"snippet":"정정심판 총설 ⋅ 형신실독 형 신 ⋅ 독 실질적 확장 변경 관련"},{"no":239,"page":62,"art":"","mnemonics":[],"snippet":"- 判例 ⋅ 제요건 [ 1 ] ① 목 효"},{"no":240,"page":63,"art":"136","mnemonics":["형신실독"],"snippet":"- 63 - 6.3.2 정정청구 ⋅ 준정중 형신실독 형 신 ⋅"},{"no":241,"page":63,"art":"136","mnemonics":["형신실독"],"snippet":"정정청구 ⋅ 준정중 형신실독 형 신 ⋅ 독 @"},{"no":242,"page":63,"art":"","mnemonics":[],"snippet":"⋅ 독 @ 함 심"},{"no":243,"page":64,"art":"136","mnemonics":[],"snippet":"관련 문제 심결취소소송에서 정정청구항 중 일부에 대한 판단의 위법이 밝혀진 경우 - 함 심 함 확 함 심 함"},{"no":244,"page":64,"art":"","mnemonics":[],"snippet":"심 함 확 특 불 관 일 허 판"},{"no":245,"page":64,"art":"","mnemonics":[],"snippet":"일 허 판"},{"no":246,"page":65,"art":"","mnemonics":[],"snippet":"- 65 - 6.3.3 무효심판과의 문제 @ 바반전특 바 반 전"},{"no":247,"page":65,"art":"","mnemonics":[],"snippet":"6.3.3 무효심판과의 문제 @ 바반전특 바 반 전 특"},{"no":248,"page":65,"art":"","mnemonics":[],"snippet":"무효심판과의 문제 @ 바반전특 바 반 전 특 –"},{"no":249,"page":66,"art":"136","mnemonics":[],"snippet":"- 66 - 정정심결이 먼저 확정된 경우 기확소지등 기 확 소 지 등"},{"no":250,"page":66,"art":"136","mnemonics":[],"snippet":"- 66 - 정정심결이 먼저 확정된 경우 기확소지등 기 확 소 지 등 무효심결이 먼저 확정된 경우"},{"no":251,"page":66,"art":"136","mnemonics":[],"snippet":"지 등 무효심결이 먼저 확정된 경우 6.3.5 정정심결과 형사소송 정정심결의 효력 [ ]"},{"no":252,"page":66,"art":"136","mnemonics":[],"snippet":"등 무효심결이 먼저 확정된 경우 6.3.5 정정심결과 형사소송 정정심결의 효력 [ ] 논거"},{"no":253,"page":66,"art":"136","mnemonics":[],"snippet":"6.3.5 정정심결과 형사소송 정정심결의 효력 [ ] 논거 청구범위의 규범적 역할 [ -"},{"no":254,"page":67,"art":"135","mnemonics":[],"snippet":"- 67 - 6.4.1 권리범위확인심판 총설 ⋅ 6.4.2 확인대상발명 특정 적법특정요건 - ① (@) 특허발명 해석원리 ["},{"no":255,"page":67,"art":"","mnemonics":[],"snippet":"6.4.2 확인대상발명 특정 적법특정요건 - ① (@) 특허발명 해석원리 [ ] ② ( ) √ 확인대상발명 파악방법"},{"no":256,"page":67,"art":"","mnemonics":[],"snippet":"확인대상발명 파악방법 [ ] 적법특정요건 [ ] ① 결론 [ ]"},{"no":257,"page":67,"art":"","mnemonics":[],"snippet":"[ ] ④ 전대차 전제 [ ] ① 특정방법 및 정도 ["},{"no":258,"page":68,"art":"","mnemonics":[],"snippet":"- 68 - 도면 보충 해석 사건 소극 심판 확인대상발명과 실시발명이 다른 경우 - 判例"},{"no":259,"page":68,"art":"","mnemonics":[],"snippet":"- 68 - 도면 보충 해석 사건 소극 심판 확인대상발명과 실시발명이 다른 경우 - 判例"},{"no":260,"page":68,"art":"","mnemonics":[],"snippet":"확인대상발명과 실시발명이 다른 경우 - 判例"},{"no":261,"page":69,"art":"","mnemonics":[],"snippet":"- 69 - 카테고리 문제 논거 [ ] ① 결론 [ ]"},{"no":262,"page":69,"art":"135","mnemonics":[],"snippet":"[ ] ② 권리범위확인심판 심판의 대상 [ ] ① 물건발명의 효력 범위 [ ]"},{"no":263,"page":69,"art":"","mnemonics":[],"snippet":"③ 심결취소소송 단계 심판단계에서 확인대상발명의 불특정이 간과된 경우 –"},{"no":264,"page":70,"art":"","mnemonics":[],"snippet":"6.4.3 확인의 이익 확인대상발명 실시 - 논거 심결의 효력 범위 [ - ] ① 결론"},{"no":265,"page":70,"art":"","mnemonics":[],"snippet":"- ] ③ 이해관계인 [ ] ① 결론 [ ]"},{"no":266,"page":70,"art":"","mnemonics":[],"snippet":"[ ] ② ⋅"},{"no":267,"page":71,"art":"","mnemonics":[],"snippet":"- ( ) 심결취소소송 단계 직권조사사항 - 判例 ․"},{"no":268,"page":71,"art":"","mnemonics":[],"snippet":"( ) 심결취소소송 단계 직권조사사항 - 判例 ․"},{"no":269,"page":71,"art":"","mnemonics":[],"snippet":"직권조사사항 - 判例 ․"},{"no":270,"page":72,"art":"","mnemonics":[],"snippet":"6.4.5 확인의 이익 특허권 소멸 - 목 소 장 6.4.7 확인의 이익 불안 위험 -"},{"no":271,"page":72,"art":"","mnemonics":[],"snippet":"위험 - ⋅ 확인대상발명 적격 [ ] ① 다툼이 없는 경우 [ ]"},{"no":272,"page":72,"art":"135","mnemonics":[],"snippet":"6.4.8 확인의 이익 효과적인 수단 - 권리범위확인심판 제도의 성질과 기능 [ ] ① 특허법 제 조 ["},{"no":273,"page":73,"art":"135","mnemonics":[],"snippet":"- 73 - 6.4.9 심리범위 권리범위확인심판 목적 [ ] ① 결론 [ ]"},{"no":274,"page":73,"art":"135","mnemonics":[],"snippet":"[ ] ② 권리범위확인심판 목적 및 대세효 [ ] ① 선사용권 성질 [ ]"},{"no":275,"page":73,"art":"","mnemonics":[],"snippet":"[ ] ③ 특허법 제 조 [ 135 ] ① 특허법 제"},{"no":276,"page":74,"art":"29","mnemonics":[],"snippet":"- 74 - 권한분배 및 권리범위확인심판의 목적 및 본질 특허발명의 진보성 판단 불가 [ - ] ①"},{"no":277,"page":74,"art":"29","mnemonics":[],"snippet":"- 74 - 권한분배 및 권리범위확인심판의 목적 및 본질 특허발명의 진보성 판단 불가 [ - ] ① ② ("},{"no":278,"page":74,"art":"135","mnemonics":[],"snippet":"[ - 공지기술 제외의 법리 확장 불가] (@) 6.4.11 침해소송 구속력 권리범위확인심판 목적 및 한계 [ ]"},{"no":279,"page":74,"art":"135","mnemonics":[],"snippet":"(@) 6.4.11 침해소송 구속력 권리범위확인심판 목적 및 한계 [ ] ① 특 효 미"},{"no":280,"page":74,"art":"","mnemonics":[],"snippet":"[ ] ②"},{"no":281,"page":75,"art":"","mnemonics":["신진선확"],"snippet":"- 75 - 6.6 취소신청제도 신진선확공공특 . . 신 진"},{"no":282,"page":75,"art":"","mnemonics":["신진선확"],"snippet":"6.6 취소신청제도 신진선확공공특 . . 신 진 선"},{"no":283,"page":75,"art":"","mnemonics":["신진선확"],"snippet":"취소신청제도 신진선확공공특 . . 신 진 선 확"},{"no":284,"page":75,"art":"","mnemonics":["동"],"snippet":"특 7.1 심결취소소송 총설 7.2 노동절 관련 제소기간 문제 심결취소소송 절차가 특허에 관한 절차인지 여부 특허법 제 조 제호 적용 가부"},{"no":285,"page":75,"art":"","mnemonics":["동"],"snippet":"7.1 심결취소소송 총설 7.2 노동절 관련 제소기간 문제 심결취소소송 절차가 특허에 관한 절차인지 여부 특허법 제 조 제호 적용 가부 ["},{"no":286,"page":75,"art":"","mnemonics":["동"],"snippet":"7.2 노동절 관련 제소기간 문제 심결취소소송 절차가 특허에 관한 절차인지 여부 특허법 제 조 제호 적용 가부 [ - 14 4"},{"no":287,"page":76,"art":"","mnemonics":["동"],"snippet":"- 76 - 7.3 공유자 관련 당사자 적격 ⋅ 기타 공동무효심판 인용심결 취소소송 - – ⋅"},{"no":288,"page":76,"art":"","mnemonics":["동"],"snippet":"기타 공동무효심판 인용심결 취소소송 - – ⋅"},{"no":289,"page":77,"art":"","mnemonics":[],"snippet":"- 77 - 7.4 특정승계 관련 당사자 적격 7.5 소의 이익 논거 [ ]"},{"no":290,"page":77,"art":"","mnemonics":[],"snippet":"7.4 특정승계 관련 당사자 적격 7.5 소의 이익 논거 [ ] ①"},{"no":291,"page":77,"art":"","mnemonics":[],"snippet":"7.5 소의 이익 논거 [ ] ① 원칙적 인정 [ ]"},{"no":292,"page":78,"art":"","mnemonics":[],"snippet":"- 78 - 7.7 심리범위"},{"no":293,"page":78,"art":"","mnemonics":[],"snippet":"7.7 심리범위"},{"no":294,"page":78,"art":"","mnemonics":[],"snippet":"심리범위"},{"no":295,"page":78,"art":"","mnemonics":[],"snippet":""},{"no":296,"page":79,"art":"","mnemonics":[],"snippet":"- 79 - 7.8 거절결정불복심판 심결취소소송 심리범위 심사 심판단계에서의 절차권 보장 [ , ] ① 심결취소소송 단계에서의 절차권 보장"},{"no":297,"page":79,"art":"","mnemonics":[],"snippet":"[ ] ② 판 논거 [ ] ① 판 결론"},{"no":298,"page":80,"art":"29","mnemonics":[],"snippet":"- 80 - 신규성과 진보성 - 判例 주지관용기술 입증 관련 기타 정정 관련 - 判例"},{"no":299,"page":80,"art":"29","mnemonics":[],"snippet":"신규성과 진보성 - 判例 주지관용기술 입증 관련 기타 정정 관련 - 判例 심"},{"no":300,"page":80,"art":"136","mnemonics":[],"snippet":"주지관용기술 입증 관련 기타 정정 관련 - 判例 심 적"},{"no":301,"page":80,"art":"136","mnemonics":[],"snippet":"정정 관련 - 判例 심 적 심 신 공 강"},{"no":302,"page":80,"art":"","mnemonics":[],"snippet":"신 공 강"},{"no":303,"page":81,"art":"","mnemonics":[],"snippet":"- 81 - 7.9 위법성 판단시점 심당법사 심 당 법 사 7.10 사실의 주장책임"},{"no":304,"page":81,"art":"","mnemonics":[],"snippet":"사 7.10 사실의 주장책임 7.11 자백의 구속력"},{"no":305,"page":81,"art":"","mnemonics":[],"snippet":"7.10 사실의 주장책임 7.11 자백의 구속력"},{"no":306,"page":81,"art":"","mnemonics":[],"snippet":"사실의 주장책임 7.11 자백의 구속력"},{"no":307,"page":81,"art":"","mnemonics":[],"snippet":"7.11 자백의 구속력"},{"no":308,"page":81,"art":"","mnemonics":[],"snippet":"7.11 자백의 구속력"},{"no":309,"page":82,"art":"","mnemonics":[],"snippet":"- 82 - 7.12 증명책임 7.13 취소판결의 기속력 ⋅"},{"no":310,"page":82,"art":"","mnemonics":[],"snippet":"7.12 증명책임 7.13 취소판결의 기속력 ⋅ 기속력의 객관적 범위"},{"no":311,"page":82,"art":"","mnemonics":[],"snippet":"증명책임 7.13 취소판결의 기속력 ⋅ 기속력의 객관적 범위 ["},{"no":312,"page":82,"art":"","mnemonics":[],"snippet":"7.13 취소판결의 기속력 ⋅ 기속력의 객관적 범위 [ ] ① 심결취소 후 심판원의 의무"},{"no":313,"page":82,"art":"","mnemonics":[],"snippet":"취소판결의 기속력 ⋅ 기속력의 객관적 범위 [ ] ① 심결취소 후 심판원의 의무 [ ]"},{"no":314,"page":82,"art":"136","mnemonics":[],"snippet":"기속력 관련 - 判例 심결취소 후 정정기회 - 判例"},{"no":315,"page":82,"art":"136","mnemonics":[],"snippet":"判例 심결취소 후 정정기회 - 判例"},{"no":316,"page":83,"art":"","mnemonics":[],"snippet":"- 83 - 8.3 국제출원에 대한 방식심사 인 언 발 청 표 지 성"},{"no":317,"page":83,"art":"","mnemonics":[],"snippet":"성 – – 명 요 행 대 방 – –"},{"no":318,"page":84,"art":"","mnemonics":[],"snippet":"- 84 - 9.3.1 의료행위 발명 9.3.2 의약용도 발명"},{"no":319,"page":84,"art":"","mnemonics":[],"snippet":"9.3.2 의약용도 발명"},{"no":320,"page":84,"art":"","mnemonics":[],"snippet":"9.3.2 의약용도 발명"},{"no":321,"page":84,"art":"","mnemonics":[],"snippet":"의약용도 발명"},{"no":322,"page":85,"art":"","mnemonics":[],"snippet":"- 85 - 출 전 약 전 명 약효 시"},{"no":323,"page":85,"art":"","mnemonics":["동"],"snippet":"동 명 충 ․ 용 용 등 종 9.3.3"},{"no":324,"page":85,"art":"","mnemonics":[],"snippet":"용 등 종 9.3.3 의약투여방법 발명 본 비 자 물"},{"no":325,"page":85,"art":"","mnemonics":[],"snippet":"9.3.3 의약투여방법 발명 본 비 자 물 기준 ["},{"no":326,"page":85,"art":"","mnemonics":[],"snippet":"비 자 물 기준 [ ] ① 의약 기술분야 특징 (i) [ ]"},{"no":327,"page":86,"art":"","mnemonics":[],"snippet":"- 86 - 9.3.5 미생물 발명"},{"no":328,"page":87,"art":"","mnemonics":[],"snippet":"- 87 - 9.3.6 컴퓨터프로그램 발명 (@) 예시 [ ] 기준 [ ]"},{"no":329,"page":87,"art":"","mnemonics":[],"snippet":"자 이 컴퓨터프로그램의 온라인 전송 관련 침해 판단 9.3.7 발명 BM 소"},{"no":330,"page":87,"art":"","mnemonics":[],"snippet":"이 컴퓨터프로그램의 온라인 전송 관련 침해 판단 9.3.7 발명 BM 소 정"},{"no":331,"page":87,"art":"","mnemonics":[],"snippet":"컴퓨터프로그램의 온라인 전송 관련 침해 판단 9.3.7 발명 BM 소 정 하"},{"no":332,"page":87,"art":"","mnemonics":[],"snippet":"9.3.7 발명 BM 소 정 하 이 구 실 자"},{"no":333,"page":87,"art":"","mnemonics":[],"snippet":"청 전 외국 서버를 이용하여 국내 서비스를 제공하는 경우"},{"no":334,"page":88,"art":"","mnemonics":[],"snippet":"- 88 - 9.4.1 선택발명 명시적 [ ① 개시문언적 개시 ( )] 내재적 개시암시적 개시"},{"no":335,"page":88,"art":"","mnemonics":[],"snippet":"( )] ② 개선구등 개 선 구 등"},{"no":336,"page":88,"art":"","mnemonics":[],"snippet":"선 구 등"},{"no":337,"page":88,"art":"","mnemonics":[],"snippet":"구 등"},{"no":338,"page":89,"art":"","mnemonics":["동"],"snippet":"- 89 - 9.4.2 수치한정발명 구체적 개시 [ ] ① 실질적 동일 [ ]"},{"no":339,"page":89,"art":"","mnemonics":[],"snippet":"( )] ② 보단이현 보 단 이 현"},{"no":340,"page":89,"art":"","mnemonics":[],"snippet":"단 이 현"},{"no":341,"page":89,"art":"","mnemonics":[],"snippet":"이 현"},{"no":342,"page":90,"art":"","mnemonics":[],"snippet":"- 90 - 9.4.3 파라미터발명 ⋅ 일반적인 제법발명의 경우 [ ] ①"},{"no":343,"page":90,"art":"","mnemonics":[],"snippet":"파라미터발명 ⋅ 일반적인 제법발명의 경우 [ ] ① 파라미터 제법발명의 경우 ["},{"no":344,"page":90,"art":"","mnemonics":[],"snippet":"⋅ 일반적인 제법발명의 경우 [ ] ① 파라미터 제법발명의 경우 [ ]"},{"no":345,"page":90,"art":"","mnemonics":[],"snippet":"[ ] ②"},{"no":346,"page":91,"art":"","mnemonics":[],"snippet":"- 91 - 9.4.5 결정형 발명 10.1 청구항 PbP 법리 [ ]"},{"no":347,"page":91,"art":"","mnemonics":[],"snippet":"10.1 청구항 PbP 법리 [ ] ① 청구항의 유형 (i) [PbP ]"},{"no":348,"page":91,"art":"","mnemonics":[],"snippet":"사안 [ ] 원칙 [ ] ① 청구항의 유형 (i) [PbP ]"},{"no":349,"page":92,"art":"","mnemonics":[],"snippet":"10.3 기능식 청구항 특허요건 판단 시 - 判例 청구범위 해석원리 [ ] ① 기능식 청구항 마찬가지 ["},{"no":350,"page":92,"art":"","mnemonics":[],"snippet":"] ② 침해요건 판단 시 - 判例 청구범위 기준의 원칙 [ ] ① 보충해석 법리 [ ]"},{"no":351,"page":93,"art":"","mnemonics":[],"snippet":"- 93 - 10.4 젭슨 청구항 @ 사실인정의 문제 [ ] ① 사 증명책임"},{"no":352,"page":93,"art":"","mnemonics":[],"snippet":"전합 - 判例 심사절차 특징 [ ] ① 출원경과 중의 공지자인 반영 필요성 [ ]"}]</script>
-<script type="application/json" id="chunk-manifest">{"v":1,"chunks":{"ox-ipr":"data/ox-ipr.json?v=23084468","ox-civil":"data/ox-civil.json?v=ee0ca12a","recall-data":"data/recall-data.json?v=619dd9b1","quiz-data":"data/quiz-data.json?v=18f4972f","science-data":"data/science-data.json?v=71838f2b","principle-drill-data":"data/principle-drill-data.json?v=86a5acb3","science-weak-ox-data":"data/science-weak-ox-data.json?v=761715f4","science-memo-drill-data":"data/science-memo-drill-data.json?v=46577968","chem-eq-builds-data":"data/chem-eq-builds-data.json?v=ed100697","chem-interactive-data":"data/chem-interactive-data.json?v=467175a6","law-articles-pack":"data/law-articles-pack.json?v=008210e2","cases-383-data":"data/cases-383-data.json?v=8986fb37"},"oxMeta":{"특허법":1276,"상표법":632,"디자인보호법":912,"민법":2513}}</script>
+<script type="application/json" id="chunk-manifest">{"v":1,"chunks":{"ox-ipr":"data/ox-ipr.json?v=23084468","ox-civil":"data/ox-civil.json?v=ee0ca12a","recall-data":"data/recall-data.json?v=619dd9b1","civil-concept-data":"data/civil-concept-data.json?v=fa6b984b","quiz-data":"data/quiz-data.json?v=18f4972f","science-data":"data/science-data.json?v=71838f2b","principle-drill-data":"data/principle-drill-data.json?v=86a5acb3","science-weak-ox-data":"data/science-weak-ox-data.json?v=761715f4","science-memo-drill-data":"data/science-memo-drill-data.json?v=46577968","chem-eq-builds-data":"data/chem-eq-builds-data.json?v=ed100697","chem-interactive-data":"data/chem-interactive-data.json?v=467175a6","law-articles-pack":"data/law-articles-pack.json?v=008210e2","cases-383-data":"data/cases-383-data.json?v=8986fb37"},"oxMeta":{"특허법":1276,"상표법":632,"디자인보호법":912,"민법":2513}}</script>
 <script type="application/json" id="memo-drill-data">[{"id":"cmp-01-intl-filing","law":"3법 비교","category":"국제출원","title":"국제출원 3법 비교 (PCT · 마드리드 · 헤이그)","source":"산업재산권법.md > 비교 > 국제출원","columns":["구분","특허법","상표법","디자인보호법"],"rows":[{"label":"기초출원(등록)","cells":[{"ans":"X","opts":["O","X"]},{"ans":"O","opts":["O","X"]},{"ans":"X","opts":["O","X"]}]},{"label":"자동지정","cells":[{"ans":"O","opts":["O","X"]},{"ans":"X","opts":["O","X"]},{"ans":"X","opts":["O","X"]}]},{"label":"대한민국 지정국 지정","cells":[{"ans":"O","opts":["O","X"]},{"ans":"X","opts":["O","X"]},{"ans":"O","opts":["O","X"]}]},{"label":"사후지정","cells":[{"ans":"X","opts":["O","X"]},{"ans":"O","opts":["O","X"]},{"ans":"X","opts":["O","X"]}]},{"label":"국제공개","cells":[{"ans":"우선일로부터 18개월 후","opts":["우선일로부터 18개월 후","국제등록일로부터 12개월 후","-"]},{"ans":"-","opts":["우선일로부터 18개월 후","국제등록일로부터 12개월 후","-"]},{"ans":"국제등록일로부터 12개월 후","opts":["우선일로부터 18개월 후","국제등록일로부터 12개월 후","-"]}]},{"label":"국제사무국 도달 제한 기간","cells":[{"ans":"-","opts":["-","1개월 이내","2개월 이내"]},{"ans":"2개월 이내","opts":["-","1개월 이내","2개월 이내"]},{"ans":"1개월 이내","opts":["-","1개월 이내","2개월 이내"]}]},{"label":"종속성","cells":[{"ans":"X","opts":["X","5년","10년"]},{"ans":"5년","opts":["X","5년","10년"]},{"ans":"X","opts":["X","5년","10년"]}]}],"note":"상표법(마드리드)만 기초출원·사후지정·5년 종속성이 있고 대한민국(본국) 지정은 불가. 국제공개는 특허 우선일+18개월, 디자인 국제등록일+12개월(상표 없음). 국제사무국 도달 제한은 상표 2개월, 디자인 1개월."},{"id":"cmp-02-intl-special","law":"3법 비교","category":"국제출원 특례","title":"국제출원 특례 3법 비교 (보정 · 미적용 제도 · 송달)","source":"산업재산권법.md > 비교 > 국제출원 > 특례","columns":["구분","특허법","상표법","디자인보호법"],"rows":[{"label":"보정 시기","cells":[{"ans":"수수료·번역문·기준일 경과 후","opts":["수수료·번역문·기준일 경과 후","거절이유통지 받은 경우만","국제등록공개가 있는 날부터"]},{"ans":"거절이유통지 받은 경우만","opts":["수수료·번역문·기준일 경과 후","거절이유통지 받은 경우만","국제등록공개가 있는 날부터"]},{"ans":"국제등록공개가 있는 날부터","opts":["수수료·번역문·기준일 경과 후","거절이유통지 받은 경우만","국제등록공개가 있는 날부터"]}]},{"label":"재심사청구 / 우선심사 / 직권재심사","cells":[{"ans":"O","opts":["O","X"]},{"ans":"X","opts":["O","X"]},{"ans":"O","opts":["O","X"]}]},{"label":"직권보정","cells":[{"ans":"O","opts":["O","X"]},{"ans":"X","opts":["O","X"]},{"ans":"X","opts":["O","X"]}]},{"label":"국제등록 존속·갱신 단위","cells":[{"ans":"-","opts":["-","5년","10년"]},{"ans":"10년","opts":["-","5년","10년"],"sub":"마드리드 국제등록 10년 갱신(헤이그는 5년 단위)"},{"ans":"5년","opts":["-","5년","10년"],"sub":"헤이그 국제등록 5년 단위 갱신"}]},{"label":"거절이유통지 경로","cells":[{"ans":"출원인(국내관리인) 직접","opts":["출원인(국내관리인) 직접","국제사무국 경유"]},{"ans":"국제사무국 경유","opts":["출원인(국내관리인) 직접","국제사무국 경유"]},{"ans":"국제사무국 경유","opts":["출원인(국내관리인) 직접","국제사무국 경유"]}]},{"label":"등록결정등본 송달 경로","cells":[{"ans":"출원인 직접","opts":["출원인 직접","국제사무국 경유"]},{"ans":"국제사무국 경유","opts":["출원인 직접","국제사무국 경유"]},{"ans":"출원인 직접","opts":["출원인 직접","국제사무국 경유"]}]}],"note":"마드리드는 재심사·우선심사·직권재심사·직권보정 모두 X. 헤이그는 직권보정 X, 거절이유통지는 국제사무국 경유지만 등록결정등본은 직접 송달."},{"id":"cmp-03-capacity-party","law":"3법 비교","category":"절차 총칙","title":"행위능력 예외 · 법인이 아닌 사단 · 지정기일 변경","source":"산업재산권법.md > 비교 > 행위능력·법인 아닌 사단·지정기일","columns":["구분","특허법","상표법","디자인보호법"],"rows":[{"label":"후견감독인 동의 불요 (취소/이의)","cells":[{"ans":"특허취소신청","opts":["특허취소신청","상대방 청구 이의신청","해당 없음"]},{"ans":"상대방 청구 이의신청","opts":["특허취소신청","상대방 청구 이의신청","해당 없음"]},{"ans":"상대방 청구 이의신청","opts":["특허취소신청","상대방 청구 이의신청","해당 없음"]}]},{"label":"비법인사단: 출원심사청구인","cells":[{"ans":"O","opts":["O","X"]},{"ans":"X","opts":["O","X"]},{"ans":"X","opts":["O","X"]}]},{"label":"비법인사단: 취소/이의신청인","cells":[{"ans":"특허취소신청인","opts":["특허취소신청인","이의신청인","불가"]},{"ans":"이의신청인","opts":["특허취소신청인","이의신청인","불가"]},{"ans":"이의신청인","opts":["특허취소신청인","이의신청인","불가"]}]},{"label":"지정기일의 변경 주체","cells":[{"ans":"심판장","opts":["심판장","심판장 또는 심사관","지식재산처장"]},{"ans":"심판장 또는 심사관","opts":["심판장","심판장 또는 심사관","지식재산처장"]},{"ans":"심판장 또는 심사관","opts":["심판장","심판장 또는 심사관","지식재산처장"]}]},{"label":"중단 절차 수계신청 (상대방)","cells":[{"ans":"수계명령 요청","opts":["수계명령 요청","직접 수계신청"]},{"ans":"직접 수계신청","opts":["수계명령 요청","직접 수계신청"]},{"ans":"수계명령 요청","opts":["수계명령 요청","직접 수계신청"]}]}],"note":"지정기일 변경은 특허법만 심판장(상표·디자인은 심판장 또는 심사관). 수계신청은 상표법만 상대방이 직접 수계신청 가능(특허·디자인은 수계명령 요청)."},{"id":"cmp-04-req-amend","law":"3법 비교","category":"등록요건 · 실체보정","title":"선출원 · 확대된 선출원 · 실체보정 3법 비교","source":"산업재산권법.md > 비교 > 등록요건·실체보정","columns":["구분","특허법","상표법","디자인보호법"],"rows":[{"label":"선출원: 동일인 간 적용","cells":[{"ans":"적용 O","opts":["적용 O","적용 X"]},{"ans":"적용 X","opts":["적용 O","적용 X"]},{"ans":"적용 O","opts":["적용 O","적용 X"]}]},{"label":"확대된 선출원: 발명자/창작자 동일","cells":[{"ans":"적용 X","opts":["적용 O","적용 X","제도 없음(-)"]},{"ans":"제도 없음(-)","opts":["적용 O","적용 X","제도 없음(-)"]},{"ans":"적용 O","opts":["적용 O","적용 X","제도 없음(-)"]}]},{"label":"실체보정(거절이유 없을 때)","cells":[{"ans":"결정 등본 송달 전까지","opts":["결정 등본 송달 전까지","출원공고의 때까지","결정 통지서 발송 전까지"]},{"ans":"출원공고의 때까지","opts":["결정 등본 송달 전까지","출원공고의 때까지","결정 통지서 발송 전까지"]},{"ans":"결정 통지서 발송 전까지","opts":["결정 등본 송달 전까지","출원공고의 때까지","결정 통지서 발송 전까지"]}]},{"label":"보정범위 위반 착오등록 효과","cells":[{"ans":"사안에 따라 무효사유","opts":["사안에 따라 무효사유","보정서 제출일 = 출원일(40조)","보정서 제출일 = 출원일"]},{"ans":"보정서 제출일 = 출원일(40조)","opts":["사안에 따라 무효사유","보정서 제출일 = 출원일(40조)","보정서 제출일 = 출원일"]},{"ans":"보정서 제출일 = 출원일","opts":["사안에 따라 무효사유","보정서 제출일 = 출원일(40조)","보정서 제출일 = 출원일"]}]}],"note":"특허는 송달 전 vs 디자인은 발송 전 vs 상표는 출원공고 전! 확대된 선출원은 특허는 발명자 동일 시 미적용이지만 디자인은 창작자 동일에도 적용(출원인 동일만 제외)."},{"id":"cmp-05-div-conv-pub","law":"3법 비교","category":"출원 · 공개 · 보상금","title":"분할 · 변경 · 조약우선권 · 출원공개 · 보상금 3법 비교","source":"산업재산권법.md > 비교 > 분할·변경·우선권·공개·보상금","columns":["구분","특허법","상표법","디자인보호법"],"rows":[{"label":"분할출원에서 최초 우선권주장","cells":[{"ans":"X","opts":["O","X"]},{"ans":"O","opts":["O","X"]},{"ans":"O","opts":["O","X"]}]},{"label":"변경출원 제도 존재","cells":[{"ans":"O","opts":["O","X"]},{"ans":"O","opts":["O","X"]},{"ans":"X","opts":["O","X"]}]},{"label":"조약우선권: 정당한 사유 기간연장","cells":[{"ans":"X","opts":["O","X"]},{"ans":"X","opts":["O","X"]},{"ans":"O","opts":["O","X"]}]},{"label":"출원공개제도 존재","cells":[{"ans":"O","opts":["O","X"]},{"ans":"X","opts":["O","X"]},{"ans":"O","opts":["O","X"]}]},{"label":"보상금(손실보상): 서면경고 필수","cells":[{"ans":"필수 아님(-)","opts":["필수요건","필수 아님(-)"]},{"ans":"필수요건","opts":["필수요건","필수 아님(-)"]},{"ans":"필수 아님(-)","opts":["필수요건","필수 아님(-)"]}]},{"label":"보상금 산정 기준","cells":[{"ans":"합리적 보상금","opts":["합리적 보상금","업무상 손실"]},{"ans":"업무상 손실","opts":["합리적 보상금","업무상 손실"]},{"ans":"합리적 보상금","opts":["합리적 보상금","업무상 손실"]}]}],"note":"분할출원 최초 우선권주장은 특허만 X(상표·디자인 O). 조약우선권 정당한 사유 기간연장은 디자인만 O. 보상금 서면경고 필수 및 업무상 손실은 상표만."},{"id":"cmp-06-exam-notice","law":"3법 비교","category":"심사 · 전문기관","title":"심사 · 전문기관 · 거절이유통지 3법 비교","source":"산업재산권법.md > 비교 > 심사·전문기관·거절이유통지","columns":["구분","특허법","상표법","디자인보호법"],"rows":[{"label":"심사 순위","cells":[{"ans":"심사청구 순위","opts":["심사청구 순위","출원의 순위"]},{"ans":"출원의 순위","opts":["심사청구 순위","출원의 순위"]},{"ans":"출원의 순위","opts":["심사청구 순위","출원의 순위"]}]},{"label":"우선심사 신청인","cells":[{"ans":"누구든지","opts":["누구든지","출원인·이해관계인"]},{"ans":"출원인·이해관계인","opts":["누구든지","출원인·이해관계인"]},{"ans":"누구든지","opts":["누구든지","출원인·이해관계인"]}]},{"label":"정보제공 제출처","cells":[{"ans":"지식재산처장","opts":["지식재산처장","지식재산처장·특허심판원장"]},{"ans":"지식재산처장·특허심판원장","opts":["지식재산처장","지식재산처장·특허심판원장"]},{"ans":"지식재산처장·특허심판원장","opts":["지식재산처장","지식재산처장·특허심판원장"]}]},{"label":"전문기관 제도","cells":[{"ans":"등록제","opts":["등록제","지정제"]},{"ans":"등록제","opts":["등록제","지정제"]},{"ans":"지정제","opts":["등록제","지정제"]}]},{"label":"거절이유 의견서 제출기간","cells":[{"ans":"4개월","opts":["2개월","4개월","6개월"]},{"ans":"2개월","opts":["2개월","4개월","6개월"]},{"ans":"2개월","opts":["2개월","4개월","6개월"]}]},{"label":"절차계속신청제도","cells":[{"ans":"X","opts":["O","X"]},{"ans":"O","opts":["O","X"]},{"ans":"X","opts":["O","X"]}]}],"note":"전문기관은 특허·상표 등록제 vs 디자인 지정제. 우선심사는 상표만 출원인·이해관계인 한정. 절차계속신청은 상표법만 O, 거절이유 의견서 제출기간은 특허 4개월 vs 상표·디자인 2개월."},{"id":"cmp-07-ex-officio","law":"3법 비교","category":"직권보정 · 직권재심사","title":"심사관 직권보정 · 직권재심사 3법 비교","source":"산업재산권법.md > 비교 > 심사관의 직권보정·직권재심사","columns":["구분","특허법","상표법","디자인보호법"],"rows":[{"label":"직권보정 시기","cells":[{"ans":"등록결정","opts":["등록결정","공고결정"]},{"ans":"공고결정","opts":["등록결정","공고결정"]},{"ans":"등록결정","opts":["등록결정","공고결정"]}]},{"label":"직권보정 의견서 제출기간","cells":[{"ans":"특허료를 낼 때까지","opts":["특허료를 낼 때까지","출원공고기간(30일)","등록료를 낼 때까지"]},{"ans":"출원공고기간(30일)","opts":["특허료를 낼 때까지","출원공고기간(30일)","등록료를 낼 때까지"]},{"ans":"등록료를 낼 때까지","opts":["특허료를 낼 때까지","출원공고기간(30일)","등록료를 낼 때까지"]}]},{"label":"직권재심사 예외사유 핵심","cells":[{"ans":"배경기술·다항제·1특허출원범위","opts":["배경기술·다항제·1특허출원범위","1상표 1출원 위반","관련·일부심사·1디자인·복수·한벌 위반"]},{"ans":"1상표 1출원 위반","opts":["배경기술·다항제·1특허출원범위","1상표 1출원 위반","관련·일부심사·1디자인·복수·한벌 위반"]},{"ans":"관련·일부심사·1디자인·복수·한벌 위반","opts":["배경기술·다항제·1특허출원범위","1상표 1출원 위반","관련·일부심사·1디자인·복수·한벌 위반"]}]}],"note":"직권보정은 상표만 출원공고결정 시(의견서=공고기간 30일), 특허·디자인은 등록결정 시(등록료 납부 전). 직권재심사는 경미한 절차적 기재요건 위반을 제외."},{"id":"cmp-08-opposition","law":"3법 비교","category":"이의신청 · 취소신청","title":"이의신청 (특허취소신청) 6대 항목 3법 비교","source":"산업재산권법.md > 비교 > 이의신청 (특허취소신청)","columns":["구분","특허법 (취소)","상표법","디자인보호법"],"rows":[{"label":"합의체 구성","cells":[{"ans":"3인 또는 5인","opts":["3인","3인 또는 5인"]},{"ans":"3인","opts":["3인","3인 또는 5인"]},{"ans":"3인","opts":["3인","3인 또는 5인"]}]},{"label":"이유 등의 보정기간","cells":[{"ans":"취소신청기간(공고 후 6개월)","opts":["취소신청기간(공고 후 6개월)","이의신청기간 지난 후 30일","이의신청한 날부터 30일"]},{"ans":"이의신청기간 지난 후 30일","opts":["취소신청기간(공고 후 6개월)","이의신청기간 지난 후 30일","이의신청한 날부터 30일"]},{"ans":"이의신청한 날부터 30일","opts":["취소신청기간(공고 후 6개월)","이의신청기간 지난 후 30일","이의신청한 날부터 30일"]}]},{"label":"각하결정 주체","cells":[{"ans":"심판장(방식) / 심판관합의체(적법)","opts":["심판장(방식) / 심판관합의체(적법)","심사관합의체","심사장"]},{"ans":"심사관합의체","opts":["심판장(방식) / 심판관합의체(적법)","심사관합의체","심사장"]},{"ans":"심사장","opts":["심판장(방식) / 심판관합의체(적법)","심사관합의체","심사장"]}]},{"label":"취하 규정","cells":[{"ans":"결정등본 송달 전(이유통지 후 X)","opts":["결정등본 송달 전(이유통지 후 X)","규정 X","의견진술통지·결정등본 송달 전"]},{"ans":"규정 X","opts":["결정등본 송달 전(이유통지 후 X)","규정 X","의견진술통지·결정등본 송달 전"]},{"ans":"의견진술통지·결정등본 송달 전","opts":["결정등본 송달 전(이유통지 후 X)","규정 X","의견진술통지·결정등본 송달 전"]}]},{"label":"취소결정 시 송달 주체","cells":[{"ans":"심판장","opts":["심판장","지식재산처장","심사장"]},{"ans":"지식재산처장","opts":["심판장","지식재산처장","심사장"]},{"ans":"심사장","opts":["심판장","지식재산처장","심사장"]}]},{"label":"송달 대상 범위","cells":[{"ans":"신청인·특허권자·참가인·참가거부자","opts":["신청인·특허권자·참가인·참가거부자","이의신청인·출원인","이의신청인·디자인권자"]},{"ans":"이의신청인·출원인","opts":["신청인·특허권자·참가인·참가거부자","이의신청인·출원인","이의신청인·디자인권자"]},{"ans":"이의신청인·디자인권자","opts":["신청인·특허권자·참가인·참가거부자","이의신청인·출원인","이의신청인·디자인권자"]}]}],"note":"단골 함정: 보정기간(상표=기간 만료 후 30일 vs 디자인=신청일부터 30일), 각하결정(상표=심사관합의체 vs 디자인=심사장), 송달주체(특허=심판장, 상표=지식재산처장, 디자인=심사장)."},{"id":"cmp-09-fees","law":"3법 비교","category":"등록료 · 수수료","title":"등록료 납부 · 반환 제외 3법 비교","source":"산업재산권법.md > 비교 > 등록료","columns":["구분","특허법","상표법","디자인보호법"],"rows":[{"label":"심사청구료 반환","cells":[{"ans":"결정 전 취하 시 반환 가능","opts":["결정 전 취하 시 반환 가능","조문 없음(-)"]},{"ans":"조문 없음(-)","opts":["결정 전 취하 시 반환 가능","조문 없음(-)"]},{"ans":"조문 없음(-)","opts":["결정 전 취하 시 반환 가능","조문 없음(-)"]}]},{"label":"등록료 납부 방식","cells":[{"ans":"설정 시 3년분 일시납","opts":["설정 시 3년분 일시납","설정·갱신 시 2회 분할납부 가능"]},{"ans":"설정·갱신 시 2회 분할납부 가능","opts":["설정 시 3년분 일시납","설정·갱신 시 2회 분할납부 가능"]},{"ans":"설정 시 3년분 일시납","opts":["설정 시 3년분 일시납","설정·갱신 시 2회 분할납부 가능"]}]},{"label":"출원료 반환 제외 출원","cells":[{"ans":"분할·분리·변경출원","opts":["분할·분리·변경출원","분할·변경·국제상표출원","분할출원"]},{"ans":"분할·변경·국제상표출원","opts":["분할·분리·변경출원","분할·변경·국제상표출원","분할출원"]},{"ans":"분할출원","opts":["분할·분리·변경출원","분할·변경·국제상표출원","분할출원"]}]},{"label":"출원료 반환 제외 단계","cells":[{"ans":"우선심사 신청 시","opts":["우선심사 신청 시","우선심사·거절통지·등록결정 후"]},{"ans":"우선심사 신청 시","opts":["우선심사 신청 시","우선심사·거절통지·등록결정 후"]},{"ans":"우선심사·거절통지·등록결정 후","opts":["우선심사 신청 시","우선심사·거절통지·등록결정 후"]}]},{"label":"상속인 이전등록 미이행 소멸","cells":[{"ans":"-","opts":["-","사망일부터 3년 다음 날"]},{"ans":"사망일부터 3년 다음 날","opts":["-","사망일부터 3년 다음 날"]},{"ans":"-","opts":["-","사망일부터 3년 다음 날"]}]}],"note":"출원료 반환 제외 단계에서 디자인보호법만 우선심사 외에 거절통지·등록결정 후도 제외. 상속인 이전등록 미이행으로 인한 소멸(3년)은 상표법 고유 규정."},{"id":"cmp-10-license","law":"3법 비교","category":"실시권 · 사용권","title":"전용실시권 · 통상실시권 · 저촉 통상사용권 3법 비교","source":"산업재산권법.md > 비교 > 저촉·실시권","columns":["구분","특허법","상표법","디자인보호법"],"rows":[{"label":"저촉 통상실시(사용)권: 선행권리","cells":[{"ans":"디자인권","opts":["디자인권","특허·실용·디자인권"]},{"ans":"특허·실용·디자인권","opts":["디자인권","특허·실용·디자인권"]},{"ans":"특허·실용·디자인권","opts":["디자인권","특허·실용·디자인권"]}]},{"label":"저촉 통상실시(사용)권: 부정경쟁목적 X 요건","cells":[{"ans":"-","opts":["-","부정경쟁의 목적 없이"]},{"ans":"부정경쟁의 목적 없이","opts":["-","부정경쟁의 목적 없이"]},{"ans":"-","opts":["-","부정경쟁의 목적 없이"]}]},{"label":"전용실시(사용)권: 이전 요건","cells":[{"ans":"실시사업과 함께 OR 권리자 동의","opts":["실시사업과 함께 OR 권리자 동의","상표권자의 동의"]},{"ans":"상표권자의 동의","opts":["실시사업과 함께 OR 권리자 동의","상표권자의 동의"]},{"ans":"실시사업과 함께 OR 권리자 동의","opts":["실시사업과 함께 OR 권리자 동의","상표권자의 동의"]}]},{"label":"전용실시(사용)권: 등록의 효력","cells":[{"ans":"효력발생요건","opts":["효력발생요건","제3자 대항요건"]},{"ans":"제3자 대항요건","opts":["효력발생요건","제3자 대항요건"]},{"ans":"효력발생요건","opts":["효력발생요건","제3자 대항요건"]}]},{"label":"질권 법정실시(사용)권 범위","cells":[{"ans":"해당 특허발명","opts":["해당 특허발명","사용 중인 상품 한정","등록디자인 및 유사디자인"]},{"ans":"사용 중인 상품 한정","opts":["해당 특허발명","사용 중인 상품 한정","등록디자인 및 유사디자인"]},{"ans":"등록디자인 및 유사디자인","opts":["해당 특허발명","사용 중인 상품 한정","등록디자인 및 유사디자인"]}]}],"note":"상표법 전용사용권 등록은 제3자 대항요건(특허·디자인은 효력발생요건)! 전용·통상사용권 이전 시 상표법은 '실시사업과 함께' 단서 없이 상표권자 동의(일반승계 제외) 필요."},{"id":"cmp-11-infringe-trial","law":"3법 비교","category":"침해 · 심판 · 보칙","title":"침해 · 심판 · 서류열람 · 몰수 3법 비교","source":"산업재산권법.md > 비교 > 침해·심판·보칙","columns":["구분","특허법","상표법","디자인보호법"],"rows":[{"label":"침해죄 유형","cells":[{"ans":"반의사불벌죄","opts":["반의사불벌죄","비친고죄"]},{"ans":"비친고죄","opts":["반의사불벌죄","비친고죄"]},{"ans":"반의사불벌죄","opts":["반의사불벌죄","비친고죄"]}]},{"label":"자료/서류 제출명령 범위","cells":[{"ans":"침해의 증명 + 손해액 산정","opts":["침해의 증명 + 손해액 산정","손해 계산에 필요한 서류"]},{"ans":"손해 계산에 필요한 서류","opts":["침해의 증명 + 손해액 산정","손해 계산에 필요한 서류"]},{"ans":"손해 계산에 필요한 서류","opts":["침해의 증명 + 손해액 산정","손해 계산에 필요한 서류"]}]},{"label":"미공개 서류 열람 제한","cells":[{"ans":"제한 O","opts":["제한 O","명시적 제한 없음"]},{"ans":"명시적 제한 없음","opts":["제한 O","명시적 제한 없음"]},{"ans":"제한 O","opts":["제한 O","명시적 제한 없음"]}]},{"label":"권리범위확인심판 일부취하","cells":[{"ans":"O","opts":["O","규정 X","-"]},{"ans":"규정 X","opts":["O","규정 X","-"]},{"ans":"-","opts":["O","규정 X","-"]}]},{"label":"보칙: 몰수 특징","cells":[{"ans":"피해자 청구 교부","opts":["피해자 청구 교부","침해물·제작용구 재료 몰수"]},{"ans":"침해물·제작용구 재료 몰수","opts":["피해자 청구 교부","침해물·제작용구 재료 몰수"]},{"ans":"피해자 청구 교부","opts":["피해자 청구 교부","침해물·제작용구 재료 몰수"]}]}],"note":"침해죄는 특허·디자인 반의사불벌죄 vs 상표 비친고죄. 침해 증명 자료 제출명령까지 명시된 것은 특허법."},{"id":"cmp-12-partial-withdraw","law":"3법 비교","category":"심판 일부취하","title":"일부취하 허용 심판 3법 비교","source":"산업재산권법.md > 비교 > 심판 > 일부취하 허용 심판","columns":["심판 종류","특허법","상표법","디자인보호법"],"rows":[{"label":"무효심판 (특허/상표등록)","cells":[{"ans":"O","opts":["O","X"]},{"ans":"O","opts":["O","X"]},{"ans":"X","opts":["O","X"]}]},{"label":"권리범위확인심판","cells":[{"ans":"O","opts":["O","X"]},{"ans":"X","opts":["O","X"]},{"ans":"X","opts":["O","X"]}]},{"label":"지정상품추가/갱신/상품분류전환 무효심판","cells":[{"ans":"X","opts":["O","X"]},{"ans":"O","opts":["O","X"]},{"ans":"X","opts":["O","X"]}]},{"label":"거절결정불복심판 (일부취하)","cells":[{"ans":"X","opts":["O","X"]},{"ans":"O","opts":["O","X"]},{"ans":"X","opts":["O","X"]}]}],"note":"특허는 무효심판·권리범위확인심판(청구항별), 상표는 각종 무효심판 및 거절결정불복심판(지정상품별), 디자인보호법은 일부취하 허용 심판 규정 없음."},{"id":"pt-01-patent-req-matrix","law":"특허법","category":"특허요건 · 사유 매트릭스","title":"특허요건 vs 거절 · 정보제공 · 무효 · 취소 사유","source":"산업재산권법.md > 특허법 > 암기 Point > 특허요건","columns":["특허요건","거절이유","정보제공","특허무효","특허취소"],"rows":[{"label":"외국인 권리능력 / 특허받을 수 있는 자 / 공동출원","cells":[{"ans":"O","opts":["O","X"]},{"ans":"O","opts":["O","X"]},{"ans":"O","opts":["O","X"]},{"ans":"X","opts":["O","X"]}]},{"label":"산업상 이용 / 신규성 / 진보성 / 확대된 선원 / 선출원","cells":[{"ans":"O","opts":["O","X"]},{"ans":"O","opts":["O","X"]},{"ans":"O","opts":["O","X"]},{"ans":"O","opts":["O","X"],"sub":"29①2호·②·③, 36조(선출원)"}]},{"label":"특허를 받을 수 없는 발명 (공서양속 등)","cells":[{"ans":"O","opts":["O","X"]},{"ans":"O","opts":["O","X"]},{"ans":"O","opts":["O","X"]},{"ans":"X","opts":["O","X"]}]},{"label":"실시가능 / 뒷받침 / 명확성 요건","cells":[{"ans":"O","opts":["O","X"]},{"ans":"O","opts":["O","X"]},{"ans":"O","opts":["O","X"]},{"ans":"X","opts":["O","X"]}]},{"label":"실체보정 범위(*외국어보정 무효X) / 분할·분리·변경 범위","cells":[{"ans":"O","opts":["O","X"]},{"ans":"O","opts":["O","X"]},{"ans":"O","opts":["O","X"],"sub":"외국어특허출원 보정 제외"},{"ans":"X","opts":["O","X"]}]},{"label":"조약을 위반한 경우","cells":[{"ans":"O","opts":["O","X"]},{"ans":"O","opts":["O","X"]},{"ans":"O","opts":["O","X"]},{"ans":"X","opts":["O","X"]}]},{"label":"배경기술 기재 / 다항제 기재 / 1특허출원 범위","cells":[{"ans":"O","opts":["O","X"]},{"ans":"X","opts":["O","X"]},{"ans":"X","opts":["O","X"]},{"ans":"X","opts":["O","X"]}]},{"label":"특허 후 권리능력 상실 또는 조약 위반","cells":[{"ans":"X","opts":["O","X"]},{"ans":"X","opts":["O","X"]},{"ans":"O","opts":["O","X"],"sub":"후발적 무효사유"},{"ans":"X","opts":["O","X"]}]}],"note":"특허취소사유는 오직 선행기술 관련(신규성·진보성·확대된 선원·선출원)만 O! 배경기술·다항제·1특허출원 범위는 거절이유만 O(정보제공·무효·취소 모두 X). 외국어특허출원 보정범위 위반은 특허무효사유 X."},{"id":"pt-02-statutory-license","law":"특허법","category":"법정실시권","title":"특허 법정실시권 9종 비교 (실시범위 · 요건 · 대가)","source":"산업재산권법.md > 특허법 > 암기 Point > 법정실시권","columns":["법정실시권 종류","실시범위","요건","대가"],"rows":[{"label":"직무발명","cells":[{"ans":"특허발명 전체","opts":["특허발명 전체","국내 사업목적범위","디자인권/원권리 범위"]},{"ans":"-","opts":["-","선의"]},{"ans":"무상","opts":["무상","유상","권자 무상 / 실시권자 유상"]}]},{"label":"특허료 추가납부 등으로 회복한 특허권","cells":[{"ans":"국내 사업목적범위","opts":["특허발명 전체","국내 사업목적범위","디자인권/원권리 범위"]},{"ans":"선의","opts":["-","선의"]},{"ans":"유상","opts":["무상","유상","권자 무상 / 실시권자 유상"]}]},{"label":"선사용","cells":[{"ans":"국내 사업목적범위","opts":["특허발명 전체","국내 사업목적범위","디자인권/원권리 범위"]},{"ans":"선의","opts":["-","선의"]},{"ans":"무상","opts":["무상","유상","권자 무상 / 실시권자 유상"]}]},{"label":"특허권 이전등록 전의 실시","cells":[{"ans":"국내 사업목적범위","opts":["특허발명 전체","국내 사업목적범위","디자인권/원권리 범위"]},{"ans":"선의","opts":["-","선의"]},{"ans":"유상","opts":["무상","유상","권자 무상 / 실시권자 유상"]}]},{"label":"무효심판청구 등록 전의 실시 (중용권)","cells":[{"ans":"국내 사업목적범위","opts":["특허발명 전체","국내 사업목적범위","디자인권/원권리 범위"]},{"ans":"선의","opts":["-","선의"]},{"ans":"유상","opts":["무상","유상","권자 무상 / 실시권자 유상"]}]},{"label":"선출원·동일자출원 디자인권 존속기간 만료","cells":[{"ans":"디자인권/원권리 범위","opts":["특허발명 전체","국내 사업목적범위","디자인권/원권리 범위"]},{"ans":"-","opts":["-","선의"]},{"ans":"권자 무상 / 실시권자 유상","opts":["무상","유상","권자 무상 / 실시권자 유상"]}]},{"label":"질권행사 등으로 인한 특허권 이전","cells":[{"ans":"특허발명 전체","opts":["특허발명 전체","국내 사업목적범위","디자인권/원권리 범위"]},{"ans":"-","opts":["-","선의"]},{"ans":"유상","opts":["무상","유상","권자 무상 / 실시권자 유상"]}]},{"label":"재심으로 회복한 특허권 (선사용자)","cells":[{"ans":"국내 사업목적범위","opts":["특허발명 전체","국내 사업목적범위","원통상실시권 사업목적"]},{"ans":"선의","opts":["-","선의"]},{"ans":"무상","opts":["무상","유상","권자 무상 / 실시권자 유상"]}]},{"label":"재심으로 통상실시권 상실한 원권리자","cells":[{"ans":"원통상실시권 사업목적","opts":["특허발명 전체","국내 사업목적범위","원통상실시권 사업목적"]},{"ans":"선의","opts":["-","선의"]},{"ans":"유상","opts":["무상","유상","권자 무상 / 실시권자 유상"]}]}],"note":"무상 4인방 암기: ① 직무발명 ② 선사용 ③ 디자인권 만료 후 디자인권자 본인 ④ 재심으로 회복한 특허권 선사용자! 특허발명 전체 범위는 직무발명·질권행사 2개뿐."},{"id":"pt-03-criminal-penalties","law":"특허법","category":"침해 · 형사벌칙","title":"특허법 형사벌칙 7종 비교 (징역 · 벌금 · 친고죄 · 양벌)","source":"산업재산권법.md > 특허법 > 암기 Point > 침해죄","columns":["죄명","징역","벌금","친고죄","양벌규정"],"rows":[{"label":"침해죄","cells":[{"ans":"7년","opts":["3년","5년","7년"]},{"ans":"1억","opts":["3천만","5천만","1억"]},{"ans":"X(반의사불벌)","opts":["O","X","X(반의사불벌)"]},{"ans":"O(법인3억)","opts":["O(법인3억)","O(법인1억)","O(법인6천만)","X"]}]},{"label":"비밀누설죄 (전문심리위원 2년/1천만)","cells":[{"ans":"5년","opts":["3년","5년","7년"]},{"ans":"5천만","opts":["3천만","5천만","1억"]},{"ans":"X","opts":["O","X","X(반의사불벌)"]},{"ans":"X","opts":["O(법인3억)","O(법인1억)","O(법인6천만)","X"]}]},{"label":"위증죄","cells":[{"ans":"5년","opts":["3년","5년","7년"]},{"ans":"5천만","opts":["3천만","5천만","1억"]},{"ans":"X","opts":["O","X","X(반의사불벌)"]},{"ans":"X","opts":["O(법인3억)","O(법인1억)","O(법인6천만)","X"]}]},{"label":"허위표시의 죄","cells":[{"ans":"3년","opts":["3년","5년","7년"]},{"ans":"3천만","opts":["3천만","5천만","1억"]},{"ans":"X","opts":["O","X","X(반의사불벌)"]},{"ans":"O(법인6천만)","opts":["O(법인3억)","O(법인1억)","O(법인6천만)","X"]}]},{"label":"거짓행위의 죄","cells":[{"ans":"3년","opts":["3년","5년","7년"]},{"ans":"3천만","opts":["3천만","5천만","1억"]},{"ans":"X","opts":["O","X","X(반의사불벌)"]},{"ans":"O(법인6천만)","opts":["O(법인3억)","O(법인1억)","O(법인6천만)","X"]}]},{"label":"비밀유지명령 위반죄","cells":[{"ans":"5년","opts":["3년","5년","7년"]},{"ans":"5천만","opts":["3천만","5천만","1억"]},{"ans":"O","opts":["O","X","X(반의사불벌)"]},{"ans":"X","opts":["O(법인3억)","O(법인1억)","O(법인6천만)","X"]}]},{"label":"외국출원금지 위반죄","cells":[{"ans":"5년","opts":["3년","5년","7년"]},{"ans":"5천만","opts":["3천만","5천만","1억"]},{"ans":"X","opts":["O","X","X(반의사불벌)"]},{"ans":"O(법인1억)","opts":["O(법인3억)","O(법인1억)","O(법인6천만)","X"]}]}],"note":"친고죄는 오직 비밀유지명령 위반죄만 O! 침해죄는 반의사불벌죄. 양벌규정은 침해(3억)·허위표시(6천)·거짓행위(6천)·외국출원금지(1억) 4개만 O."},{"id":"pt-04-trial-review","law":"특허법","category":"특허심판","title":"심판의 심리 과정 (방식심리 vs 적법성심리)","source":"산업재산권법.md > 특허법 > 암기 Point > 심판의 심리 과정","columns":["구분","방식심리","적법성심리"],"rows":[{"label":"객체","cells":[{"ans":"심판청구서","opts":["심판청구서","심판청구"]},{"ans":"심판청구","opts":["심판청구서","심판청구"]}]},{"label":"주체","cells":[{"ans":"심판장","opts":["심판장","심판관합의체"]},{"ans":"심판관합의체","opts":["심판장","심판관합의체"]}]},{"label":"절차","cells":[{"ans":"보정 기회 부여","opts":["보정 기회 부여","피청구인 답변서 제출기회(재량)"]},{"ans":"피청구인 답변서 제출기회(재량)","opts":["보정 기회 부여","피청구인 답변서 제출기회(재량)"]}]},{"label":"효과","cells":[{"ans":"심판청구서 결정각하","opts":["심판청구서 결정각하","심판청구 심결각하(취소: 결정각하)"]},{"ans":"심판청구 심결각하(취소: 결정각하)","opts":["심판청구서 결정각하","심판청구 심결각하(취소: 결정각하)"]}]},{"label":"불복","cells":[{"ans":"심결취소소송","opts":["심결취소소송","심결취소소송(취소: 불복 X)"]},{"ans":"심결취소소송(취소: 불복 X)","opts":["심결취소소송","심결취소소송(취소: 불복 X)"]}]}],"note":"방식심리(심판장 → 청구서 결정각하) vs 적법성심리(심판관합의체 → 심판청구 심결각하). 특허취소신청의 적법성 결정각하에는 불복 불가!"},{"id":"pt-05-cancel-vs-invalid","law":"특허법","category":"특허심판","title":"특허취소신청 vs 특허무효심판 6대 비교","source":"산업재산권법.md > 특허법 > 암기 Point > 특허취소신청 vs 무효심판","columns":["구분","특허취소신청","무효심판"],"rows":[{"label":"종류","cells":[{"ans":"결정계","opts":["결정계","당사자계"]},{"ans":"당사자계","opts":["결정계","당사자계"]}]},{"label":"청구 주체","cells":[{"ans":"누구나","opts":["누구나","이해관계인·심사관"]},{"ans":"이해관계인·심사관","opts":["누구나","이해관계인·심사관"]}]},{"label":"청구 기간","cells":[{"ans":"등록공고 후 6개월(소멸 후 X)","opts":["등록공고 후 6개월(소멸 후 X)","설정등록 후 언제나(소멸 후 O)"]},{"ans":"설정등록 후 언제나(소멸 후 O)","opts":["등록공고 후 6개월(소멸 후 X)","설정등록 후 언제나(소멸 후 O)"]}]},{"label":"취하 제한 시점","cells":[{"ans":"취소이유 통지 후 X (결정등본 송달 전)","opts":["취소이유 통지 후 X (결정등본 송달 전)","답변서 제출 후 상대방 동의 필요"]},{"ans":"답변서 제출 후 상대방 동의 필요","opts":["취소이유 통지 후 X (결정등본 송달 전)","답변서 제출 후 상대방 동의 필요"]}]},{"label":"사유 범위","cells":[{"ans":"29조①2호·②·③, 36조(선출원)","opts":["29조①2호·②·③, 36조(선출원)","133조①(기재불비·모인·공동 등 광범위)"]},{"ans":"133조①(기재불비·모인·공동 등 광범위)","opts":["29조①2호·②·③, 36조(선출원)","133조①(기재불비·모인·공동 등 광범위)"]}]},{"label":"기명날인","cells":[{"ans":"심판(취소결정서)","opts":["심판(취소결정서)","심판관(심결서)"]},{"ans":"심판관(심결서)","opts":["심판(취소결정서)","심판관(심결서)"]}]}],"note":"특허취소신청은 등록공고 후 6개월 내·권리 소멸 후 불가·취소이유 통지 후 취하 불가! 무효심판은 권리 소멸 후에도 가능·답변서 후 동의 시 취하 가능."},{"id":"pt-06-pct-search-exam","law":"특허법","category":"PCT 국제출원","title":"PCT 국제조사 vs 국제예비심사 비교","source":"산업재산권법.md > 특허법 > 암기 Point > 국제조사 VS 국제예비심사","columns":["구분","국제조사","국제예비심사"],"rows":[{"label":"대상","cells":[{"ans":"모든 국제출원","opts":["모든 국제출원","청구된 국제출원만"]},{"ans":"청구된 국제출원만","opts":["모든 국제출원","청구된 국제출원만"]}]},{"label":"출원인의 연락권","cells":[{"ans":"없음","opts":["있음","없음"]},{"ans":"있음","opts":["있음","없음"]}]},{"label":"횟수","cells":[{"ans":"1회","opts":["1회","제한 X"]},{"ans":"제한 X","opts":["1회","제한 X"]}]},{"label":"단일성 결여 시 조치","cells":[{"ans":"추가수수료 지불요구(강행)","opts":["추가수수료 지불요구(강행)","청구범위 감축 OR 추가수수료 선택"]},{"ans":"청구범위 감축 OR 추가수수료 선택","opts":["추가수수료 지불요구(강행)","청구범위 감축 OR 추가수수료 선택"]}]},{"label":"절차 중 보정 / 불리한 보고 예고권","cells":[{"ans":"불허용 / 예고권 없음","opts":["불허용 / 예고권 없음","허용 / 예고권 있음"]},{"ans":"허용 / 예고권 있음","opts":["불허용 / 예고권 없음","허용 / 예고권 있음"]}]},{"label":"보정 범위","cells":[{"ans":"청구범위만 (19조)","opts":["청구범위만 (19조)","발명의 설명·청구범위·도면 (34조)"]},{"ans":"발명의 설명·청구범위·도면 (34조)","opts":["청구범위만 (19조)","발명의 설명·청구범위·도면 (34조)"]}]},{"label":"보정 제출처","cells":[{"ans":"국제사무국","opts":["국제사무국","국제예비심사기관"]},{"ans":"국제예비심사기관","opts":["국제사무국","국제예비심사기관"]}]},{"label":"보정 기간","cells":[{"ans":"송부일+2월 OR 우선일+16월 중 늦은 날","opts":["송부일+2월 OR 우선일+16월 중 늦은 날","예비심사보고서 작성개시 전"]},{"ans":"예비심사보고서 작성개시 전","opts":["송부일+2월 OR 우선일+16월 중 늦은 날","예비심사보고서 작성개시 전"]}]}],"note":"PCT 19조 보정(국제조사 후·국제사무국·청구범위만·1회·송부일+2월/우선일+16월 중 늦은 날) vs PCT 34조 보정(예비심사기관·명세서/청구범위/도면·횟수 무제한·작성개시 전)."},{"id":"pt-07-pct-periods","law":"특허법","category":"PCT 핵심 기간","title":"PCT 국제출원 핵심 기간 · 빠른 날 vs 늦은 날","source":"산업재산권법.md > 특허법 > 암기 Point > 국제출원 과정","columns":["절차","핵심 기간","빠른/늦은 날 기준"],"rows":[{"label":"국제조사보고서 작성","cells":[{"ans":"사본수령+3월 / 우선일+9월","opts":["사본수령+3월 / 우선일+9월","송부일+2월 / 우선일+16월","송부일+3월 / 우선일+22월"]},{"ans":"늦은 날","opts":["빠른 날","늦은 날","해당 없음"]}]},{"label":"PCT 19조 보정","cells":[{"ans":"송부일+2월 / 우선일+16월","opts":["사본수령+3월 / 우선일+9월","송부일+2월 / 우선일+16월","송부일+3월 / 우선일+22월"]},{"ans":"늦은 날","opts":["빠른 날","늦은 날","해당 없음"]}]},{"label":"국제예비심사 청구","cells":[{"ans":"송부일+3월 / 우선일+22월","opts":["사본수령+3월 / 우선일+9월","송부일+2월 / 우선일+16월","송부일+3월 / 우선일+22월"]},{"ans":"늦은 날","opts":["빠른 날","늦은 날","해당 없음"]}]},{"label":"국내단계 기준일","cells":[{"ans":"우선일+2년7월 / 심사청구일","opts":["우선일+2년7월 / 심사청구일","우선일+2년6월 / 심사청구 전","우선일+1년4월 / 국제출원일+4월"]},{"ans":"빠른 날","opts":["빠른 날","늦은 날","해당 없음"]}]},{"label":"우선권주장 보정·추가","cells":[{"ans":"우선일+1년4월 / 국제출원일+4월","opts":["우선일+2년7월 / 심사청구일","우선일+2년6월 / 심사청구 전","우선일+1년4월 / 국제출원일+4월"]},{"ans":"늦은 날","opts":["빠른 날","늦은 날","해당 없음"]}]},{"label":"공지예외주장 증명서류 특례","cells":[{"ans":"기준일로부터 30일 이내","opts":["기준일로부터 30일 이내","기준일로부터 2개월 이내","우선일로부터 1년 4개월 이내"]},{"ans":"해당 없음","opts":["빠른 날","늦은 날","해당 없음"]}]},{"label":"재외자 특허관리인 선임 특례","cells":[{"ans":"기준일로부터 2개월 이내","opts":["기준일로부터 30일 이내","기준일로부터 2개월 이내","우선일로부터 1년 4개월 이내"]},{"ans":"해당 없음","opts":["빠른 날","늦은 날","해당 없음"]}]}],"note":"PCT에서 '빠른 날'을 쓰는 것은 기준일(국내서면제출기한 2년7월 vs 심사청구일)과 취하(우선일 2년6월 vs 심사청구 전)! 나머지 국제조사(3/9)·19조보정(2/16)·예비심사청구(3/22)·우선권보정(1년4월/4월)은 모두 '늦은 날'."},{"id":"pt-08-utility-model","law":"특허법","category":"실용신안법","title":"특허법 vs 실용신안법 핵심 9대 비교","source":"산업재산권법.md > 특허법 > 암기 Point > 실용신안법","columns":["구분","특허법","실용신안법"],"rows":[{"label":"성립요건 (고도성)","cells":[{"ans":"고도성 O","opts":["고도성 O","고도성 X"]},{"ans":"고도성 X","opts":["고도성 O","고도성 X"]}]},{"label":"진보성 기준","cells":[{"ans":"쉽게","opts":["쉽게","극히 쉽게"]},{"ans":"극히 쉽게","opts":["쉽게","극히 쉽게"]}]},{"label":"부등록사유 (국기·훈장 동일유사)","cells":[{"ans":"X","opts":["O","X"]},{"ans":"O","opts":["O","X"]}]},{"label":"도면 첨부","cells":[{"ans":"필요한 경우만","opts":["필요한 경우만","필수"]},{"ans":"필수","opts":["필요한 경우만","필수"]}]},{"label":"존속기간","cells":[{"ans":"출원일부터 20년","opts":["출원일부터 20년","출원일부터 10년"]},{"ans":"출원일부터 10년","opts":["출원일부터 20년","출원일부터 10년"]}]},{"label":"효력제한: 약사법상 조제","cells":[{"ans":"O","opts":["O","X"]},{"ans":"X","opts":["O","X"]}]},{"label":"생산방법 추정규정","cells":[{"ans":"O","opts":["O","X"]},{"ans":"X","opts":["O","X"]}]},{"label":"몰수 규정 성격","cells":[{"ans":"강행규정","opts":["강행규정","임의규정"]},{"ans":"임의규정","opts":["강행규정","임의규정"]}]},{"label":"허가 등에 따른 존속기간 연장등록","cells":[{"ans":"O","opts":["O","X"]},{"ans":"X","opts":["O","X"]}]}],"note":"실용신안법 특유: 국기·훈장 부등록사유 O, 도면 필수, 존속기간 10년, 약사법상 조제·생산방법추정·존속기간연장·전문심리위원 X, 몰수는 임의규정!"},{"id":"pt-09-reg-effect-agent","law":"특허법","category":"등록효력 · 대리","title":"특허 등록의 효력 · 각자대표 예외 vs 특별수권","source":"산업재산권법.md > 특허법 > 암기 Point > 등록효력·각자대표·특별수권","columns":["구분 (권리·절차)","효력 / 해당 여부"],"rows":[{"label":"특허출원 후 권리 이전 (일반승계 제외)","cells":[{"ans":"효력발생요건","opts":["효력발생요건","제3자 대항요건"]}]},{"label":"특허출원 전 권리 이전 (일반승계 제외)","cells":[{"ans":"제3자 대항요건","opts":["효력발생요건","제3자 대항요건"]}]},{"label":"전용실시권 (설정·이전·변경·소멸·처분제한)","cells":[{"ans":"효력발생요건","opts":["효력발생요건","제3자 대항요건"]}]},{"label":"통상실시권·법정실시권·강제실시권 등록","cells":[{"ans":"제3자 대항요건","opts":["효력발생요건","제3자 대항요건"]}]},{"label":"특허권의 포기 (각자대표 예외 vs 특별수권)","cells":[{"ans":"특별수권만 O","opts":["둘 다 O","특별수권만 O","각자대표 예외만 O"]}]},{"label":"복대리인의 선임 (각자대표 예외 vs 특별수권)","cells":[{"ans":"특별수권만 O","opts":["둘 다 O","특별수권만 O","각자대표 예외만 O"]}]},{"label":"국내우선권 주장·취하 / 거절결정불복심판청구","cells":[{"ans":"둘 다 O","opts":["둘 다 O","특별수권만 O","각자대표 예외만 O"]}]}],"note":"특허법 특별수권 8개 = 각자대표 예외 6개 + '특허권의 포기' + '복대리인의 선임' 2개! 등록은 출원 후 이전·특허권·전용실시권=효력발생요건, 출원 전 이전·통상/법정/강제실시권=제3자 대항요건."},{"id":"tm-01-distinctiveness","law":"상표법","category":"식별력 (제33조)","title":"식별력 판단 기준시점 · 제33조 1항 핵심 매트릭스","source":"산업재산권법.md > 상표법 > 암기 point > 식별력·33조","columns":["구분","지정상품 관계 고려","사용에 의한 식별력"],"rows":[{"label":"1호 (보통명칭만)","cells":[{"ans":"고려 O","opts":["고려 O","고려 X"]},{"ans":"취득 X","opts":["취득 O","취득 X"]}]},{"label":"2호 (관용표장)","cells":[{"ans":"고려 O","opts":["고려 O","고려 X"]},{"ans":"취득 X","opts":["취득 O","취득 X"]}]},{"label":"3호 (성질표시 표장만)","cells":[{"ans":"고려 O","opts":["고려 O","고려 X"]},{"ans":"취득 O","opts":["취득 O","취득 X"]}]},{"label":"4호 (현저한 지리적 명칭·지도만)","cells":[{"ans":"고려 X","opts":["고려 O","고려 X"]},{"ans":"취득 O","opts":["취득 O","취득 X"]}]},{"label":"5호 (흔한 성 또는 명칭만)","cells":[{"ans":"고려 X","opts":["고려 O","고려 X"]},{"ans":"취득 O","opts":["취득 O","취득 X"]}]},{"label":"6호 (간단하고 흔한 표장만)","cells":[{"ans":"고려 X","opts":["고려 O","고려 X"]},{"ans":"취득 O","opts":["취득 O","취득 X"]}]},{"label":"7호 (기타 식별력 없는 표장)","cells":[{"ans":"고려 O","opts":["고려 O","고려 X"]},{"ans":"취득 O","opts":["취득 O","취득 X"]}]}],"note":"지정상품 관계 고려: 1·2·3·7호 O vs 4·5·6호 X! 사용에 의한 식별력(33조 2항): 1·2호 X vs 3-7호 O! 판단기준시는 33조=등록여부결정시, 권리범위확인=심결시, 침해금지=변론종결시, 손해배상=침해행위시."},{"id":"tm-02-art34-1-1","law":"상표법","category":"부등록상표 (34조 1항 1호)","title":"제34조 1항 1호 (가-마목) 단서 · WIPO 통지 · 처장 지정","source":"산업재산권법.md > 상표법 > 암기 point > 34조 point","columns":["목 (대상)","권리자 등록 단서","WIPO 통지","지식재산처장 지정","상품 적용범위"],"rows":[{"label":"가목 (대한민국 국기·기장·감독/증명 표장)","cells":[{"ans":"O (증명표장: 감독용/증명용 인장·기호만)","opts":["O","O (증명표장: 감독용/증명용 인장·기호만)","X"]},{"ans":"X","opts":["O","X"]},{"ans":"X","opts":["O","X"]},{"ans":"전 상품","opts":["전 상품","동일/유사 상품"]}]},{"label":"나목 (동맹국 국기)","cells":[{"ans":"X","opts":["O","O (증명표장: 감독용/증명용 인장·기호만)","X"]},{"ans":"X","opts":["O","X"]},{"ans":"X","opts":["O","X"]},{"ans":"전 상품","opts":["전 상품","동일/유사 상품"]}]},{"label":"다목 (저명한 국제기관 명칭·표장)","cells":[{"ans":"O","opts":["O","O (증명표장: 감독용/증명용 인장·기호만)","X"]},{"ans":"X","opts":["O","X"]},{"ans":"X","opts":["O","X"]},{"ans":"전 상품","opts":["전 상품","동일/유사 상품"]}]},{"label":"라목 (동맹국 문장·훈장 / 정부간 국제기구)","cells":[{"ans":"O (정부간 국제기구가 자기 표장을 출원한 경우만)","opts":["O (정부간 국제기구가 자기 표장을 출원한 경우만)","O (동맹국이 자기 문장·훈장을 출원한 경우도)","X"]},{"ans":"O","opts":["O","X"]},{"ans":"O","opts":["O","X"]},{"ans":"전 상품","opts":["전 상품","동일/유사 상품"]}]},{"label":"마목 (동맹국 공공기관 감독/증명 표장)","cells":[{"ans":"X","opts":["O","O (증명표장: 감독용/증명용 인장·기호만)","X"]},{"ans":"O","opts":["O","X"]},{"ans":"O","opts":["O","X"]},{"ans":"동일/유사 상품","opts":["전 상품","동일/유사 상품"]}]}],"note":"WIPO 통지 + 지식재산처장 지정 = 라목·마목만 O! 동일/유사 상품 한정 = 마목만! 권리자 등록 단서 = 가목(증명표장)·다목·라목(정부간 국제기구만) O(다·라목은 업무와 함께 이전·질권 X)."},{"id":"tm-03-art34-core","law":"상표법","category":"부등록상표 (34조 1항)","title":"제34조 1항 핵심 호별 매트릭스 (6-14호 · 20-21호)","source":"산업재산권법.md > 상표법 > 암기 point > 34조 point","columns":["호 (내용)","상품 범위","5년 제척기간","판단시"],"rows":[{"label":"6호 (저명한 타인의 명칭)","cells":[{"ans":"불문","opts":["불문","동일","동일/유사"]},{"ans":"O (5년)","opts":["O (5년)","X"]},{"ans":"등록여부결정시","opts":["등록여부결정시","출원시"]}]},{"label":"7호 (선등록상표 저촉)","cells":[{"ans":"동일/유사","opts":["불문","동일","동일/유사"]},{"ans":"O (5년)","opts":["O (5년)","X"]},{"ans":"등록여부결정시","opts":["등록여부결정시","출원시"]}]},{"label":"8호 (선등록 지리적 표시 단체표장)","cells":[{"ans":"동일","opts":["불문","동일","동일/유사"]},{"ans":"O (5년)","opts":["O (5년)","X"]},{"ans":"등록여부결정시","opts":["등록여부결정시","출원시"]}]},{"label":"9호 (주지상표 저촉)","cells":[{"ans":"동일/유사","opts":["불문","동일","동일/유사"]},{"ans":"O (5년)","opts":["O (5년)","X"]},{"ans":"등록여부결정시","opts":["등록여부결정시","출원시"]}]},{"label":"10호 (지리적 표시 주지상표)","cells":[{"ans":"동일","opts":["불문","동일","동일/유사"]},{"ans":"O (5년)","opts":["O (5년)","X"]},{"ans":"등록여부결정시","opts":["등록여부결정시","출원시"]}]},{"label":"11호 (저명상표 혼동·희석화)","cells":[{"ans":"불문","opts":["불문","동일","동일/유사"]},{"ans":"X","opts":["O (5년)","X"]},{"ans":"출원시","opts":["등록여부결정시","출원시"]}]},{"label":"12호 (품질오인·수요자 기만)","cells":[{"ans":"동일/유사","opts":["불문","동일","동일/유사"]},{"ans":"X","opts":["O (5년)","X"]},{"ans":"등록여부결정시","opts":["등록여부결정시","출원시"]}]},{"label":"13호·14호 (국내외 특정인 + 부정한 목적)","cells":[{"ans":"불문","opts":["불문","동일","동일/유사"]},{"ans":"X","opts":["O (5년)","X"]},{"ans":"출원시","opts":["등록여부결정시","출원시"]}]},{"label":"20호·21호 (신의칙 위반 국내/조약국)","cells":[{"ans":"동일/유사","opts":["불문","동일","동일/유사"]},{"ans":"X","opts":["O (5년)","X"]},{"ans":"출원시","opts":["등록여부결정시","출원시"]}]}],"note":"출원시 판단 5개: 11·13·14·20·21호(단, 타인 여부는 등록여부결정시)! 5년 제척기간: 6·7·8·9·10·16호! 지리적표시(8·10·18·19호)는 상품 '동일' 한정."},{"id":"tm-04-art34-fame","law":"상표법","category":"부등록상표 (주지·저명)","title":"제34조 1항 주지 · 저명 · 기만 · 부정한 목적 5종 비교","source":"산업재산권법.md > 상표법 > 암기 point > 34조 point","columns":["호","요구 인식도","상품 범위","핵심 키워드"],"rows":[{"label":"9호","cells":[{"ans":"주지성(널리 인식)","opts":["주지성(널리 인식)","저명성(현저하게 인식)","특정인 출처 인식","국내외 특정인 출처 인식"]},{"ans":"동일/유사","opts":["동일/유사","동일/유사 + 경업관계","비유사(부정적 이미지)","동일/유사 + 견련관계","불문"]},{"ans":"주지상표 저촉","opts":["주지상표 저촉","저명상표 혼동","식별력·명성 손상(희석화)","수요자 기만 염려","부정한 목적"]}]},{"label":"11호 전단","cells":[{"ans":"저명성(현저하게 인식)","opts":["주지성(널리 인식)","저명성(현저하게 인식)","특정인 출처 인식","국내외 특정인 출처 인식"]},{"ans":"동일/유사 + 경업관계","opts":["동일/유사","동일/유사 + 경업관계","비유사(부정적 이미지)","동일/유사 + 견련관계","불문"]},{"ans":"저명상표 혼동","opts":["주지상표 저촉","저명상표 혼동","식별력·명성 손상(희석화)","수요자 기만 염려","부정한 목적"]}]},{"label":"11호 후단","cells":[{"ans":"저명성(현저하게 인식)","opts":["주지성(널리 인식)","저명성(현저하게 인식)","특정인 출처 인식","국내외 특정인 출처 인식"]},{"ans":"비유사(부정적 이미지)","opts":["동일/유사","동일/유사 + 경업관계","비유사(부정적 이미지)","동일/유사 + 견련관계","불문"]},{"ans":"식별력·명성 손상(희석화)","opts":["주지상표 저촉","저명상표 혼동","식별력·명성 손상(희석화)","수요자 기만 염려","부정한 목적"]}]},{"label":"12호 후단","cells":[{"ans":"특정인 출처 인식","opts":["주지성(널리 인식)","저명성(현저하게 인식)","특정인 출처 인식","국내외 특정인 출처 인식"]},{"ans":"동일/유사 + 견련관계","opts":["동일/유사","동일/유사 + 경업관계","비유사(부정적 이미지)","동일/유사 + 견련관계","불문"]},{"ans":"수요자 기만 염려","opts":["주지상표 저촉","저명상표 혼동","식별력·명성 손상(희석화)","수요자 기만 염려","부정한 목적"]}]},{"label":"13호","cells":[{"ans":"국내외 특정인 출처 인식","opts":["주지성(널리 인식)","저명성(현저하게 인식)","특정인 출처 인식","국내외 특정인 출처 인식"]},{"ans":"불문","opts":["동일/유사","동일/유사 + 경업관계","비유사(부정적 이미지)","동일/유사 + 견련관계","불문"]},{"ans":"부정한 목적","opts":["주지상표 저촉","저명상표 혼동","식별력·명성 손상(희석화)","수요자 기만 염려","부정한 목적"]}]}],"note":"9호(주지·동일유사) → 11호 전단(저명·경업) → 11호 후단(저명·비유사·희석화) → 12호 후단(특정인·견련관계·기만) → 13호(국내외 특정인·상품 불문·부정한 목적)."},{"id":"tm-05-burden-prior-use","law":"상표법","category":"효력제한 · 선사용권","title":"부정경쟁목적 입증책임 · 법정사용권/선사용권 비교 (90·98·99조)","source":"산업재산권법.md > 상표법 > 암기 point > 부정경쟁목적 입증책임","columns":["조문 / 유형","혼동방지청구","대가","입증책임(부정경쟁)"],"rows":[{"label":"90조 1항 1호 (성명·상호 효력제한)","cells":[{"ans":"X(사용시점 불요)","opts":["O","X","X(사용시점 불요)"]},{"ans":"X(무상)","opts":["O(유상)","X(무상)"]},{"ans":"상표권자","opts":["상표권자","선사용권 주장측"]}]},{"label":"98조 1항 (만료 특허권자 법정사용권)","cells":[{"ans":"O","opts":["O","X","X(사용시점 불요)"]},{"ans":"X(무상)","opts":["O(유상)","X(무상)"]},{"ans":"상표권자","opts":["상표권자","선사용권 주장측"]}]},{"label":"98조 2항 (만료 특허 실시권자 법정사용권)","cells":[{"ans":"O","opts":["O","X","X(사용시점 불요)"]},{"ans":"O(유상)","opts":["O(유상)","X(무상)"]},{"ans":"상표권자","opts":["상표권자","선사용권 주장측"]}]},{"label":"99조 1항 (선사용권 - 특정인 인식)","cells":[{"ans":"O","opts":["O","X","X(사용시점 불요)"]},{"ans":"X(무상)","opts":["O(유상)","X(무상)"]},{"ans":"선사용권 주장측","opts":["상표권자","선사용권 주장측"]}]},{"label":"99조 2항 (선사용권 - 영세상인 성명/상호)","cells":[{"ans":"X","opts":["O","X","X(사용시점 불요)"]},{"ans":"X(무상)","opts":["O(유상)","X(무상)"]},{"ans":"선사용권 주장측","opts":["상표권자","선사용권 주장측"]}]}],"note":"부정경쟁목적 입증책임: 90조·98조는 상표권자 vs 99조(선사용권 1·2항)는 선사용권 주장측! 유상은 오직 98조 2항(실시권자)만! 권리범위확인심판 심리범위는 90조1항1호 O vs 99조2항 X."},{"id":"tm-06-cancel-119","law":"상표법","category":"취소심판 (제119조)","title":"상표등록 취소심판 (제119조 각 호) 핵심 매트릭스","source":"산업재산권법.md > 상표법 > 암기 point > 취소 (119조)","columns":["호 (사유)","청구인","사유소멸 영향","제척기간","소멸 효력시"],"rows":[{"label":"1호 (상표권자 고의 부정사용)","cells":[{"ans":"누구든지","opts":["누구든지","이해관계인"]},{"ans":"영향 X","opts":["영향 O","영향 X"]},{"ans":"사유소멸+3년","opts":["사유소멸+3년","등록일+5년","없음(X)"]},{"ans":"심결확정시","opts":["심결확정시","심판청구일"]}]},{"label":"2호 (사용권자 부정사용)","cells":[{"ans":"누구든지","opts":["누구든지","이해관계인"]},{"ans":"영향 X","opts":["영향 O","영향 X"]},{"ans":"사유소멸+3년","opts":["사유소멸+3년","등록일+5년","없음(X)"]},{"ans":"심결확정시","opts":["심결확정시","심판청구일"]}]},{"label":"3호 (3년 불사용 취소)","cells":[{"ans":"누구든지","opts":["누구든지","이해관계인"]},{"ans":"영향 X","opts":["영향 O","영향 X"]},{"ans":"없음(X)","opts":["사유소멸+3년","등록일+5년","없음(X)"]},{"ans":"심판청구일","opts":["심결확정시","심판청구일"]}]},{"label":"4호 (이전제한 규정 위반)","cells":[{"ans":"이해관계인","opts":["누구든지","이해관계인"]},{"ans":"영향 O","opts":["영향 O","영향 X"]},{"ans":"없음(X)","opts":["사유소멸+3년","등록일+5년","없음(X)"]},{"ans":"심결확정시","opts":["심결확정시","심판청구일"]}]},{"label":"5호·5호의2 (이전/공존동의 후 부정사용)","cells":[{"ans":"누구든지","opts":["누구든지","이해관계인"]},{"ans":"영향 X","opts":["영향 O","영향 X"]},{"ans":"사유소멸+3년","opts":["사유소멸+3년","등록일+5년","없음(X)"]},{"ans":"심결확정시","opts":["심결확정시","심판청구일"]}]},{"label":"6호 (제92조 제2항 해당 상표: 부정경쟁방지법 파목)","cells":[{"ans":"이해관계인","opts":["누구든지","이해관계인"]},{"ans":"영향 O","opts":["영향 O","영향 X"]},{"ans":"등록일+5년","opts":["사유소멸+3년","등록일+5년","없음(X)"]},{"ans":"심결확정시","opts":["심결확정시","심판청구일"]}]},{"label":"7·8·9호 (단체·지리적표시·증명표장)","cells":[{"ans":"누구든지","opts":["누구든지","이해관계인"]},{"ans":"영향 X","opts":["영향 O","영향 X"]},{"ans":"사유소멸+3년","opts":["사유소멸+3년","등록일+5년","없음(X)"]},{"ans":"심결확정시","opts":["심결확정시","심판청구일"]}]}],"note":"초특급 빈출 포인트: ① 이해관계인+사유소멸 영향 O = 4호·6호뿐! ② 심판청구일 소급 소멸 = 오직 3호(불사용)뿐! ③ 제척기간 없음 = 3호·4호, 등록일 5년 = 6호, 나머지 사유소멸 후 3년!"},{"id":"tm-07-madrid-organs","law":"상표법","category":"마드리드 의정서","title":"마드리드 의정서: 본국관청 · 국제사무국 · 지정국관청 & 서류 제출처","source":"산업재산권법.md > 상표법 > 암기 point > 마드리드 의정서","columns":["절차 / 서류","담당 관청 / 제출처"],"rows":[{"label":"방식심사 + 합치심사 (기초출원 일치 여부)","cells":[{"ans":"본국관청","opts":["본국관청","국제사무국","지정국관청","본국관청 또는 국제사무국"]}]},{"label":"국제등록 · 국제공고 · 영역확장통지","cells":[{"ans":"국제사무국","opts":["본국관청","국제사무국","지정국관청","본국관청 또는 국제사무국"]}]},{"label":"실체심사 · 가거절통지(1년 또는 18개월)","cells":[{"ans":"지정국관청","opts":["본국관청","국제사무국","지정국관청","본국관청 또는 국제사무국"]}]},{"label":"국제출원서 / 명의변경신청서(승계인)","cells":[{"ans":"본국관청","opts":["본국관청","국제사무국","지정국관청","본국관청 또는 국제사무국"]}]},{"label":"사후지정 / 존속기간갱신 / 명의변경(명의인)","cells":[{"ans":"본국관청 또는 국제사무국","opts":["본국관청","국제사무국","지정국관청","본국관청 또는 국제사무국"]}]},{"label":"감축신청서 및 그 외 모든 서류","cells":[{"ans":"국제사무국","opts":["본국관청","국제사무국","지정국관청","본국관청 또는 국제사무국"]}]},{"label":"국내 상표원부 vs 국제상표등록부 (설정·처분제한)","cells":[{"ans":"국내 상표원부","opts":["국내 상표원부","국제상표등록부"]}]},{"label":"국내 상표원부 vs 국제상표등록부 (이전·변경·포기소멸·갱신)","cells":[{"ans":"국제상표등록부","opts":["국내 상표원부","국제상표등록부"]}]}],"note":"명의변경신청서는 '승계인=본국관청만' vs '명의인=본국관청 또는 국제사무국'! 감축신청서는 국제사무국만! 국내원부는 설정·처분제한만 등록."},{"id":"tm-08-madrid-limit-period","law":"상표법","category":"마드리드 의정서","title":"마드리드 감축 · 포기 · 취소 비교 & 재출원 기간","source":"산업재산권법.md > 상표법 > 암기 point > 마드리드 의정서","columns":["구분","지정국 범위","지정상품 범위","사후지정 가능"],"rows":[{"label":"감축","cells":[{"ans":"전부 또는 일부","opts":["전부","일부","전부 또는 일부"]},{"ans":"전부 또는 일부","opts":["전부","일부","전부 또는 일부"]},{"ans":"O","opts":["O","X"]}]},{"label":"포기","cells":[{"ans":"일부","opts":["전부","일부","전부 또는 일부"]},{"ans":"전부","opts":["전부","일부","전부 또는 일부"]},{"ans":"O","opts":["O","X"]}]},{"label":"취소","cells":[{"ans":"전부","opts":["전부","일부","전부 또는 일부"]},{"ans":"전부 또는 일부","opts":["전부","일부","전부 또는 일부"]},{"ans":"X","opts":["O","X"]}]},{"label":"종속성 소멸 재출원 / 의정서 폐기 재출원","cells":[{"ans":"소멸일부터 3개월","opts":["소멸일부터 3개월","소멸일부터 6개월","폐기 효력일부터 2년"]},{"ans":"폐기 효력일부터 2년","opts":["소멸일부터 3개월","소멸일부터 6개월","폐기 효력일부터 2년"]},{"ans":"O (제척기간 5년)","opts":["O (제척기간 5년)","X"]}]}],"note":"감축(국:전/일, 상품:전/일, 사후O) · 포기(국:일부, 상품:전부, 사후O) · 취소(국:전부, 상품:전/일, 사후X)! 출원공고 14개월, 상표등록결정 18개월, 종속성 재출원 3개월, 폐기 재출원 2년."},{"id":"tm-09-nontraditional","law":"상표법","category":"비전형상표","title":"비전형상표 7종 비교 (견본 · 필수 서류 · 사용에 의한 식별력)","source":"산업재산권법.md > 상표법 > 암기 point > 비전형상표","columns":["상표 유형","상표견본","설명서 필수","전자매체/파일","사용식별력 요구"],"rows":[{"label":"입체상표","cells":[{"ans":"5장 이하 도면/사진","opts":["5장 이하 도면/사진","2-5장 도면/사진","빈공간 없이 색채","없음(-)"]},{"ans":"선택(X)","opts":["필수(O)","선택(X)"]},{"ans":"-","opts":["필수(O)","선택(X)","-"]},{"ans":"X","opts":["O","X"]}]},{"label":"색채만으로 된 상표","cells":[{"ans":"빈공간 없이 색채","opts":["5장 이하 도면/사진","2-5장 도면/사진","빈공간 없이 색채","없음(-)"]},{"ans":"필수(O)","opts":["필수(O)","선택(X)"]},{"ans":"-","opts":["필수(O)","선택(X)","-"]},{"ans":"O","opts":["O","X"]}]},{"label":"홀로그램 상표","cells":[{"ans":"2-5장 도면/사진","opts":["5장 이하 도면/사진","2-5장 도면/사진","빈공간 없이 색채","없음(-)"]},{"ans":"필수(O)","opts":["필수(O)","선택(X)"]},{"ans":"선택(X)","opts":["필수(O)","선택(X)","-"]},{"ans":"X","opts":["O","X"]}]},{"label":"동작상표","cells":[{"ans":"2-5장 도면/사진","opts":["5장 이하 도면/사진","2-5장 도면/사진","빈공간 없이 색채","없음(-)"]},{"ans":"필수(O)","opts":["필수(O)","선택(X)"]},{"ans":"필수(O)","opts":["필수(O)","선택(X)","-"]},{"ans":"X","opts":["O","X"]}]},{"label":"소리상표","cells":[{"ans":"없음(-)","opts":["5장 이하 도면/사진","2-5장 도면/사진","빈공간 없이 색채","없음(-)"],"sub":"시각적 표현 미기재=반려 O"},{"ans":"필수(O)","opts":["필수(O)","선택(X)"]},{"ans":"필수(O)","opts":["필수(O)","선택(X)","-"],"sub":"소리파일 필수"},{"ans":"O","opts":["O","X"]}]},{"label":"냄새상표","cells":[{"ans":"없음(-)","opts":["5장 이하 도면/사진","2-5장 도면/사진","빈공간 없이 색채","없음(-)"],"sub":"냄새견본·시각적표현 필수"},{"ans":"필수(O)","opts":["필수(O)","선택(X)"]},{"ans":"-","opts":["필수(O)","선택(X)","-"]},{"ans":"O","opts":["O","X"]}]},{"label":"위치상표","cells":[{"ans":"5장 이하 도면/사진","opts":["5장 이하 도면/사진","2-5장 도면/사진","빈공간 없이 색채","없음(-)"]},{"ans":"필수(O)","opts":["필수(O)","선택(X)"]},{"ans":"선택(X)","opts":["필수(O)","선택(X)","-"]},{"ans":"O","opts":["O","X"]}]}],"note":"설명서가 선택(필수 X)인 것은 오직 입체상표! 전자적 기록매체 필수는 동작·소리(파일). 사용에 의한 식별력 요구: 색채·소리·냄새·위치 4종! 소리/냄새 시각적 표현 흠결은 거절 X, 반려 O."},{"id":"dg-01-reasons-matrix","law":"디자인보호법","category":"사유 매트릭스","title":"디자인보호법 사유 매트릭스 (심사/정보제공 · 이의 · 일부심사 · 무효)","source":"산업재산권법.md > 디자인보호법 > 암기 Point > 사유","columns":["요건","심사/정보제공","이의신청","일부심사","무효사유"],"rows":[{"label":"디자인받을 수 있는 자 / 외국인 권리능력 / 공동출원","cells":[{"ans":"O","opts":["O","X"]},{"ans":"O","opts":["O","X"]},{"ans":"O","opts":["O","X"]},{"ans":"O","opts":["O","X"],"sub":"외국인=후발적 무효사유 포함"}]},{"label":"공업상 이용가능성","cells":[{"ans":"O","opts":["O","X"]},{"ans":"O","opts":["O","X"]},{"ans":"O","opts":["O","X"]},{"ans":"O","opts":["O","X"]}]},{"label":"신규성","cells":[{"ans":"O","opts":["O","X"]},{"ans":"O","opts":["O","X"]},{"ans":"X","opts":["O","X"]},{"ans":"O","opts":["O","X"]}]},{"label":"창작비용이성 (일부심사는 주지형태만)","cells":[{"ans":"O","opts":["O","X"]},{"ans":"O","opts":["O","X"]},{"ans":"주지형태만","opts":["O","X","주지형태만"]},{"ans":"O","opts":["O","X"]}]},{"label":"확대된 선출원 / 선출원 (이일자·동일자) / 관련디자인","cells":[{"ans":"O","opts":["O","X"]},{"ans":"O","opts":["O","X"]},{"ans":"X","opts":["O","X"]},{"ans":"O","opts":["O","X"]}]},{"label":"부등록사유 (제34조 1-4호)","cells":[{"ans":"O","opts":["O","X"]},{"ans":"O","opts":["O","X"]},{"ans":"O","opts":["O","X"]},{"ans":"O","opts":["O","X"]}]},{"label":"절차적 요건 (일부심사대상 / 1디자인1출원 / 물품류 / 복수 / 한벌)","cells":[{"ans":"O","opts":["O","X"]},{"ans":"X","opts":["O","X"]},{"ans":"O","opts":["O","X"]},{"ans":"X","opts":["O","X"]}]}],"note":"절차적 요건(일부심사대상·1디자인1출원·물품류·복수·한벌)은 심사/정보제공·일부심사 O, 이의·무효 X! 반대로 신규성·선출원·확대선원·관련디자인은 일부심사만 X(창작비용이성은 주지형태 결합만 심사)."},{"id":"dg-02-unregistrable-34","law":"디자인보호법","category":"부등록사유 (제34조)","title":"디자인 부등록사유 제34조 1-4호 비교","source":"산업재산권법.md > 디자인보호법 > 암기 Point > 부등록사유","columns":["호 (내용)","판단기준시","일부 포함 시","참고도면 포함"],"rows":[{"label":"1호 (국기·국장·훈장·국제기관 표지 등)","cells":[{"ans":"등록여부결정시","opts":["등록여부결정시","출원시"]},{"ans":"O","opts":["O","X"]},{"ans":"O","opts":["O","X"]}]},{"label":"2호 (공서양속 위반)","cells":[{"ans":"등록여부결정시","opts":["등록여부결정시","출원시"]},{"ans":"O","opts":["O","X"]},{"ans":"O","opts":["O","X"]}]},{"label":"3호 (타인 업무 물품과 혼동 우려)","cells":[{"ans":"출원시","opts":["등록여부결정시","출원시"]},{"ans":"O","opts":["O","X"]},{"ans":"O","opts":["O","X"]}]},{"label":"4호 (물품 기능 확보에 불가결한 형상만)","cells":[{"ans":"등록여부결정시","opts":["등록여부결정시","출원시"]},{"ans":"X","opts":["O","X"]},{"ans":"X","opts":["O","X"]}]}],"note":"출원시 판단은 오직 3호(혼동 우려)! 일부 포함·참고도면 포함 모두 X인 것은 오직 4호(기능적 형상'만'으로 된 디자인)!"},{"id":"dg-03-similarity-partial","law":"디자인보호법","category":"유사판단 · 일부심사","title":"물품·형태 유사판단 매트릭스 & 일부심사 7개 물품류","source":"디자인보호법/05. 디자인등록요건.md & 산업재산권법.md","columns":["구분","동일물품","유사물품","비유사물품"],"rows":[{"label":"형상·모양·색채 동일","cells":[{"ans":"동일디자인","opts":["동일디자인","유사디자인","비유사디자인"]},{"ans":"유사디자인","opts":["동일디자인","유사디자인","비유사디자인"]},{"ans":"비유사디자인","opts":["동일디자인","유사디자인","비유사디자인"]}]},{"label":"형상·모양·색채 유사","cells":[{"ans":"유사디자인","opts":["동일디자인","유사디자인","비유사디자인"]},{"ans":"유사디자인","opts":["동일디자인","유사디자인","비유사디자인"]},{"ans":"비유사디자인","opts":["동일디자인","유사디자인","비유사디자인"]}]},{"label":"형상·모양·색채 비유사","cells":[{"ans":"비유사디자인","opts":["동일디자인","유사디자인","비유사디자인"]},{"ans":"비유사디자인","opts":["동일디자인","유사디자인","비유사디자인"]},{"ans":"비유사디자인","opts":["동일디자인","유사디자인","비유사디자인"]}]},{"label":"물품 분류 기준 (용도/기능)","cells":[{"ans":"용도 O · 기능 O","opts":["용도 O · 기능 O","용도 O · 기능 X","용도 X · 기능 O"]},{"ans":"용도 O · 기능 X","opts":["용도 O · 기능 O","용도 O · 기능 X","용도 X · 기능 O"]},{"ans":"용도 X · 기능 O","opts":["용도 O · 기능 O","용도 O · 기능 X","용도 X · 기능 O"]}]}],"note":"비유사물품은 형태가 같아도 항상 비유사디자인! 유사물품=용도 동일·기능 다름(단, 용도 혼용 가능 시 유사). 일부심사 7개 물품류: 1류(식품)·2류(의류)·3류(가방)·5류(섬유)·9류(포장용기)·11류(보석)·19류(문방구)."},{"id":"dg-04-hague-missing","law":"디자인보호법","category":"헤이그 · 없는 제도","title":"헤이그협정 핵심 기간 & 디자인보호법 제도 유무","source":"산업재산권법.md > 디자인보호법 > 암기 Point > 헤이그·없는 제도","columns":["구분 / 제도","기간 또는 제도 유무"],"rows":[{"label":"헤이그 국제디자인공개","cells":[{"ans":"국제등록일부터 12개월","opts":["국제등록일부터 12개월","우선일부터 18개월","출원일/우선일부터 30개월"]}]},{"label":"헤이그 공개연기신청","cells":[{"ans":"출원일/우선일부터 30개월","opts":["국제등록일부터 12개월","우선일부터 18개월","출원일/우선일부터 30개월"]}]},{"label":"헤이그 거절통지 (일부심사 vs 심사)","cells":[{"ans":"일부심사 6개월 / 심사 12개월","opts":["일부심사 6개월 / 심사 12개월","일부심사 12개월 / 심사 18개월","모두 12개월"]}]},{"label":"변경출원 / 정정제도 / 존속기간 연장·갱신","cells":[{"ans":"없음(X)","opts":["있음(O)","없음(X)"]}]},{"label":"출원공고 / 심사청구 / 조기공개신청 / 강제 출원공개","cells":[{"ans":"없음(X)","opts":["있음(O)","없음(X)"]}]},{"label":"국방상 필요한 디자인 / 재정제도 / 강제실시의무","cells":[{"ans":"없음(X)","opts":["있음(O)","없음(X)"]}]},{"label":"출원공개 신청 (각자대표 예외 vs 특별수권)","cells":[{"ans":"각자대표 예외만 O","opts":["둘 다 O","각자대표 예외만 O","특별수권만 O"]}]}],"note":"디자인보호법 헤이그: 공개 12월, 공개연기 30월, 거절통지 일부심사 6월·심사 12월! 디자인법엔 정정·변경·심사청구·출원공고·강제공개·조기공개·재정·국방 모두 X. '출원공개 신청'은 각자대표 예외 4호(특별수권엔 없음)!"},{"id":"tm-10-collective-cert","law":"상표법","category":"단체·증명·업무표장","title":"단체표장 · 증명표장 · 업무표장 비교 & 이전 요건","source":"산업재산권법.md > 상표법 > 암기 point > 상표권의 이전·단체/증명/업무","columns":["구분","단체표장","증명표장","업무표장"],"rows":[{"label":"출원인 적격 핵심","cells":[{"ans":"공동 설립 법인","opts":["공동 설립 법인","품질 증명 업(자기상품 제외)","국내 비영리 업무자"]},{"ans":"품질 증명 업(자기상품 제외)","opts":["공동 설립 법인","품질 증명 업(자기상품 제외)","국내 비영리 업무자"]},{"ans":"국내 비영리 업무자","opts":["공동 설립 법인","품질 증명 업(자기상품 제외)","국내 비영리 업무자"]}]},{"label":"이전 요건","cells":[{"ans":"법인합병 + 처장 허가","opts":["법인합병 + 처장 허가","적격자 + 업무함께 + 처장 허가","해당 업무와 함께"]},{"ans":"적격자 + 업무함께 + 처장 허가","opts":["법인합병 + 처장 허가","적격자 + 업무함께 + 처장 허가","해당 업무와 함께"]},{"ans":"해당 업무와 함께","opts":["법인합병 + 처장 허가","적격자 + 업무함께 + 처장 허가","해당 업무와 함께"]}]},{"label":"질권 · 전용/통상사용권 설정","cells":[{"ans":"X (불가)","opts":["O (가능)","X (불가)"]},{"ans":"X (불가)","opts":["O (가능)","X (불가)"]},{"ans":"X (불가)","opts":["O (가능)","X (불가)"]}]},{"label":"마드리드 국제상표등록출원 가능","cells":[{"ans":"O","opts":["O","X"]},{"ans":"O","opts":["O","X"]},{"ans":"X","opts":["O","X"]}]}],"note":"단체·증명·업무표장은 모두 질권·사용권 설정 불가! 이전은 단체=법인합병+허가, 증명=적격자+업무+허가, 업무=업무와 함께(허가 X). 마드리드에서는 업무표장 적용 제외!"},{"id":"tm-11-invalid-effects","law":"상표법","category":"무효 · 등록효력 · 대리","title":"상표 무효사유 효과 · 등록 효력 · 각자대표 vs 특별수권","source":"산업재산권법.md > 상표법 > 암기 point > 무효·등록효력·절차총칙","columns":["구분","효과 / 기준"],"rows":[{"label":"원시적 무효사유 (1·2·4호) 확정 효과","cells":[{"ans":"처음부터 없던 것으로(소급)","opts":["처음부터 없던 것으로(소급)","사유 해당시부터(불가시 공시일)"]}]},{"label":"후발적 무효사유 (5·6·7호) 확정 효과","cells":[{"ans":"사유 해당시부터(불가시 공시일)","opts":["처음부터 없던 것으로(소급)","사유 해당시부터(불가시 공시일)"]}]},{"label":"상표권 이전·변경·포기·갱신·처분제한 등록","cells":[{"ans":"효력발생요건","opts":["효력발생요건","제3자 대항요건"]}]},{"label":"전용·통상사용권 및 사용권 질권 등록","cells":[{"ans":"제3자 대항요건","opts":["효력발생요건","제3자 대항요건"]}]},{"label":"상표권의 포기 / 복대리인 선임","cells":[{"ans":"특별수권만 O","opts":["둘 다 O","특별수권만 O","각자대표 예외만 O"]}]},{"label":"출원 포기·취하·변경 / 갱신·추가·전환 취하 / 결정계심판","cells":[{"ans":"둘 다 O","opts":["둘 다 O","특별수권만 O","각자대표 예외만 O"]}]}],"note":"상표 후발적 무효사유(5호 권리능력/조약, 6호 33조1항 해당, 7호 지리적표시 원산지 보호중단)는 사유 해당시부터(특정 불가 시 원부 공시일부터)! 사용권 등록은 전용·통상 모두 대항요건."},{"id":"pt-10-pct-self-desig","law":"특허법","category":"PCT 특례 · 취하간주","title":"PCT 자기지정 우선권 · 출원공개 시점 · 취하간주 vs 무효","source":"산업재산권법.md > 특허법 > 암기 Point > 국제출원 특례·취하간주","columns":["구분","핵심 규칙"],"rows":[{"label":"외국어 PCT 출원공개 시점 (심사청구 없을 때)","cells":[{"ans":"국내서면제출기간 경과 후","opts":["국내서면제출기간 경과 후","국제공개된 날","우선일+1년6월 / 심사청구일 중 늦은 날"]}]},{"label":"외국어 PCT 출원공개 시점 (국내서면제출기간 중 심사청구)","cells":[{"ans":"우선일+1년6월 / 심사청구일 중 늦은 날","opts":["국내서면제출기간 경과 후","국제공개된 날","우선일+1년6월 / 심사청구일 중 늦은 날"]}]},{"label":"국어 PCT 출원공개 시점","cells":[{"ans":"국제공개된 날","opts":["국내서면제출기간 경과 후","국제공개된 날","우선일+1년6월 / 심사청구일 중 늦은 날"]}]},{"label":"PCT 자기지정: 선출원이 PCT인 경우 취하간주 시점","cells":[{"ans":"기준일 / 국제출원일+1년3월 중 늦은 때","opts":["선출원일+1년3월","기준일 / 국제출원일+1년3월 중 늦은 때","국제출원일+1년3월 / 결정일 중 늦은 때"]}]},{"label":"PCT 자기지정: 선출원이 국내출원인 경우 취하간주 시점","cells":[{"ans":"선출원일+1년3월","opts":["선출원일+1년3월","기준일 / 국제출원일+1년3월 중 늦은 때","국제출원일+1년3월 / 결정일 중 늦은 때"]}]},{"label":"국제단계 보정명령·수수료미납 / 국내단계 번역문·특허관리인 미제출","cells":[{"ans":"취하간주","opts":["취하간주","무효로 할 수 있음"]}]},{"label":"국내단계 보정명령 위반","cells":[{"ans":"무효로 할 수 있음","opts":["취하간주","무효로 할 수 있음"]}]}],"note":"초중요 함정: 국제단계 보정명령 위반은 '취하간주'지만, 국내단계 보정명령 위반은 '무효로 할 수 있음(취하간주 X)'! 단, 국내단계라도 번역문 미제출·특허관리인 미신고는 취하간주!"}]</script>
 
 <script>(function (global) {
@@ -7951,7 +8561,7 @@ body.dark .srs-hub code {
   <div class="hud-btns">
     <button id="home-quick-btn" class="hud-btn domain-toggle-btn" type="button" title="전 과목 통합 대시보드 (SM-2 복습 만기·진도)">🏠 전체</button>
     <button id="ipr-quick-btn" class="hud-btn domain-toggle-btn" type="button" title="산업재산권법(특허·상표·디자인)으로 전환">🏛️ 산재법</button>
-    <button id="civil-quick-btn" class="hud-btn domain-toggle-btn" type="button" title="민법개론(13개년 2,513지문·1,193조문·전합판례)으로 전환">⚖️ 민법</button>
+    <button id="civil-quick-btn" class="hud-btn domain-toggle-btn" type="button" title="민법개론(개념·요건 547장·13개년 2,513지문·1,193조문·전합판례)으로 전환">⚖️ 민법</button>
     <button id="domain-btn" class="hud-btn domain-toggle-btn" type="button" title="자연과학개론(22개년 878문항·핵심개념)으로 전환">🔬 자연과학</button>
     <button id="mnemonics-btn" class="hud-btn" type="button" title="특허법 필수 두문자 사전 (💡)">💡</button>
     <button id="data-btn" class="hud-btn" type="button" title="학습 데이터 백업 및 복원 (Export/Import)">💾</button>
@@ -7966,6 +8576,13 @@ body.dark .srs-hub code {
   <button id="mode-cases" class="modebtn" type="button">⚖️ 판례 383</button>
   <button id="mode-matrix" class="modebtn" type="button">📊 약점 진단</button>
   <button id="mode-archive" class="modebtn" type="button">🗄️ 보관함</button>
+</nav>
+<nav class="modebar" id="civil-modebar" aria-label="민법 학습 모드">
+  <button id="civil-mode-concept" class="modebtn active" type="button">⭕ 개념·요건</button>
+  <button id="civil-mode-exam" class="modebtn" type="button">📋 기출 정오</button>
+  <button id="civil-mode-browse" class="modebtn" type="button">📖 민법 조문</button>
+  <button id="civil-mode-cases" class="modebtn" type="button">⚖️ 전합 판례</button>
+  <button id="civil-mode-matrix" class="modebtn" type="button">📊 약점 진단</button>
 </nav>
 <nav class="modebar" id="science-modebar" aria-label="자연과학 학습 모드">
   <button id="sci-mode-mcq" class="modebtn active" type="button">📝 기출 풀이</button>
@@ -8232,6 +8849,7 @@ body.dark .srs-hub code {
   var DB = safeParseJsonEl('quiz-data', {});
 
   var LAWS=["특허법","상표법","디자인보호법","민법"];
+  var IPR_LAWS=["특허법","상표법","디자인보호법"];
   var QUIZ_LAWS=["특허법","상표법","디자인보호법"];
 
   var CONTENT=QUIZ_LAWS.concat(["비교"]); // SRS 스케줄되는 콘텐츠 탭(법 3 + 비교)
@@ -9183,6 +9801,8 @@ body.dark .srs-hub code {
     recall_ox: { group: "ipr", label: "개념 OX", icon: "⭕" },
     recall_trap: { group: "ipr", label: "함정 30선", icon: "⚠️" },
     ipr_ox: { group: "ipr", label: "기출 정오 · View 약점", icon: "📋" },
+    civil_concept: { group: "civil", label: "민법 헷갈리는 포인트", icon: "⚡" },
+    civil_req: { group: "civil", label: "민법 요건 정리", icon: "📘" },
     civil_ox: { group: "civil", label: "민법 기출 정오 OX", icon: "⚖️" },
     sci_weak_ox: { group: "science", label: "지엽 2단계 OX", icon: "⚡" },
     sci_mcq: { group: "science", label: "22개년 기출 5지선다", icon: "📝" }
@@ -9452,6 +10072,18 @@ body.dark .srs-hub code {
       });
     }
 
+    // 5. ipquiz.civil_concept.v1 (민법 헷갈리는 포인트 + 요건 정리)
+    var cvc = safeReadJson("ipquiz.civil_concept.v1", null);
+    if (cvc && cvc.cards && typeof cvc.cards === "object") {
+      Object.keys(cvc.cards).forEach(function (cid) {
+        var r = cvc.cards[cid];
+        if (!r || !(r.seen > 0)) return;
+        var mk = cid.indexOf("cv-rq") === 0 ? "civil_req" : "civil_concept";
+        var g = r.lastResult === "again" ? "again" : (r.lastResult === "unsure" ? "unsure" : "good");
+        putIfMissing(cid, mk, g, r.lastSeen || today, r.lastTs || 0);
+      });
+    }
+
     store.backfilled = true;
     suppressChange = true;
     try { saveStore(); } finally { suppressChange = false; }
@@ -9600,6 +10232,8 @@ body.dark .srs-hub code {
       { key: "ipr_ox", title: "산재법 기출·View 약점", due: m.ipr_ox.due, wrong: m.ipr_ox.wrong, icon: "📋", action: "ipr-ox-wrong" },
       { key: "recall_cloze", title: "조문 회독 (빈칸)", due: m.recall_cloze.due + m.recall_trap.due, wrong: m.recall_cloze.wrong + m.recall_trap.wrong, icon: "📒", action: "ipr-recall" },
       { key: "recall_ox", title: "개념 OX (3법 통합)", due: m.recall_ox.due, wrong: m.recall_ox.wrong, icon: "⭕", action: "ipr-recall-ox" },
+      { key: "civil_concept", title: "민법 헷갈리는 포인트", due: m.civil_concept.due, wrong: m.civil_concept.wrong, icon: "⚡", action: "civil-concept" },
+      { key: "civil_req", title: "민법 요건 정리", due: m.civil_req.due, wrong: m.civil_req.wrong, icon: "📘", action: "civil-req" },
       { key: "civil_ox", title: "민법 기출 정오 OX", due: m.civil_ox.due, wrong: m.civil_ox.wrong, icon: "⚖️", action: "civil-ox-wrong" },
       { key: "sci_weak_ox", title: "자연과학 지엽 2단계 OX", due: m.sci_weak_ox.due, wrong: m.sci_weak_ox.wrong, icon: "⚡", action: "sci-weak-ox" },
       { key: "sci_mcq", title: "자연과학 22개년 기출", due: m.sci_mcq.due, wrong: m.sci_mcq.wrong, icon: "📝", action: "sci-mcq-wrong" }
@@ -9668,9 +10302,11 @@ body.dark .srs-hub code {
     // --- 민법개론 ---
     html += '<section class="srs-card srs-domain civil">';
     html += '<div class="srs-domain-head"><h2>⚖️ 민법개론</h2><span class="srs-due-badge' + (g.civil.due ? ' hot' : '') + '">만기 ' + g.civil.due + '</span></div>';
+    html += renderModRow("⚡ 헷갈리는 포인트 (388장)", m.civil_concept.due, m.civil_concept.wrong, m.civil_concept.total, "civil-concept");
+    html += renderModRow("📘 요건 정리 (159장)", m.civil_req.due, m.civil_req.wrong, m.civil_req.total, "civil-req");
     html += renderModRow("📋 민법 기출 정오 OX", m.civil_ox.due, m.civil_ox.wrong, m.civil_ox.total, "civil-ox-wrong");
-    html += '<div class="srs-meta-line">오늘 학습 ' + g.civil.todayDone + '건 · 오답 ' + g.civil.wrong + ' · 애매 ' + g.civil.unsure + '</div>';
     html += '<div class="srs-quick-links">'
+      + '<button type="button" class="srs-chip-btn" data-srs-go="civil-concept-home">⭕ 개념·요건 홈</button>'
       + '<button type="button" class="srs-chip-btn" data-srs-go="civil-exam">📝 최신 기출 풀기</button>'
       + '<button type="button" class="srs-chip-btn" data-srs-go="civil-browse">📖 민법 조문</button>'
       + '<button type="button" class="srs-chip-btn" data-srs-go="civil-cases">⚖️ 전합 판례</button>'
@@ -9826,8 +10462,12 @@ var SCI_ACCENTS = {
 };
 
 var DOMAIN_KEY = 'ipquiz.domain_mode.v1';
-var domainMode = loadJson(DOMAIN_KEY, 'home'); // 'home' | 'law' | 'science'
-if(domainMode !== 'home' && domainMode !== 'law' && domainMode !== 'science') domainMode = 'home';
+var domainMode = loadJson(DOMAIN_KEY, 'home'); // 'home' | 'law' | 'civil' | 'science'
+if(domainMode !== 'home' && domainMode !== 'law' && domainMode !== 'civil' && domainMode !== 'science') domainMode = 'home';
+
+var CIVIL_TAB_KEY = 'ipquiz.civil_tab.v1';
+var civilTab = loadJson(CIVIL_TAB_KEY, 'concept'); // 'concept' | 'exam' | 'browse' | 'cases' | 'matrix'
+if(['concept', 'exam', 'browse', 'cases', 'matrix'].indexOf(civilTab) < 0) civilTab = 'concept';
 
 var SCI_LOG_KEY = 'ipquiz.science_log.v1';
 var sciLog = loadJson(SCI_LOG_KEY, {}); // { [qid]: { pick: 1~5, correct: bool, ts: 12345 } }
@@ -10168,20 +10808,26 @@ if(iprQuickBtn){
     resetSciWrongSnap();
     domainMode = 'law';
     saveJson(DOMAIN_KEY, domainMode);
-    if(mode === 'exam' && exam.law === '민법'){
+    if(exam.law === '민법'){
       if(typeof resetExamSnap === 'function') resetExamSnap();
       exam.law = '특허법';
       exam.round = null;
       exam.part = '';
       exam.idx = 0;
       saveJson(EXAM_KEY, exam);
-    } else if(mode === 'browse' && browse.law === '민법'){
+    }
+    if(browse.law === '민법'){
       browse.law = '특허법';
       browse.art = null;
       saveBrowse();
-    } else if(mode === 'matrix' && matrixState.law === '민법'){
+    }
+    if(matrixState.law === '민법'){
       matrixState.law = '특허법';
       saveJson(MATRIX_KEY, matrixState);
+    }
+    if(typeof casesFilter !== 'undefined' && casesFilter.court === '민법'){
+      casesFilter.court = '특허법';
+      saveJson('ipquiz.casesfilter.v1', casesFilter);
     }
     render();
     window.scrollTo(0, 0);
@@ -10193,35 +10839,55 @@ if(civilQuickBtn){
   civilQuickBtn.addEventListener('click', function(){
     clearSciTimers();
     resetSciWrongSnap();
-    domainMode = 'law';
+    if(typeof resetExamSnap === 'function') resetExamSnap();
+    domainMode = 'civil';
     saveJson(DOMAIN_KEY, domainMode);
-    if(mode !== 'exam' && mode !== 'browse' && mode !== 'matrix' && mode !== 'cases'){
-      mode = 'exam';
+    if(['concept', 'exam', 'browse', 'cases', 'matrix'].indexOf(civilTab) < 0){
+      civilTab = 'concept';
+      saveJson(CIVIL_TAB_KEY, civilTab);
     }
-    if(mode === 'exam'){
-      if(typeof resetExamSnap === 'function') resetExamSnap();
-      delete exam.case;
-      delete exam.matrixDrill;
-      exam.law = '민법';
-      exam.round = null;
-      exam.part = '';
-      exam.idx = 0;
-      saveJson(EXAM_KEY, exam);
-    } else if(mode === 'browse'){
-      browse.law = '민법';
-      browse.art = null;
-      saveBrowse();
-    } else if(mode === 'matrix'){
-      matrixState.law = '민법';
-      saveJson(MATRIX_KEY, matrixState);
-    } else if(mode === 'cases'){
-      casesFilter.court = '민법';
-      saveJson('ipquiz.casesfilter.v1', casesFilter);
+    if(civilTab === 'concept' && window.CivilConcept && window.CivilConcept.goHome){
+      window.CivilConcept.goHome();
     }
     render();
     window.scrollTo(0, 0);
   });
 }
+
+// ── CIVIL MODEBAR SETUP ──
+['concept', 'exam', 'browse', 'cases', 'matrix'].forEach(function(ct){
+  var cbtn = document.getElementById('civil-mode-' + ct);
+  if(cbtn){
+    cbtn.addEventListener('click', function(){
+      clearSciTimers();
+      resetSciWrongSnap();
+      if(typeof resetExamSnap === 'function') resetExamSnap();
+      domainMode = 'civil';
+      saveJson(DOMAIN_KEY, domainMode);
+      civilTab = ct;
+      saveJson(CIVIL_TAB_KEY, civilTab);
+      if(ct === 'concept' && window.CivilConcept && window.CivilConcept.goHome){
+        window.CivilConcept.goHome();
+      } else if(ct === 'exam'){
+        delete exam.case;
+        delete exam.matrixDrill;
+        exam.law = '민법';
+        saveJson(EXAM_KEY, exam);
+      } else if(ct === 'browse'){
+        browse.law = '민법';
+        saveBrowse();
+      } else if(ct === 'cases'){
+        casesFilter.court = '민법';
+        saveJson('ipquiz.casesfilter.v1', casesFilter);
+      } else if(ct === 'matrix'){
+        matrixState.law = '민법';
+        saveJson(MATRIX_KEY, matrixState);
+      }
+      render();
+      window.scrollTo(0, 0);
+    });
+  }
+});
 
 // ── SCIENCE MODEBAR SETUP ──
 ['mcq', 'drill', 'concept', 'wrong', 'stats'].forEach(function(t){
@@ -10293,7 +10959,7 @@ function renderScienceMode(){
   if(civilQuickBtn) civilQuickBtn.classList.remove('active-domain');
 
   document.body.classList.add('domain-science');
-  document.body.classList.remove('domain-home', 'domain-law', 'browse', 'cases', 'matrix', 'today', 'has-art');
+  document.body.classList.remove('domain-home', 'domain-law', 'domain-civil', 'browse', 'cases', 'matrix', 'today', 'recall', 'memo', 'archive', 'has-art');
 
   if(sciState.subj === SCI_DRILL_SUBJ){
     sciState.subj = '물리';
@@ -20375,6 +21041,939 @@ document.addEventListener('keydown', function(e){
 })();
 
 
+/* Civil Law Non-Gichul Concept OX & Requirements Module (window.CivilConcept)
+ * Dedicated to Be:Pat Civil Law:
+ *  - 헷갈리는 포인트 (8 decks, 388 cards: 368 OX + 20 Q&A recall)
+ *  - 요건 정리 (4 decks, 159 Q&A recall cards)
+ * Storage key: ipquiz.civil_concept.v1 (+ real-time GlobalSrs sync)
+ */
+(function () {
+  "use strict";
+
+  var STORE_KEY = "ipquiz.civil_concept.v1";
+  var REF_RE = /\uc81c(\d+)\uc870(\uc758\d+)?(?:\s*\uc81c?(\d+)\ud56d)?(?:\s*\uc81c?(\d+)\ud638(?:\uc758(\d+))?)?/g;
+  var CIRCLED_NUMS = "\u2460\u2461\u2462\u2463\u2464\u2465\u2466\u2467\u2468\u2469\u246a\u246b\u246c\u246d\u246e\u246f\u2470\u2471\u2472\u2473";
+
+  var db = null;
+  var cardById = {};
+  var civilArticles = null;
+  var container = null;
+  var onChangeCb = null;
+  var keyHandler = null;
+
+  var view = "home"; // 'home' | 'session' | 'done' | 'wrong' | 'favs'
+  var session = null; // { title, group, queue, idx, answered, picked, revealed, unsure, openRefs, okCnt, badCnt, wrongIds }
+
+  function todayKst() {
+    try {
+      return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+    } catch (e) {
+      return "2026-12-28";
+    }
+  }
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function defaultState() {
+    return {
+      v: 1,
+      cards: {},
+      favorites: {},
+      todayDate: todayKst(),
+      todayDone: 0,
+      deckMode: "smart"
+    };
+  }
+
+  function loadState() {
+    try {
+      var raw = window.localStorage.getItem(STORE_KEY);
+      if (!raw) return defaultState();
+      var p = JSON.parse(raw);
+      if (!p || typeof p !== "object") return defaultState();
+      var st = defaultState();
+      st.cards = (p.cards && typeof p.cards === "object") ? p.cards : {};
+      st.favorites = (p.favorites && typeof p.favorites === "object") ? p.favorites : {};
+      st.todayDate = typeof p.todayDate === "string" ? p.todayDate : todayKst();
+      st.todayDone = Number(p.todayDone || 0);
+      st.deckMode = p.deckMode === "all" ? "all" : "smart";
+      if (st.todayDate !== todayKst()) {
+        st.todayDate = todayKst();
+        st.todayDone = 0;
+      }
+      return st;
+    } catch (e) {
+      return defaultState();
+    }
+  }
+
+  var state = loadState();
+
+  function saveState(notify) {
+    try {
+      if (state.todayDate !== todayKst()) {
+        state.todayDate = todayKst();
+        state.todayDone = 0;
+      }
+      window.localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    } catch (e) {}
+    if (notify !== false && typeof onChangeCb === "function") {
+      try { onChangeCb(); } catch (e2) {}
+    }
+  }
+
+  function readJsonSource(id) {
+    try {
+      if (window.__IPQ_DATA__ && window.__IPQ_DATA__[id]) return window.__IPQ_DATA__[id];
+      var el = document.getElementById(id);
+      if (!el || !el.textContent) return null;
+      return JSON.parse(el.textContent);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function ensureDb() {
+    if (db && db.cards && db.cards.length) return db;
+    var raw = readJsonSource("civil-concept-data");
+    if (!raw || typeof raw !== "object") {
+      db = { pointsDecks: [], reqDecks: [], cards: [] };
+      cardById = {};
+      return db;
+    }
+    var pDecks = Array.isArray(raw.pointsDecks) ? raw.pointsDecks : [];
+    var rDecks = Array.isArray(raw.reqDecks) ? raw.reqDecks : [];
+    var cards = Array.isArray(raw.cards) ? raw.cards : [];
+    db = { pointsDecks: pDecks, reqDecks: rDecks, cards: cards };
+    cardById = {};
+    cards.forEach(function (c) {
+      if (c && c.id) cardById[c.id] = c;
+    });
+    return db;
+  }
+
+  function ensureCivilArticles() {
+    if (civilArticles) return civilArticles;
+    var artData = readJsonSource("article-data");
+    var list = (artData && Array.isArray(artData["\ubbfc\ubc95"])) ? artData["\ubbfc\ubc95"] : [];
+    if (!list.length) return {};
+    var map = {};
+    list.forEach(function (a) {
+      if (!a) return;
+      if (Array.isArray(a) && a.length >= 3) {
+        var arrNum = String(a[0] || "").replace(/^\uc81c/, "").replace(/\uc870$/, "").trim();
+        if (arrNum) map[arrNum] = { title: String(a[1] || ""), text: String(a[2] || "") };
+        return;
+      }
+      var num = String(a.article_num || a.num || a.article || "").replace(/^\uc81c/, "").replace(/\uc870$/, "").trim();
+      if (num) map[num] = { title: String(a.title || ""), text: String(a.text || "") };
+    });
+    civilArticles = map;
+    return civilArticles;
+  }
+
+  function clipText(s, maxLen) {
+    var t = String(s || "").trim();
+    if (t.length <= maxLen) return t;
+    return t.slice(0, maxLen) + "\u2026";
+  }
+
+  function resolveCivilRef(refKey) {
+    var parts = String(refKey || "").split("|");
+    var num = parts[0] || "";
+    var paraNum = parts[1] || "";
+    var artMap = ensureCivilArticles();
+    var art = artMap[num];
+    if (!art) return null;
+    var title = art.title || "";
+    var label = "\ubbfc\ubc95 \uc81c" + num + "\uc870" + (paraNum ? (" \uc81c" + paraNum + "\ud56d") : "") + (title ? ("(" + title + ")") : "");
+    var rawText = String(art.text || "").trim();
+    var lines = rawText ? rawText.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean) : [];
+    var body = "";
+    if (lines.length) {
+      if (paraNum) {
+        var idxNum = Number(paraNum);
+        var marker = (idxNum >= 1 && idxNum <= CIRCLED_NUMS.length) ? CIRCLED_NUMS.charAt(idxNum - 1) : "";
+        var found = -1;
+        if (marker) {
+          for (var i = 0; i < lines.length; i++) {
+            if (lines[i].charAt(0) === marker) { found = i; break; }
+          }
+        }
+        if (found >= 0) body = clipText(lines[found], 320);
+        else body = clipText(lines[0], 260);
+      } else {
+        body = clipText(lines.slice(0, 2).join(" "), 320);
+      }
+    }
+    return { label: label, title: title, body: body };
+  }
+
+  function renderTextWithCivilRefs(text, openRefs) {
+    var src = String(text || "");
+    var artMap = ensureCivilArticles();
+    var out = "";
+    var last = 0;
+    REF_RE.lastIndex = 0;
+    var m;
+    while ((m = REF_RE.exec(src)) !== null) {
+      var idx = m.index;
+      var num = m[1] + (m[2] || "");
+      var paraNum = m[3] || "";
+      out += esc(src.slice(last, idx + m[0].length));
+      var art = artMap[num];
+      // Avoid hijacking foreign statutes explicitly named right before the article
+      var prevSlice = src.slice(Math.max(0, idx - 10), idx);
+      var isForeign = /(\uc0c1\ubc95|\ud2b9\ud5c8\ubc95|\uc0c1\ud45c\ubc95|\ub514\uc790\uc778|\ubbfc\uc0ac\uc18c\uc1a1|\ubd80\ub3d9\uc0b0\ub4f1\uae30|\uc8fc\ud0dd\uc784\ub300|\uc0c1\uac00\uac74\ubb3c|\uac00\ub4f1\uae30|\uc9d1\ud569\uac74\ubb3c)/.test(prevSlice);
+      if (art && !isForeign) {
+        var refKey = num + (paraNum ? ("|" + paraNum) : "");
+        var isOpen = !!(openRefs && openRefs[refKey]);
+        var lbl = isOpen ? ("? " + (art.title || ("\uc81c" + num + "\uc870"))) : "?";
+        out += '<button type="button" class="cvc-ref-chip' + (isOpen ? " open" : "") + '" data-cvc-ref="' + esc(refKey) + '">' + esc(lbl) + "</button>";
+      }
+      last = idx + m[0].length;
+    }
+    out += esc(src.slice(last));
+    return out;
+  }
+
+  function formatExplainHtml(text, openRefs) {
+    var html = renderTextWithCivilRefs(text, openRefs);
+    html = html.replace(/(\ud6a8\uacfc\s*:)/g, '<span class="cvc-exp-tag eff">\ud6a8\uacfc</span>');
+    html = html.replace(/(\ud568\uc815\s*:)/g, '<br><span class="cvc-exp-tag trap">\ud568\uc815</span>');
+    return html;
+  }
+
+  function renderOpenRefs(openRefs) {
+    var keys = Object.keys(openRefs || {}).filter(function (k) { return openRefs[k]; });
+    if (!keys.length) return "";
+    var rows = [];
+    keys.forEach(function (k) {
+      var info = resolveCivilRef(k);
+      if (!info) return;
+      rows.push('<div class="cvc-ref-item"><strong>' + esc(info.label) + "</strong><br>" + esc(info.body) + "</div>");
+    });
+    return rows.length ? ('<div class="cvc-ref-box">' + rows.join("") + "</div>") : "";
+  }
+
+  function getStats() {
+    ensureDb();
+    var total = db.cards.length;
+    var pointsTotal = 0;
+    var pointsSeen = 0;
+    var reqTotal = 0;
+    var reqSeen = 0;
+    var seen = 0;
+    var wrong = 0;
+    var favs = 0;
+    var byDeck = {};
+
+    db.cards.forEach(function (c) {
+      var dk = c.deck;
+      if (!byDeck[dk]) byDeck[dk] = { total: 0, seen: 0, wrong: 0 };
+      byDeck[dk].total += 1;
+      if (c.group === "points") pointsTotal += 1;
+      else reqTotal += 1;
+
+      var rec = state.cards[c.id];
+      if (rec && rec.seen > 0) {
+        seen += 1;
+        byDeck[dk].seen += 1;
+        if (c.group === "points") pointsSeen += 1;
+        else reqSeen += 1;
+      }
+      if (rec && (rec.wrong > 0 || rec.lastResult === "again")) {
+        wrong += 1;
+        byDeck[dk].wrong += 1;
+      }
+      if (state.favorites && state.favorites[c.id]) favs += 1;
+    });
+
+    if (state.todayDate !== todayKst()) {
+      state.todayDate = todayKst();
+      state.todayDone = 0;
+    }
+
+    return {
+      total: total,
+      seen: seen,
+      pct: total ? Math.round((seen / total) * 100) : 0,
+      wrong: wrong,
+      favs: favs,
+      todayDone: state.todayDone || 0,
+      points: { total: pointsTotal, seen: pointsSeen, pct: pointsTotal ? Math.round((pointsSeen / pointsTotal) * 100) : 0 },
+      req: { total: reqTotal, seen: reqSeen, pct: reqTotal ? Math.round((reqSeen / reqTotal) * 100) : 0 },
+      byDeck: byDeck
+    };
+  }
+
+  function interleaveByDeck(cards) {
+    var buckets = {};
+    var order = [];
+    cards.forEach(function (c) {
+      if (!buckets[c.deck]) { buckets[c.deck] = []; order.push(c.deck); }
+      buckets[c.deck].push(c);
+    });
+    var out = [];
+    var idx = 0;
+    var added = true;
+    while (added) {
+      added = false;
+      for (var i = 0; i < order.length; i++) {
+        var arr = buckets[order[i]];
+        if (idx < arr.length) {
+          out.push(arr[idx]);
+          added = true;
+        }
+      }
+      idx++;
+    }
+    return out;
+  }
+
+  function buildQueue(pool, limit, forceAll) {
+    var useAll = forceAll || state.deckMode === "all";
+    if (useAll) {
+      return limit ? pool.slice(0, limit) : pool.slice();
+    }
+    var today = todayKst();
+    var dueWrong = [];
+    var fresh = [];
+    var rest = [];
+    pool.forEach(function (c) {
+      var r = state.cards[c.id];
+      var srsDue = window.GlobalSrs && window.GlobalSrs.isDue && window.GlobalSrs.isDue(c.id, today);
+      if (r && (r.lastResult === "again" || srsDue)) {
+        dueWrong.push(c);
+      } else if (!r || !(r.seen > 0)) {
+        fresh.push(c);
+      } else {
+        rest.push(c);
+      }
+    });
+    // Mix fresh + dueWrong (1 due/wrong every 3 fresh cards) so learning stays balanced
+    var freshMix = interleaveByDeck(fresh);
+    var dueMix = interleaveByDeck(dueWrong);
+    var merged = [];
+    var fi = 0;
+    var di = 0;
+    while (fi < freshMix.length || di < dueMix.length) {
+      if (di < dueMix.length && (merged.length % 4 === 0 || fi >= freshMix.length)) {
+        merged.push(dueMix[di++]);
+      } else if (fi < freshMix.length) {
+        merged.push(freshMix[fi++]);
+      }
+    }
+    if (!merged.length) {
+      rest.sort(function (a, b) {
+        var ta = (state.cards[a.id] && state.cards[a.id].lastTs) || 0;
+        var tb = (state.cards[b.id] && state.cards[b.id].lastTs) || 0;
+        return ta - tb;
+      });
+      merged = rest;
+    } else if (limit && merged.length < limit && rest.length) {
+      merged = merged.concat(rest.slice(0, limit - merged.length));
+    }
+    return limit ? merged.slice(0, limit) : merged;
+  }
+
+  function beginSession(title, group, queue) {
+    if (!queue || !queue.length) return false;
+    view = "session";
+    session = {
+      title: title,
+      group: group,
+      queue: queue,
+      idx: 0,
+      answered: false,
+      picked: null,
+      revealed: false,
+      unsure: false,
+      openRefs: {},
+      okCnt: 0,
+      badCnt: 0,
+      wrongIds: []
+    };
+    render();
+    return true;
+  }
+
+  function recordGrade(card, grade) {
+    var today = todayKst();
+    var prev = state.cards[card.id] || { seen: 0, wrong: 0, lastResult: "", lastSeen: "", lastTs: 0 };
+    var sameDayRetry = (prev.lastSeen === today && prev.lastResult === "again");
+    prev.seen = (prev.seen || 0) + 1;
+    if (grade === "again") prev.wrong = (prev.wrong || 0) + 1;
+    prev.lastResult = grade;
+    prev.lastSeen = today;
+    prev.lastTs = Date.now();
+    state.cards[card.id] = prev;
+    if (state.todayDate !== today) {
+      state.todayDate = today;
+      state.todayDone = 0;
+    }
+    state.todayDone += 1;
+    saveState(true);
+
+    if (window.GlobalSrs && window.GlobalSrs.record) {
+      var modKey = card.group === "req" ? "civil_req" : "civil_concept";
+      window.GlobalSrs.record(card.id, modKey, grade, { sameDayRetry: sameDayRetry });
+    }
+  }
+
+  function answerOx(choiceBool) {
+    if (!session || session.answered) return;
+    var card = session.queue[session.idx];
+    if (!card || card.type !== "ox") return;
+    session.answered = true;
+    session.picked = choiceBool;
+    session.revealed = true;
+    var ok = (choiceBool === card.answer);
+    if (ok) {
+      session.okCnt += 1;
+      recordGrade(card, "good");
+    } else {
+      session.badCnt += 1;
+      if (session.wrongIds.indexOf(card.id) < 0) session.wrongIds.push(card.id);
+      recordGrade(card, "again");
+    }
+    render();
+  }
+
+  function markOxUnsure() {
+    if (!session || !session.answered || session.unsure) return;
+    var card = session.queue[session.idx];
+    if (!card || card.type !== "ox" || session.picked !== card.answer) return;
+    session.unsure = true;
+    var rec = state.cards[card.id];
+    if (rec) {
+      rec.lastResult = "unsure";
+      rec.lastTs = Date.now();
+      saveState(true);
+    }
+    if (window.GlobalSrs && window.GlobalSrs.record) {
+      window.GlobalSrs.record(card.id, "civil_concept", "unsure");
+    }
+    render();
+  }
+
+  function gradeRecall(grade) {
+    if (!session || session.answered) return;
+    var card = session.queue[session.idx];
+    if (!card || card.type !== "recall") return;
+    session.answered = true;
+    if (grade === "again") {
+      session.badCnt += 1;
+      if (session.wrongIds.indexOf(card.id) < 0) session.wrongIds.push(card.id);
+    } else {
+      session.okCnt += 1;
+    }
+    recordGrade(card, grade);
+    nextCard();
+  }
+
+  function nextCard() {
+    if (!session) return;
+    if (session.idx + 1 >= session.queue.length) {
+      view = "done";
+      render();
+      return;
+    }
+    session.idx += 1;
+    session.answered = false;
+    session.picked = null;
+    session.revealed = false;
+    session.unsure = false;
+    session.openRefs = {};
+    render();
+  }
+
+  function renderHome() {
+    ensureDb();
+    var st = getStats();
+    var html = '<div class="cvc-wrap">';
+
+    // Hero
+    html += '<section class="cvc-hero">';
+    html += '<div class="cvc-hero-top"><div class="cvc-hero-title">\u2b55 \ubbfc\ubc95 \uac1c\ub150 OX \u00b7 \uc694\uac74 \uc815\ub9ac</div><span class="cvc-sec-badge">\ucd1d ' + st.total + '\uc7a5</span></div>';
+    html += '<div class="cvc-hero-stat">\uc624\ub298 ' + st.todayDone + '\uc7a5 \u00b7 \ub204\uc801 ' + st.seen + '/' + st.total + ' (' + st.pct + '%) \u00b7 \uc624\ub2f5 ' + st.wrong + '\uc7a5</div>';
+    html += '<div class="cvc-quick-grid">';
+    html += '<button type="button" class="cvc-btn cvc-btn-primary" id="cvc-quick-points">\u26a1 \ud5f7\uac08\ub9ac\ub294 \ud3ec\uc778\ud2b8 20\uc7a5</button>';
+    html += '<button type="button" class="cvc-btn cvc-btn-req" id="cvc-quick-req">\ud83d\udcd8 \uc694\uac74 \uc815\ub9ac 15\uc7a5</button>';
+    html += '</div>';
+    html += '<div class="cvc-sublinks">';
+    html += '<button type="button" class="cvc-btn" id="cvc-open-wrong">\u274c \ud2c0\ub9b0 \uce74\ub4dc (' + st.wrong + ')</button>';
+    html += '<button type="button" class="cvc-btn" id="cvc-open-favs">\u2b50 \uc990\uaca8\ucc3e\uae30 (' + st.favs + ')</button>';
+    html += '</div>';
+    html += '<div class="cvc-mode-seg" role="group" aria-label="\ud559\uc2b5 \ubc29\uc2dd">';
+    html += '<button type="button" class="cvc-mode-btn' + (state.deckMode === "smart" ? " active" : "") + '" data-cvc-mode="smart">\ud83e\udde0 \uc774\uc5b4\uc11c \u00b7 \uc624\ub2f5 \uc11e\uae30</button>';
+    html += '<button type="button" class="cvc-mode-btn' + (state.deckMode === "all" ? " active" : "") + '" data-cvc-mode="all">\ud83d\udd01 \ucc98\uc74c\ubd80\ud130 \uc804\ubd80</button>';
+    html += '</div>';
+    html += '<div class="cvc-mode-hint">' + (state.deckMode === "smart"
+      ? "\uc2e0\uaddc \uce74\ub4dc\uc640 \ubcf5\uc2b5 \ub9cc\uae30\u00b7\uc624\ub2f5 \uce74\ub4dc\ub97c \uc11e\uc5b4\uc11c \ucd9c\uc81c\ud569\ub2c8\ub2e4."
+      : "\uc120\ud0dd\ud55c \ub371\uc758 1\ubc88\ubd80\ud130 \uc21c\uc11c\ub300\ub85c \uc804\uccb4 \ud68c\ub3c5\ud569\ub2c8\ub2e4.") + "</div>";
+    html += "</section>";
+
+    // Section 1: 헷갈리는 포인트 (8 decks, 388 cards)
+    html += '<section class="cvc-card">';
+    html += '<div class="cvc-sec-head"><div class="cvc-sec-title">\u26a1 \ud5f7\uac08\ub9ac\ub294 \ud3ec\uc778\ud2b8 (8\uac1c \uc8fc\uc81c)</div><span class="cvc-sec-badge">' + st.points.seen + '/' + st.points.total + ' (' + st.points.pct + '%)</span></div>';
+    html += '<div class="cvc-deck-grid">';
+    db.pointsDecks.forEach(function (dk) {
+      var ds = st.byDeck[dk.id] || { total: dk.total, seen: 0, wrong: 0 };
+      var pct = ds.total ? Math.round((ds.seen / ds.total) * 100) : 0;
+      var metaLabel = "OX " + dk.oxCount + (dk.recallCount ? (" \u00b7 \uc554\uae30 " + dk.recallCount) : "");
+      html += '<button type="button" class="cvc-deck-item" data-cvc-deck="' + esc(dk.id) + '">';
+      html += '<div class="cvc-deck-row"><span class="cvc-deck-name">' + esc(dk.shortTitle || dk.title) + '</span><span class="cvc-deck-cnt">' + ds.seen + '/' + ds.total + '</span></div>';
+      html += '<div class="cvc-deck-meta"><span>' + esc(metaLabel) + '</span><span>' + (ds.wrong ? ("\uc624\ub2f5 " + ds.wrong) : (pct + "%")) + '</span></div>';
+      html += '<div class="cvc-bar"><div class="cvc-bar-fill" style="width:' + pct + '%"></div></div>';
+      html += "</button>";
+    });
+    html += "</div>";
+    html += '<button type="button" class="cvc-btn" id="cvc-all-points" style="width:100%;margin-top:10px">\ud5f7\uac08\ub9ac\ub294 \ud3ec\uc778\ud2b8 \uc804\uccb4 \ud1b5\ud569 (' + st.points.total + '\uc7a5)</button>';
+    html += "</section>";
+
+    // Section 2: 요건 정리 (4 decks, 159 cards)
+    html += '<section class="cvc-card">';
+    html += '<div class="cvc-sec-head"><div class="cvc-sec-title">\ud83d\udcd8 \uc694\uac74 \uc815\ub9ac (4\uac1c \ud3b8 \u00b7 Q&amp;A \uc554\uae30)</div><span class="cvc-sec-badge req">' + st.req.seen + '/' + st.req.total + ' (' + st.req.pct + '%)</span></div>';
+    html += '<div class="cvc-deck-grid">';
+    db.reqDecks.forEach(function (dk) {
+      var ds = st.byDeck[dk.id] || { total: dk.total, seen: 0, wrong: 0 };
+      var pct = ds.total ? Math.round((ds.seen / ds.total) * 100) : 0;
+      html += '<button type="button" class="cvc-deck-item" data-cvc-deck="' + esc(dk.id) + '">';
+      html += '<div class="cvc-deck-row"><span class="cvc-deck-name">' + esc(dk.shortTitle || dk.title) + '</span><span class="cvc-deck-cnt">' + ds.seen + '/' + ds.total + '</span></div>';
+      html += '<div class="cvc-deck-meta"><span>Q&amp;A \uc554\uae30 ' + dk.total + '\uc7a5</span><span>' + (ds.wrong ? ("\uc624\ub2f5 " + ds.wrong) : (pct + "%")) + '</span></div>';
+      html += '<div class="cvc-bar"><div class="cvc-bar-fill req" style="width:' + pct + '%"></div></div>';
+      html += "</button>";
+    });
+    html += "</div>";
+    html += '<button type="button" class="cvc-btn" id="cvc-all-req" style="width:100%;margin-top:10px">\uc694\uac74 \uc815\ub9ac \uc804\uccb4 \ud1b5\ud569 (' + st.req.total + '\uc7a5)</button>';
+    html += "</section>";
+
+    html += "</div>";
+    return html;
+  }
+
+  function renderSession() {
+    var card = session && session.queue[session.idx];
+    if (!card) return renderHome();
+    var rec = state.cards[card.id];
+    var wrongCnt = (rec && rec.wrong) || 0;
+    var isFav = !!(state.favorites && state.favorites[card.id]);
+    var pct = Math.round(((session.idx + 1) / session.queue.length) * 100);
+
+    var html = '<div class="cvc-wrap">';
+    html += '<div class="cvc-sess-bar">';
+    html += '<button type="button" class="cvc-btn cvc-btn-sm" id="cvc-back-home">\u2190 \ubaa9\ub85d</button>';
+    html += '<div class="cvc-sess-title">' + esc(session.title) + "</div>";
+    html += '<div class="cvc-sess-prog">' + (session.idx + 1) + " / " + session.queue.length + "</div>";
+    html += "</div>";
+    html += '<div class="cvc-bar" style="margin-bottom:12px"><div class="cvc-bar-fill' + (card.group === "req" ? " req" : "") + '" style="width:' + pct + '%"></div></div>';
+
+    html += '<article class="cvc-qcard">';
+    html += '<div class="cvc-qhead"><div class="cvc-tags">';
+    html += '<span class="cvc-pill ' + (card.type === "ox" ? "ox" : "recall") + '">' + (card.type === "ox" ? "OX" : "\uc694\uac74\u00b7\uc554\uae30") + "</span>";
+    html += '<span class="cvc-pill">' + esc(card.shortTitle || card.deckTitle) + "</span>";
+    if (card.tag) html += '<span class="cvc-pill">' + esc(card.tag) + "</span>";
+    if (wrongCnt > 0) html += '<span class="cvc-pill wrong">\u274c ' + wrongCnt + "</span>";
+    html += '</div><button type="button" class="cvc-fav-btn' + (isFav ? " on" : "") + '" id="cvc-toggle-fav" aria-label="\uc990\uaca8\ucc3e\uae30">' + (isFav ? "\u2b50" : "\u2606") + "</button></div>";
+
+    html += '<div class="cvc-stem">' + renderTextWithCivilRefs(card.stem, session.openRefs) + "</div>";
+
+    if (card.type === "ox") {
+      var oCls = "cvc-ox-btn o";
+      var xCls = "cvc-ox-btn x";
+      if (session.answered) {
+        if (session.picked === true) oCls += (card.answer === true ? " picked-ok" : " picked-bad");
+        if (session.picked === false) xCls += (card.answer === false ? " picked-ok" : " picked-bad");
+        if (card.answer === true && session.picked !== true) oCls += " reveal-ans";
+        if (card.answer === false && session.picked !== false) xCls += " reveal-ans";
+      }
+      html += '<div class="cvc-ox-btns">';
+      html += '<button type="button" class="' + oCls + '" id="cvc-pick-o"' + (session.answered ? " disabled" : "") + ">O</button>";
+      html += '<button type="button" class="' + xCls + '" id="cvc-pick-x"' + (session.answered ? " disabled" : "") + ">X</button>";
+      html += "</div>";
+
+      if (session.answered) {
+        var isRight = session.picked === card.answer;
+        html += '<div class="cvc-verdict ' + (isRight ? "ok" : "bad") + '">';
+        html += '<span>' + (isRight ? "\u2b55 \uc815\ub2f5" : "\u274c \uc624\ub2f5") + " (\uc815\ub2f5: " + (card.answer ? "O" : "X") + ")</span>";
+        if (isRight) {
+          html += '<button type="button" class="cvc-btn cvc-btn-sm" id="cvc-mark-unsure"' + (session.unsure ? " disabled" : "") + '>' + (session.unsure ? "\ud83e\udd14 \uc560\ub9e4 \uae30\ub85d\ub428" : "\ud83e\udd14 \uc560\ub9e4\ud588\uc5b4\uc694") + "</button>";
+        }
+        html += "</div>";
+        if (card.explain) {
+          html += '<div class="cvc-explain">' + formatExplainHtml(card.explain, session.openRefs) + "</div>";
+        }
+        html += renderOpenRefs(session.openRefs);
+        html += '<div class="cvc-next-row"><button type="button" class="cvc-btn cvc-btn-primary" id="cvc-next-btn" style="flex:1">' + (session.idx + 1 >= session.queue.length ? "\uacb0\uacfc \ubcf4\uae30 \u2192" : "\ub2e4\uc74c \uce74\ub4dc \u2192") + "</button></div>";
+      } else {
+        html += renderOpenRefs(session.openRefs);
+      }
+    } else {
+      // Recall Q&A card
+      if (!session.revealed) {
+        html += renderOpenRefs(session.openRefs);
+        html += '<button type="button" class="cvc-btn cvc-btn-req" id="cvc-reveal-btn" style="width:100%;padding:14px;font-size:15px">\uc815\ub2f5 \ubcf4\uae30 (Space)</button>';
+      } else {
+        html += '<div class="cvc-ans-box"><div class="cvc-ans-lbl">\ud575\uc2ec \uc815\ub2f5</div><div>' + renderTextWithCivilRefs(card.answer, session.openRefs) + "</div></div>";
+        if (card.explain) {
+          html += '<div class="cvc-explain">' + formatExplainHtml(card.explain, session.openRefs) + "</div>";
+        }
+        html += renderOpenRefs(session.openRefs);
+        html += '<div class="cvc-grade-row">';
+        html += '<button type="button" class="cvc-grade-btn again" data-cvc-grade="again">\u274c \ub2e4\uc2dc \ubcfc\ub798\uc694</button>';
+        html += '<button type="button" class="cvc-grade-btn unsure" data-cvc-grade="unsure">\ud83e\udd14 \uc560\ub9e4\ud574\uc694</button>';
+        html += '<button type="button" class="cvc-grade-btn good" data-cvc-grade="good">\u2705 \uc54c\uc544\uc694</button>';
+        html += "</div>";
+      }
+    }
+
+    html += "</article></div>";
+    return html;
+  }
+
+  function renderDone() {
+    var total = session ? session.queue.length : 0;
+    var ok = session ? session.okCnt : 0;
+    var bad = session ? session.badCnt : 0;
+    var pct = total ? Math.round((ok / total) * 100) : 0;
+    var html = '<div class="cvc-wrap"><div class="cvc-card" style="text-align:center;padding:24px 16px">';
+    html += '<div style="font-size:34px;margin-bottom:6px">\ud83c\udf89</div>';
+    html += '<h2 style="margin:0 0 6px;font-size:19px">' + esc((session && session.title) || "\ud559\uc2b5") + " \uc644\ub8cc!</h2>";
+    html += '<div style="font-size:28px;font-weight:900;color:#0f766e;margin:10px 0">' + ok + " / " + total + " (" + pct + "%)</div>";
+    html += '<div style="font-size:13px;color:#64748b;margin-bottom:16px">\uc54c\uc544\uc694\u00b7\uc815\ub2f5 ' + ok + '\uc7a5 \u00b7 \ub2e4\uc2dc \ubcf4\uae30 ' + bad + "\uc7a5</div>";
+    html += '<div style="display:flex;flex-direction:column;gap:8px;max-width:320px;margin:0 auto">';
+    if (session && session.wrongIds && session.wrongIds.length) {
+      html += '<button type="button" class="cvc-btn cvc-btn-primary" id="cvc-retry-wrong">\u26a1 \ud2c0\ub9b0 ' + session.wrongIds.length + "\uc7a5\ub9cc \ub2e4\uc2dc \ud480\uae30</button>";
+    }
+    html += '<button type="button" class="cvc-btn" id="cvc-back-home">\ud648\uc73c\ub85c \ub3cc\uc544\uac00\uae30</button>';
+    html += "</div></div></div>";
+    return html;
+  }
+
+  function renderCardList(mode) {
+    ensureDb();
+    var isWrong = mode === "wrong";
+    var items = [];
+    db.cards.forEach(function (c) {
+      if (isWrong) {
+        var r = state.cards[c.id];
+        if (r && (r.wrong > 0 || r.lastResult === "again")) {
+          items.push({ card: c, wrong: r.wrong || 1 });
+        }
+      } else if (state.favorites && state.favorites[c.id]) {
+        items.push({ card: c, wrong: (state.cards[c.id] && state.cards[c.id].wrong) || 0 });
+      }
+    });
+    if (isWrong) items.sort(function (a, b) { return b.wrong - a.wrong; });
+
+    var html = '<div class="cvc-wrap"><div class="cvc-card">';
+    html += '<div class="cvc-sec-head"><div class="cvc-sec-title">' + (isWrong ? ("\u274c \ud2c0\ub9b0 \uce74\ub4dc (" + items.length + ")") : ("\u2b50 \uc990\uaca8\ucc3e\uae30 (" + items.length + ")")) + '</div><button type="button" class="cvc-btn cvc-btn-sm" id="cvc-back-home">\u2190 \ud648</button></div>';
+    if (!items.length) {
+      html += '<div style="padding:18px 0;color:#64748b;text-align:center;font-size:13.5px">' + (isWrong ? "\uc544\uc9c1 \ud2c0\ub9b0 \uce74\ub4dc\uac00 \uc5c6\uc2b5\ub2c8\ub2e4." : "\uc990\uaca8\ucc3e\uae30\ud55c \uce74\ub4dc\uac00 \uc5c6\uc2b5\ub2c8\ub2e4.") + "</div>";
+    } else {
+      html += '<button type="button" class="cvc-btn cvc-btn-primary" id="cvc-start-list" data-cvc-list="' + esc(mode) + '" style="width:100%;margin-bottom:10px">' + items.length + "\uc7a5 \ubc14\ub85c \ubcf5\uc2b5 \uc2dc\uc791</button>";
+      items.slice(0, 40).forEach(function (it) {
+        var c = it.card;
+        html += '<div class="cvc-list-row">';
+        html += '<div class="cvc-list-text"><span class="cvc-pill ' + (c.type === "ox" ? "ox" : "recall") + '" style="margin-right:6px">' + (c.type === "ox" ? "OX" : "\uc694\uac74") + "</span>" + esc(c.stem) + "</div>";
+        html += '<button type="button" class="cvc-btn cvc-btn-sm" data-cvc-open="' + esc(c.id) + '">\uc5f4\uae30</button>';
+        html += "</div>";
+      });
+    }
+    html += "</div></div>";
+    return html;
+  }
+
+  function render() {
+    if (!container) return;
+    ensureDb();
+    if (!db.cards.length) {
+      container.innerHTML = '<div class="cvc-wrap"><div class="cvc-card" style="text-align:center;padding:24px;color:#64748b">\ubbfc\ubc95 \uac1c\ub150\u00b7\uc694\uac74 \ub370\uc774\ud130\ub97c \ubd88\ub7ec\uc624\ub294 \uc911\uc785\ub2c8\ub2e4\u2026</div></div>';
+      return;
+    }
+    if (view === "session" && session) container.innerHTML = renderSession();
+    else if (view === "done" && session) container.innerHTML = renderDone();
+    else if (view === "wrong") container.innerHTML = renderCardList("wrong");
+    else if (view === "favs") container.innerHTML = renderCardList("favs");
+    else container.innerHTML = renderHome();
+    bindEvents();
+  }
+
+  function bindEvents() {
+    if (!container) return;
+    var el;
+    if ((el = container.querySelector("#cvc-quick-points"))) {
+      el.addEventListener("click", function () { startQuick("points", 20); });
+    }
+    if ((el = container.querySelector("#cvc-quick-req"))) {
+      el.addEventListener("click", function () { startQuick("req", 15); });
+    }
+    if ((el = container.querySelector("#cvc-all-points"))) {
+      el.addEventListener("click", function () { startQuick("points", 0); });
+    }
+    if ((el = container.querySelector("#cvc-all-req"))) {
+      el.addEventListener("click", function () { startQuick("req", 0); });
+    }
+    if ((el = container.querySelector("#cvc-open-wrong"))) {
+      el.addEventListener("click", function () { view = "wrong"; render(); });
+    }
+    if ((el = container.querySelector("#cvc-open-favs"))) {
+      el.addEventListener("click", function () { view = "favs"; render(); });
+    }
+    if ((el = container.querySelector("#cvc-back-home"))) {
+      el.addEventListener("click", function () { view = "home"; session = null; render(); });
+    }
+    container.querySelectorAll("[data-cvc-mode]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        state.deckMode = btn.getAttribute("data-cvc-mode") === "all" ? "all" : "smart";
+        saveState(false);
+        render();
+      });
+    });
+    container.querySelectorAll("[data-cvc-deck]").forEach(function (btn) {
+      btn.addEventListener("click", function () { startDeck(btn.getAttribute("data-cvc-deck")); });
+    });
+    if ((el = container.querySelector("#cvc-pick-o"))) {
+      el.addEventListener("click", function () { answerOx(true); });
+    }
+    if ((el = container.querySelector("#cvc-pick-x"))) {
+      el.addEventListener("click", function () { answerOx(false); });
+    }
+    if ((el = container.querySelector("#cvc-mark-unsure"))) {
+      el.addEventListener("click", markOxUnsure);
+    }
+    if ((el = container.querySelector("#cvc-reveal-btn"))) {
+      el.addEventListener("click", function () {
+        if (!session) return;
+        session.revealed = true;
+        render();
+      });
+    }
+    container.querySelectorAll("[data-cvc-grade]").forEach(function (btn) {
+      btn.addEventListener("click", function () { gradeRecall(btn.getAttribute("data-cvc-grade")); });
+    });
+    if ((el = container.querySelector("#cvc-next-btn"))) {
+      el.addEventListener("click", nextCard);
+    }
+    if ((el = container.querySelector("#cvc-toggle-fav"))) {
+      el.addEventListener("click", function () {
+        if (!session) return;
+        var card = session.queue[session.idx];
+        if (!card) return;
+        state.favorites = state.favorites || {};
+        if (state.favorites[card.id]) delete state.favorites[card.id];
+        else state.favorites[card.id] = 1;
+        saveState(true);
+        render();
+      });
+    }
+    container.querySelectorAll("[data-cvc-ref]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        if (!session) return;
+        var rk = btn.getAttribute("data-cvc-ref");
+        session.openRefs[rk] = !session.openRefs[rk];
+        render();
+      });
+    });
+    if ((el = container.querySelector("#cvc-retry-wrong"))) {
+      el.addEventListener("click", function () {
+        if (!session || !session.wrongIds.length) return;
+        var q = session.wrongIds.map(function (id) { return cardById[id]; }).filter(Boolean);
+        beginSession("\ud2c0\ub9b0 \uce74\ub4dc \uc7ac\ub3c4\uc804", session.group, q);
+      });
+    }
+    if ((el = container.querySelector("#cvc-start-list"))) {
+      el.addEventListener("click", function () {
+        var m = el.getAttribute("data-cvc-list");
+        if (m === "wrong") startWrong();
+        else startFavs();
+      });
+    }
+    container.querySelectorAll("[data-cvc-open]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var c = cardById[btn.getAttribute("data-cvc-open")];
+        if (c) beginSession(c.shortTitle || c.deckTitle, c.group, [c]);
+      });
+    });
+  }
+
+  function startQuick(group, limit) {
+    ensureDb();
+    var pool = db.cards.filter(function (c) {
+      return group === "all" ? true : c.group === group;
+    });
+    var q = buildQueue(pool, limit || 0, false);
+    var title = group === "req"
+      ? (limit ? ("\uc694\uac74 \uc815\ub9ac " + q.length + "\uc7a5") : "\uc694\uac74 \uc815\ub9ac \uc804\uccb4")
+      : (limit ? ("\ud5f7\uac08\ub9ac\ub294 \ud3ec\uc778\ud2b8 " + q.length + "\uc7a5") : "\ud5f7\uac08\ub9ac\ub294 \ud3ec\uc778\ud2b8 \uc804\uccb4");
+    return beginSession(title, group, q);
+  }
+
+  function startDeck(deckId) {
+    ensureDb();
+    var pool = db.cards.filter(function (c) { return c.deck === deckId; });
+    if (!pool.length) return false;
+    var q = buildQueue(pool, 0, false);
+    return beginSession(pool[0].shortTitle || pool[0].deckTitle || deckId, pool[0].group, q);
+  }
+
+  function startWrong() {
+    ensureDb();
+    var pool = db.cards.filter(function (c) {
+      var r = state.cards[c.id];
+      return r && (r.wrong > 0 || r.lastResult === "again");
+    });
+    return beginSession("\ubbfc\ubc95 \uac1c\ub150\u00b7\uc694\uac74 \uc624\ub2f5 \ubcf5\uc2b5", "all", pool);
+  }
+
+  function startFavs() {
+    ensureDb();
+    var pool = db.cards.filter(function (c) { return state.favorites && state.favorites[c.id]; });
+    return beginSession("\ubbfc\ubc95 \uac1c\ub150\u00b7\uc694\uac74 \uc990\uaca8\ucc3e\uae30", "all", pool);
+  }
+
+  function attachKeys() {
+    if (keyHandler) return;
+    keyHandler = function (e) {
+      if (!container || view !== "session" || !session) return;
+      if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+      var card = session.queue[session.idx];
+      if (!card) return;
+      if (card.type === "ox") {
+        if (!session.answered) {
+          if (e.key === "o" || e.key === "O" || e.key === "1") { e.preventDefault(); answerOx(true); }
+          else if (e.key === "x" || e.key === "X" || e.key === "2") { e.preventDefault(); answerOx(false); }
+        } else if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          nextCard();
+        }
+      } else {
+        if (!session.revealed && (e.key === " " || e.key === "Enter")) {
+          e.preventDefault();
+          session.revealed = true;
+          render();
+        } else if (session.revealed) {
+          if (e.key === "1") { e.preventDefault(); gradeRecall("again"); }
+          else if (e.key === "2") { e.preventDefault(); gradeRecall("unsure"); }
+          else if (e.key === "3" || e.key === "Enter") { e.preventDefault(); gradeRecall("good"); }
+        }
+      }
+    };
+    document.addEventListener("keydown", keyHandler);
+  }
+
+  function detachKeys() {
+    if (keyHandler) {
+      document.removeEventListener("keydown", keyHandler);
+      keyHandler = null;
+    }
+  }
+
+  function exportData() {
+    return JSON.parse(JSON.stringify(state));
+  }
+
+  function importData(remote, merge) {
+    if (!remote || typeof remote !== "object") return 0;
+    var changed = 0;
+    if (!merge) {
+      state = defaultState();
+      if (remote.cards && typeof remote.cards === "object") state.cards = JSON.parse(JSON.stringify(remote.cards));
+      if (remote.favorites && typeof remote.favorites === "object") state.favorites = JSON.parse(JSON.stringify(remote.favorites));
+      if (remote.todayDate === todayKst()) state.todayDone = Number(remote.todayDone || 0);
+      if (remote.deckMode === "all" || remote.deckMode === "smart") state.deckMode = remote.deckMode;
+      saveState(false);
+      if (container) render();
+      return Object.keys(state.cards).length;
+    }
+    var rCards = (remote.cards && typeof remote.cards === "object") ? remote.cards : {};
+    Object.keys(rCards).forEach(function (id) {
+      var rc = rCards[id];
+      if (!rc || typeof rc !== "object") return;
+      var lc = state.cards[id];
+      if (!lc || Number(rc.lastTs || 0) > Number(lc.lastTs || 0) || Number(rc.seen || 0) > Number(lc.seen || 0)) {
+        state.cards[id] = {
+          seen: Math.max(Number((lc && lc.seen) || 0), Number(rc.seen || 0)),
+          wrong: Math.max(Number((lc && lc.wrong) || 0), Number(rc.wrong || 0)),
+          lastResult: Number(rc.lastTs || 0) >= Number((lc && lc.lastTs) || 0) ? (rc.lastResult || "") : (lc.lastResult || ""),
+          lastSeen: Number(rc.lastTs || 0) >= Number((lc && lc.lastTs) || 0) ? (rc.lastSeen || "") : (lc.lastSeen || ""),
+          lastTs: Math.max(Number((lc && lc.lastTs) || 0), Number(rc.lastTs || 0))
+        };
+        changed += 1;
+      }
+    });
+    var rFavs = (remote.favorites && typeof remote.favorites === "object") ? remote.favorites : {};
+    Object.keys(rFavs).forEach(function (id) {
+      if (rFavs[id] && !state.favorites[id]) {
+        state.favorites[id] = 1;
+        changed += 1;
+      }
+    });
+    if (remote.todayDate === todayKst() && Number(remote.todayDone || 0) > (state.todayDone || 0)) {
+      state.todayDate = todayKst();
+      state.todayDone = Number(remote.todayDone || 0);
+      changed += 1;
+    }
+    if (changed > 0) {
+      saveState(false);
+      if (container) render();
+    }
+    return changed;
+  }
+
+  window.CivilConcept = {
+    init: function (opts) {
+      if (opts && typeof opts.onChange === "function") onChangeCb = opts.onChange;
+    },
+    reloadDb: function () {
+      db = null;
+      civilArticles = null;
+      ensureDb();
+      if (container) render();
+    },
+    mount: function (el) {
+      container = el;
+      attachKeys();
+      render();
+    },
+    unmount: function () {
+      detachKeys();
+      container = null;
+    },
+    goHome: function () {
+      view = "home";
+      session = null;
+      if (container) render();
+    },
+    startQuick: startQuick,
+    startDeck: startDeck,
+    startWrong: startWrong,
+    startFavs: startFavs,
+    isSessionActive: function () {
+      return !!(container && view === "session" && session);
+    },
+    getStats: getStats,
+    exportData: exportData,
+    importData: importData
+  };
+})();
+
+
+if (window.CivilConcept && window.CivilConcept.init) {
+  window.CivilConcept.init({
+    onChange: function () {
+      if (typeof syncSchedulePush === 'function') syncSchedulePush();
+    }
+  });
+}
+
 if (window.MemoDrill && window.MemoDrill.init) {
   window.MemoDrill.init({
     onStateChange: function () {
@@ -20438,6 +22037,7 @@ function renderArchive() {
   var chunkPromises = {};
   var chunkRenderToken = 0;
   var pendingRecallOxLimit = 0;
+  var pendingCivilAction = null;
 
   function hydrateChunk(key, data){
     if(key === 'ox-ipr' || key === 'ox-civil'){
@@ -20458,6 +22058,11 @@ function renderArchive() {
       if(window.RecallMode && window.RecallMode.reloadDb) window.RecallMode.reloadDb();
       return;
     }
+    if(key === 'civil-concept-data'){
+      window.__IPQ_DATA__['civil-concept-data'] = data || {};
+      if(window.CivilConcept && window.CivilConcept.reloadDb) window.CivilConcept.reloadDb();
+      return;
+    }
     if(key === 'quiz-data'){
       DB = (data && typeof data === 'object') ? data : {};
       articleIndex = buildArticleIndex();
@@ -20474,6 +22079,7 @@ function renderArchive() {
       EXAM = pack['exam-data'] || {};
       window.__IPQ_DATA__['article-data'] = ART;
       if(window.RecallMode && window.RecallMode.reloadDb) window.RecallMode.reloadDb();
+      if(window.CivilConcept && window.CivilConcept.reloadDb) window.CivilConcept.reloadDb();
       return;
     }
     if(key === 'cases-383-data'){
@@ -20540,14 +22146,19 @@ function renderArchive() {
     if(domainMode === 'science'){
       return ['science-data', 'principle-drill-data', 'science-weak-ox-data', 'science-memo-drill-data', 'chem-eq-builds-data', 'chem-interactive-data'];
     }
+    if(domainMode === 'civil'){
+      if(civilTab === 'concept') return ['civil-concept-data', 'law-articles-pack'];
+      if(civilTab === 'cases') return ['cases-383-data', 'ox-civil'];
+      return ['ox-civil', 'law-articles-pack'];
+    }
     if(mode === 'today') return ['ox-ipr', 'recall-data'];
     if(mode === 'recall') return ['recall-data', 'law-articles-pack'];
     if(mode === 'memo') return [];
     if(mode === 'quiz' || mode === 'archive') return ['quiz-data'];
-    if(mode === 'cases') return ['cases-383-data', 'ox-ipr', 'ox-civil'];
-    if(mode === 'exam') return [exam.law === '민법' ? 'ox-civil' : 'ox-ipr', 'law-articles-pack'];
-    if(mode === 'browse') return [browse.law === '민법' ? 'ox-civil' : 'ox-ipr', 'law-articles-pack', 'recall-data'];
-    if(mode === 'matrix') return [matrixState.law === '민법' ? 'ox-civil' : 'ox-ipr', 'law-articles-pack'];
+    if(mode === 'cases') return ['cases-383-data', 'ox-ipr'];
+    if(mode === 'exam') return ['ox-ipr', 'law-articles-pack'];
+    if(mode === 'browse') return ['ox-ipr', 'law-articles-pack', 'recall-data'];
+    if(mode === 'matrix') return ['ox-ipr', 'law-articles-pack'];
     return ['ox-ipr', 'law-articles-pack'];
   }
 
@@ -20568,6 +22179,13 @@ function renderArchive() {
           var lim = pendingRecallOxLimit;
           pendingRecallOxLimit = 0;
           window.RecallMode.startConceptOx(lim);
+        }
+        if(pendingCivilAction && domainMode === 'civil' && civilTab === 'concept' && window.CivilConcept){
+          var ca = pendingCivilAction;
+          pendingCivilAction = null;
+          if(ca === 'points') window.CivilConcept.startQuick('points', 20);
+          else if(ca === 'req') window.CivilConcept.startQuick('req', 15);
+          else window.CivilConcept.goHome();
         }
       }
     }).catch(function(err){
@@ -20633,27 +22251,47 @@ function handleSrsNavigate(action){
     if(matrixState.law === '민법'){ matrixState.law = '특허법'; saveJson(MATRIX_KEY, matrixState); }
     mode = 'matrix'; render(); window.scrollTo(0, 0); return;
   }
+  if(action === 'civil-concept' || action === 'civil-req' || action === 'civil-concept-home'){
+    domainMode = 'civil'; saveJson(DOMAIN_KEY, domainMode);
+    civilTab = 'concept'; saveJson(CIVIL_TAB_KEY, civilTab);
+    pendingCivilAction = action === 'civil-req' ? 'req' : (action === 'civil-concept' ? 'points' : 'home');
+    render();
+    if(pendingCivilAction && (!CHUNK_MANIFEST || !CHUNK_MANIFEST.chunks || chunkLoaded['civil-concept-data'])){
+      var ca0 = pendingCivilAction;
+      pendingCivilAction = null;
+      if(window.CivilConcept){
+        if(ca0 === 'points') window.CivilConcept.startQuick('points', 20);
+        else if(ca0 === 'req') window.CivilConcept.startQuick('req', 15);
+        else window.CivilConcept.goHome();
+      }
+    }
+    window.scrollTo(0, 0); return;
+  }
   if(action === 'civil-ox-wrong' || action === 'civil-exam'){
-    domainMode = 'law'; saveJson(DOMAIN_KEY, domainMode);
-    mode = 'exam'; delete exam.case; delete exam.matrixDrill;
+    domainMode = 'civil'; saveJson(DOMAIN_KEY, domainMode);
+    civilTab = 'exam'; saveJson(CIVIL_TAB_KEY, civilTab);
+    delete exam.case; delete exam.matrixDrill;
     exam.law = '민법'; exam.round = (action === 'civil-ox-wrong' ? 'wrong' : null);
     exam.filter = 'all'; exam.part = ''; exam.idx = 0; saveJson(EXAM_KEY, exam);
     render(); window.scrollTo(0, 0); return;
   }
   if(action === 'civil-browse'){
-    domainMode = 'law'; saveJson(DOMAIN_KEY, domainMode);
+    domainMode = 'civil'; saveJson(DOMAIN_KEY, domainMode);
+    civilTab = 'browse'; saveJson(CIVIL_TAB_KEY, civilTab);
     browse.law = '민법'; browse.art = null; saveBrowse();
-    mode = 'browse'; render(); window.scrollTo(0, 0); return;
+    render(); window.scrollTo(0, 0); return;
   }
   if(action === 'civil-cases'){
-    domainMode = 'law'; saveJson(DOMAIN_KEY, domainMode);
+    domainMode = 'civil'; saveJson(DOMAIN_KEY, domainMode);
+    civilTab = 'cases'; saveJson(CIVIL_TAB_KEY, civilTab);
     casesFilter.court = '민법'; saveJson(CASES_FILTER_KEY, casesFilter);
-    mode = 'cases'; render(); window.scrollTo(0, 0); return;
+    render(); window.scrollTo(0, 0); return;
   }
   if(action === 'civil-matrix'){
-    domainMode = 'law'; saveJson(DOMAIN_KEY, domainMode);
+    domainMode = 'civil'; saveJson(DOMAIN_KEY, domainMode);
+    civilTab = 'matrix'; saveJson(CIVIL_TAB_KEY, civilTab);
     matrixState.law = '민법'; saveJson(MATRIX_KEY, matrixState);
-    mode = 'matrix'; render(); window.scrollTo(0, 0); return;
+    render(); window.scrollTo(0, 0); return;
   }
   if(action === 'sci-weak-ox' || action === 'sci-bio-weak' || action === 'sci-earth-weak'){
     domainMode = 'science'; saveJson(DOMAIN_KEY, domainMode);
@@ -20681,21 +22319,25 @@ function handleSrsNavigate(action){
   }
 }
 
+function setLawViewMode(targetMode){
+  if(domainMode === 'civil'){
+    civilTab = targetMode;
+    saveJson(CIVIL_TAB_KEY, civilTab);
+  } else {
+    mode = targetMode;
+  }
+}
+
 function render(){
   var homeQuickBtn = document.getElementById('home-quick-btn');
   var domainBtn = document.getElementById('domain-btn');
   var iprQuickBtn = document.getElementById('ipr-quick-btn');
   var civilQuickBtn = document.getElementById('civil-quick-btn');
   var isHomeActive = (domainMode === 'home');
-  var isCivilActive = (domainMode === 'law') && (
-    (mode === 'exam' && exam.law === '민법') ||
-    (mode === 'browse' && browse.law === '민법') ||
-    (mode === 'matrix' && matrixState.law === '민법') ||
-    (mode === 'cases' && casesFilter.court === '민법')
-  );
+  var isCivilActive = (domainMode === 'civil');
   if(homeQuickBtn) homeQuickBtn.classList.toggle('active-domain', isHomeActive);
   if(domainBtn) domainBtn.classList.toggle('active-domain', domainMode === 'science');
-  if(iprQuickBtn) iprQuickBtn.classList.toggle('active-domain', domainMode === 'law' && !isCivilActive);
+  if(iprQuickBtn) iprQuickBtn.classList.toggle('active-domain', domainMode === 'law');
   if(civilQuickBtn) civilQuickBtn.classList.toggle('active-domain', isCivilActive);
   var lawBrandTitle = document.getElementById('law-brand-title');
   var lawBrandBadge = document.getElementById('law-brand-badge');
@@ -20703,12 +22345,17 @@ function render(){
     lawBrandTitle.textContent = isHomeActive ? '🏠 변리사 1차 통합 허브' : (isCivilActive ? '⚖️ 민법개론' : '🏛️ 산업재산권법');
   }
   if(lawBrandBadge){
-    lawBrandBadge.textContent = isHomeActive ? ('전 과목 SM-2 복습') : (isCivilActive ? '13개년 2,513지문 · 1,193조문' : '특허·상표·디자인 조문·기출');
+    lawBrandBadge.textContent = isHomeActive ? ('전 과목 SM-2 복습') : (isCivilActive ? '개념·요건 547 · 기출 2,513' : '특허·상표·디자인 조문·기출');
   }
 
   document.body.classList.toggle('domain-home', isHomeActive);
   document.body.classList.toggle('domain-science', domainMode === 'science');
   document.body.classList.toggle('domain-law', domainMode === 'law');
+  document.body.classList.toggle('domain-civil', isCivilActive);
+
+  if(!(isCivilActive && civilTab === 'concept') && prevRecallMode === 'civil-concept' && window.CivilConcept && window.CivilConcept.unmount){
+    window.CivilConcept.unmount();
+  }
 
   if(isHomeActive){
     if(prevRecallMode==='recall'&&window.RecallMode&&window.RecallMode.unmount) window.RecallMode.unmount();
@@ -20727,12 +22374,67 @@ function render(){
   }
 
   if(domainMode === 'science'){
+    if(prevRecallMode==='recall'&&window.RecallMode&&window.RecallMode.unmount) window.RecallMode.unmount();
+    if(prevRecallMode==='memo'&&window.MemoDrill&&window.MemoDrill.unmount) window.MemoDrill.unmount();
+    prevRecallMode = 'science';
     if(typeof resetExamSnap === 'function') resetExamSnap();
     if(ensureChunksAndRender()) return;
     renderScienceMode();
     return;
+  }
+
+  if(isCivilActive){
+    if(prevRecallMode==='recall'&&window.RecallMode&&window.RecallMode.unmount) window.RecallMode.unmount();
+    if(prevRecallMode==='memo'&&window.MemoDrill&&window.MemoDrill.unmount) window.MemoDrill.unmount();
+    if(prevRecallMode==='civil-exam'&&civilTab!=='exam'&&typeof resetExamSnap==='function') resetExamSnap();
+    prevRecallMode = 'civil-' + civilTab;
+
+    document.body.classList.toggle('browse', true);
+    document.body.classList.toggle('cases', civilTab === 'cases');
+    document.body.classList.toggle('matrix', civilTab === 'matrix');
+    document.body.classList.remove('today', 'recall', 'memo', 'archive');
+    document.body.classList.toggle('has-art', civilTab === 'browse' && !!browse.art);
+
+    ['concept', 'exam', 'browse', 'cases', 'matrix'].forEach(function(ct){
+      var cb = document.getElementById('civil-mode-' + ct);
+      if(cb) cb.classList.toggle('active', civilTab === ct);
+    });
+
+    document.documentElement.style.setProperty('--accent', '#0D9488');
+    if(ensureChunksAndRender()) return;
+
+    if(civilTab === 'concept'){
+      area.innerHTML = '';
+      if(window.CivilConcept) window.CivilConcept.mount(area);
+      return;
+    }
+    if(civilTab === 'exam'){
+      if(exam.law !== '민법'){ exam.law = '민법'; exam.round = null; exam.part = ''; exam.idx = 0; saveJson(EXAM_KEY, exam); }
+      renderExam();
+      return;
+    }
+    if(civilTab === 'browse'){
+      if(browse.law !== '민법'){ browse.law = '민법'; browse.art = null; saveBrowse(); }
+      renderBrowse();
+      return;
+    }
+    if(civilTab === 'cases'){
+      if(casesFilter.court !== '민법'){ casesFilter.court = '민법'; saveJson(CASES_FILTER_KEY, casesFilter); }
+      renderCases();
+      return;
+    }
+    if(civilTab === 'matrix'){
+      if(matrixState.law !== '민법'){ matrixState.law = '민법'; saveJson(MATRIX_KEY, matrixState); }
+      renderMatrix();
+      return;
+    }
+    return;
   } else {
     if(typeof paintTabCounts === 'function') paintTabCounts();
+    if(exam.law === '민법'){ exam.law = '특허법'; exam.round = null; exam.part = ''; exam.idx = 0; saveJson(EXAM_KEY, exam); }
+    if(browse.law === '민법'){ browse.law = '특허법'; browse.art = null; saveBrowse(); }
+    if(matrixState.law === '민법'){ matrixState.law = '특허법'; saveJson(MATRIX_KEY, matrixState); }
+    if(casesFilter.court === '민법'){ casesFilter.court = 'all'; saveJson(CASES_FILTER_KEY, casesFilter); }
   }
 
     if(prevRecallMode==='exam'&&mode!=='exam'&&typeof resetExamSnap==='function'){
@@ -22067,11 +23769,15 @@ function render(){
 
   document.addEventListener('keydown',function(e){
 
-    if(document.body.classList.contains('domain-science'))return;
+    if(document.body.classList.contains('domain-science')||document.body.classList.contains('domain-home'))return;
+
+    if(domainMode==='civil'&&civilTab==='concept')return;
+
+    var effMode = (domainMode==='civil') ? civilTab : mode;
 
     var tag=(e.target&&e.target.tagName)||'';
 
-    if(mode==='exam'){
+    if(effMode==='exam'){
 
       if(tag==='INPUT'||tag==='TEXTAREA'||tag==='SELECT')return;
 
@@ -22155,7 +23861,7 @@ function render(){
 
     }
 
-    if(mode==='browse'){
+    if(effMode==='browse'){
 
       if(tag==='INPUT'||tag==='TEXTAREA')return;
 
@@ -22388,6 +24094,8 @@ function render(){
       srs: (window.GlobalSrs&&window.GlobalSrs.exportData?window.GlobalSrs.exportData():null),
 
       bepatRecall: (window.RecallMode&&window.RecallMode.exportData?window.RecallMode.exportData():null),
+
+      civilConcept: (window.CivilConcept&&window.CivilConcept.exportData?window.CivilConcept.exportData():null),
 
       memoDrill: (window.MemoDrill&&window.MemoDrill.exportData?window.MemoDrill.exportData():null),
 
@@ -22639,7 +24347,7 @@ function render(){
 
       .then(function(remote){
 
-        var got=0,gotOx=0,gotSci=0,gotPd=0,gotPb=0,gotToday=0,gotRecall=0,gotMemo=0,gotSciWeak=0,gotSrs=0;
+        var got=0,gotOx=0,gotSci=0,gotPd=0,gotPb=0,gotToday=0,gotRecall=0,gotCivilConcept=0,gotMemo=0,gotSciWeak=0,gotSrs=0;
 
         if(remote&&typeof remote==='object'){
 
@@ -22749,6 +24457,12 @@ function render(){
 
           }
 
+          if(remote.civilConcept&&typeof remote.civilConcept==='object'&&window.CivilConcept&&window.CivilConcept.importData){
+
+            try{gotCivilConcept=window.CivilConcept.importData(remote.civilConcept,true)||0;}catch(e){}
+
+          }
+
           if(remote.srs&&typeof remote.srs==='object'&&window.GlobalSrs&&window.GlobalSrs.importData){
 
             try{gotSrs=window.GlobalSrs.importData(remote.srs,true)||0;}catch(e){}
@@ -22803,7 +24517,7 @@ function render(){
 
           if(!res.ok)throw new Error('올리기 실패 ('+res.status+')');
 
-          return {got:got,gotOx:gotOx,gotSci:gotSci,gotPd:gotPd,gotPb:gotPb,gotToday:gotToday,gotRecall:gotRecall,gotMemo:gotMemo,gotSciWeak:gotSciWeak,gotSrs:gotSrs};
+          return {got:got,gotOx:gotOx,gotSci:gotSci,gotPd:gotPd,gotPb:gotPb,gotToday:gotToday,gotRecall:gotRecall,gotCivilConcept:gotCivilConcept,gotMemo:gotMemo,gotSciWeak:gotSciWeak,gotSrs:gotSrs};
 
         });
 
@@ -22821,7 +24535,7 @@ function render(){
 
           +' · 내려받아 합친 기록 '+r.got+'개'+(r.gotOx?' (정오 '+r.gotOx+'개)':'')+(recCnt?' (회독 '+recCnt+'건)':'')+(r.gotMemo?' (암기표)':'')+(extra?' (과학/물리 '+extra+'개)':''));
 
-        if(r.got||r.gotOx||extra||r.gotToday||recCnt||r.gotMemo||r.gotSrs){
+        if(r.got||r.gotOx||extra||r.gotToday||recCnt||r.gotCivilConcept||r.gotMemo||r.gotSrs){
 
           updateDataSummary();
 
@@ -22844,14 +24558,15 @@ function render(){
           }
 
           var inRecallSession = (domainMode === 'law' && mode === 'recall' && window.RecallMode && window.RecallMode.isSessionActive && window.RecallMode.isSessionActive());
+          var inCivilConceptSession = (domainMode === 'civil' && civilTab === 'concept' && window.CivilConcept && window.CivilConcept.isSessionActive && window.CivilConcept.isSessionActive());
           var inMemoSession = (domainMode === 'law' && mode === 'memo' && window.MemoDrill && window.MemoDrill.isSessionActive && window.MemoDrill.isSessionActive());
-          var inExamSolving = (domainMode === 'law' && mode === 'exam');
+          var inExamSolving = ((domainMode === 'law' && mode === 'exam') || (domainMode === 'civil' && civilTab === 'exam'));
           var inScienceSolving = (domainMode === 'science' && typeof sciState !== 'undefined' && (
             sciState.tab === 'mcq' || sciState.tab === 'drill' || sciState.tab === 'wrong'
           ));
           var inSciWeakSession = (domainMode === 'science' && window.ScienceWeak && window.ScienceWeak.isSessionActive && window.ScienceWeak.isSessionActive());
 
-          if(quiet && (isTyping || hasValue || inRecallSession || inMemoSession || inExamSolving || inScienceSolving || inSciWeakSession || (mode === 'quiz' && st() && st().idx > 0))){
+          if(quiet && (isTyping || hasValue || inRecallSession || inCivilConceptSession || inMemoSession || inExamSolving || inScienceSolving || inSciWeakSession || (mode === 'quiz' && st() && st().idx > 0))){
 
             return;
 
@@ -23046,6 +24761,12 @@ function render(){
       if(backup.bepatRecall&&typeof backup.bepatRecall==='object'&&window.RecallMode&&window.RecallMode.importData){
 
         window.RecallMode.importData(backup.bepatRecall,isMerge);
+
+      }
+
+      if(backup.civilConcept&&typeof backup.civilConcept==='object'&&window.CivilConcept&&window.CivilConcept.importData){
+
+        window.CivilConcept.importData(backup.civilConcept,isMerge);
 
       }
 
@@ -24942,11 +26663,11 @@ function render(){
 
       +'<div class="bt-tree" id="bt-tree">'
 
-      +'<div class="lawseg">'+LAWS.map(function(l){
+      +(domainMode === 'civil' ? '' : '<div class="lawseg">'+IPR_LAWS.map(function(l){
 
           return '<button type="button" data-law="'+esc(l)+'" class="'+(l===browse.law?'active':'')+'">'+esc(l)+'</button>';
 
-        }).join('')+'</div>'
+        }).join('')+'</div>')
 
       +'<div class="treemode-bar">'
 
@@ -25210,7 +26931,7 @@ function render(){
 
         var caseNum=cj.getAttribute('data-case-jump');
 
-        mode='cases';
+        setLawViewMode('cases');
 
         casesFilter.search=caseNum;
 
@@ -26254,7 +27975,7 @@ function render(){
 
 
 
-    var html='<div class="lawseg">'+LAWS.map(function(l){
+    var html=(domainMode === 'civil' ? '' : '<div class="lawseg">'+IPR_LAWS.map(function(l){
 
         var n=((OXDB[l]||{}).total)||0;
 
@@ -26262,7 +27983,7 @@ function render(){
 
           +esc(l)+(n?' <span class="pill q">'+n+'</span>':'')+'</button>';
 
-      }).join('')+'</div>';
+      }).join('')+'</div>');
 
     if(!rounds.length)return void(area.innerHTML=html+'<div class="card"><div class="empty">'+esc(exam.law)+'은 아직 기출 정오문제가 없습니다.</div></div>');
 
@@ -26900,7 +28621,7 @@ function render(){
 
         var artNum = tJump.getAttribute('data-trilink-jump-art');
 
-        mode = 'browse';
+        setLawViewMode('browse');
 
         browse.law = exam.law;
 
@@ -27205,7 +28926,7 @@ function render(){
 
         if(cj.getAttribute('data-case-full') === '1'){
 
-          mode='cases';
+          setLawViewMode('cases');
 
           casesFilter.search=caseNum;
 
@@ -27237,7 +28958,7 @@ function render(){
 
         }
 
-        mode='cases';
+        setLawViewMode('cases');
 
         casesFilter.search=caseNum;
 
@@ -27299,12 +29020,17 @@ function render(){
 
   function renderCases(){
 
+    var isCivilCases = (domainMode === 'civil');
+
     var list = CASES_383.filter(function(c){
 
-      if(casesFilter.court !== 'all'){
-        if(casesFilter.court === '민법') { if(c.law !== '민법') return false; }
-        else if(casesFilter.court === '특허법') { if((c.law || '특허법') !== '특허법') return false; }
-        else if(c.court !== casesFilter.court) return false;
+      if(isCivilCases){
+        if(c.law !== '민법') return false;
+      } else {
+        if(c.law === '민법') return false;
+        if(casesFilter.court !== 'all' && casesFilter.court !== '특허법'){
+          if(c.court !== casesFilter.court) return false;
+        }
       }
 
       if(casesFilter.onlyStar && !c.star) return false;
@@ -27510,19 +29236,17 @@ function render(){
 
       +     '<span class="pill q" style="font-size:11.5px;padding:3px 9px">변리사 1차·2차 대비</span>'
 
-      +     '<h2>특허법 핵심 판례 383선 &amp; 민법 전원합의체 32선</h2>'
+      +     '<h2>' + (isCivilCases ? '⚖️ 민법 전원합의체 핵심 판례 32선' : '특허법 핵심 판례 383선') + '</h2>'
 
       +   '</div>'
 
       +   '<div class="cases-stats">'
 
-      +     '<span class="pill">총 <b>415</b>건</span>'
-
-      +     '<span class="pill" style="background:#ECFDF5;color:#047857;border:1px solid #A7F3D0">민법 전합 <b>32</b>건</span>'
-
-      +     '<span class="pill" style="background:#FEF3C7;color:#92400E;border:1px solid #FDE68A">별칭 <b>47</b>건</span>'
-
-      +     '<span class="pill" style="background:#FDF2F8;color:#9D174D;border:1px solid #FBCFE8">전원합의체 <b>42</b>건</span>'
+      +     (isCivilCases
+              ? '<span class="pill" style="background:#ECFDF5;color:#047857;border:1px solid #A7F3D0">민법 전합 <b>32</b>건</span>'
+              : '<span class="pill">총 <b>383</b>건</span>'
+                + '<span class="pill" style="background:#FEF3C7;color:#92400E;border:1px solid #FDE68A">별칭 <b>47</b>건</span>'
+                + '<span class="pill" style="background:#FDF2F8;color:#9D174D;border:1px solid #FBCFE8">전원합의체 <b>10</b>건</span>')
 
       +   '</div>'
 
@@ -27534,7 +29258,7 @@ function render(){
 
       +   '<div class="cases-search-box">'
 
-      +     '<input type="text" id="cases-search-input" class="cases-search" placeholder="사건번호(2017후523), 별칭(마법천자문), 사건명 키워드 검색..." value="' + esc(casesFilter.search) + '">'
+      +     '<input type="text" id="cases-search-input" class="cases-search" placeholder="' + (isCivilCases ? '사건번호, 쟁점, 판결요지 키워드 검색...' : '사건번호(2017후523), 별칭(마법천자문), 사건명 키워드 검색...') + '" value="' + esc(casesFilter.search) + '">'
 
       +     (casesFilter.search ? '<button type="button" id="cases-clear-btn" class="cases-search-clear">✕</button>' : '')
 
@@ -27542,19 +29266,14 @@ function render(){
 
       +   '<div class="cases-chips-row">'
 
-      +     '<div class="cases-chips-group">'
-
-      +       '<span style="color:#525B6C;font-weight:800;font-size:11.5px;margin-right:2px">분류:</span>'
-
-      +       '<button type="button" class="cases-chip ' + (casesFilter.court === 'all' ? 'active' : '') + '" data-c-court="all">전체 (415)</button>'
-
-      +       '<button type="button" class="cases-chip ' + (casesFilter.court === '특허법' ? 'active' : '') + '" data-c-court="특허법">특허 383선</button>'
-
-      +       '<button type="button" class="cases-chip ' + (casesFilter.court === '민법' ? 'active' : '') + '" data-c-court="민법">⚖️ 민법 전합 (32)</button>'
-
-      +       '<button type="button" class="cases-chip ' + (casesFilter.court === '특허법원' ? 'active' : '') + '" data-c-court="특허법원">특허법원 (84)</button>'
-
-      +     '</div>'
+      +     (isCivilCases ? '' : (
+            '<div class="cases-chips-group">'
+            + '<span style="color:#525B6C;font-weight:800;font-size:11.5px;margin-right:2px">분류:</span>'
+            + '<button type="button" class="cases-chip ' + (casesFilter.court === 'all' || casesFilter.court === '특허법' ? 'active' : '') + '" data-c-court="all">특허 전체 (383)</button>'
+            + '<button type="button" class="cases-chip ' + (casesFilter.court === '대법원' ? 'active' : '') + '" data-c-court="대법원">대법원</button>'
+            + '<button type="button" class="cases-chip ' + (casesFilter.court === '특허법원' ? 'active' : '') + '" data-c-court="특허법원">특허법원 (84)</button>'
+            + '</div>'
+          ))
 
       +     '<div class="cases-chips-group">'
 
@@ -27562,11 +29281,11 @@ function render(){
 
       +       '<button type="button" class="cases-chip ' + (casesFilter.onlyStar ? 'active' : '') + '" data-c-filter="onlyStar">★ 중요 판례</button>'
 
-      +       '<button type="button" class="cases-chip ' + (casesFilter.onlyNick ? 'active' : '') + '" data-c-filter="onlyNick">🏷️ 별칭 (47)</button>'
+      +       (isCivilCases ? '' : '<button type="button" class="cases-chip ' + (casesFilter.onlyNick ? 'active' : '') + '" data-c-filter="onlyNick">🏷️ 별칭 (47)</button>')
 
-      +       '<button type="button" class="cases-chip ' + (casesFilter.onlyExam ? 'active' : '') + '" data-c-filter="onlyExam">🎯 기출 (265)</button>'
+      +       '<button type="button" class="cases-chip ' + (casesFilter.onlyExam ? 'active' : '') + '" data-c-filter="onlyExam">🎯 기출</button>'
 
-      +       '<button type="button" class="cases-chip ' + (casesFilter.onlyEnBanc ? 'active' : '') + '" data-c-filter="onlyEnBanc">⚖️ 전합 (10)</button>'
+      +       (isCivilCases ? '' : '<button type="button" class="cases-chip ' + (casesFilter.onlyEnBanc ? 'active' : '') + '" data-c-filter="onlyEnBanc">⚖️ 전합 (10)</button>')
 
       +     '</div>'
 
@@ -27736,7 +29455,7 @@ function render(){
 
           if(typeof resetExamSnap==='function') resetExamSnap();
 
-          mode = 'exam';
+          setLawViewMode('exam');
 
           exam.law = match[0].law;
 
@@ -27797,7 +29516,7 @@ function render(){
         var artNum = ca.getAttribute('data-c-art');
         var artLaw = ca.getAttribute('data-c-law') || '특허법';
 
-        mode = 'browse';
+        setLawViewMode('browse');
 
         browse.law = artLaw;
 
@@ -27925,7 +29644,7 @@ function render(){
 
     });
 
-    mode = 'exam';
+    setLawViewMode('exam');
 
     exam.law = law;
 
@@ -27977,9 +29696,9 @@ function render(){
 
 
 
-    // Law buttons
+    // Law buttons (hidden in dedicated Civil domain; IPR domain shows only 3 IPR laws)
 
-    var lawBtns = '<div class="lawseg">' + LAWS.map(function(l){
+    var lawBtns = (domainMode === 'civil' ? '' : '<div class="lawseg">' + IPR_LAWS.map(function(l){
 
       var n = ((OXDB[l]||{}).total) || 0;
 
@@ -27987,7 +29706,7 @@ function render(){
 
         + esc(l) + (n ? ' <span class="pill q">' + n + '</span>' : '') + '</button>';
 
-    }).join('') + '</div>';
+    }).join('') + '</div>');
 
 
 

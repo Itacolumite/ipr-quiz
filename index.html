@@ -7240,6 +7240,473 @@ body.dark .ci-pill.bad { background: #7f1d1d; border-color: #ef4444; color: #fee
 body.dark .ci-pill.now { border-color: #a5b4fc; color: #e0e7ff; }
 body.dark .ci-empty { background: #1e293b; border-color: #475569; color: #cbd5e1; }
 
+/* Global SRS Hub & Domain Home (body.domain-home) styles */
+
+body.domain-home #law-modebar,
+body.domain-home #science-modebar,
+body.domain-home #tabs,
+body.domain-home #science-tabs,
+body.domain-home #new-sel,
+body.domain-home #ch-sel,
+body.domain-home .meter,
+body.domain-home #score,
+body.domain-home #mnemonics-btn,
+body.domain-home #sci-hud-brand {
+  display: none !important;
+}
+body.domain-home #law-hud-brand {
+  display: flex !important;
+}
+body.domain-home .main {
+  max-width: 1040px !important;
+  width: 100%;
+  margin: 0 auto;
+  padding: 16px 14px 56px !important;
+}
+
+/* Updated 7-tab law modebar (dashboard promoted to [🏠 전체]) */
+#law-modebar {
+  grid-template-columns: repeat(7, minmax(0, 1fr)) !important;
+}
+@media (max-width: 860px) {
+  #law-modebar {
+    display: flex !important;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  #law-modebar .modebtn {
+    flex: 0 0 auto;
+    padding: 8px 12px;
+  }
+}
+
+/* Tighter top quick-switcher buttons on small phones so all 7 HUD controls fit on 1 row */
+@media (max-width: 480px) {
+  body.domain-home #law-hud-brand {
+    display: none !important;
+  }
+  .hud-btns {
+    gap: 4px !important;
+    flex-wrap: nowrap !important;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .hud-btns::-webkit-scrollbar {
+    display: none;
+  }
+  .hud-btn.domain-toggle-btn {
+    padding: 4px 6px !important;
+    font-size: 11px !important;
+    white-space: nowrap !important;
+    flex: 0 0 auto;
+    letter-spacing: -0.02em;
+  }
+  .hud-btns .hud-btn:not(.domain-toggle-btn) {
+    width: 26px !important;
+    min-width: 26px !important;
+    height: 26px !important;
+    padding: 0 !important;
+    font-size: 12px !important;
+    flex: 0 0 auto;
+  }
+}
+
+.srs-hub {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-sizing: border-box;
+}
+.srs-hub *, .srs-hub *::before, .srs-hub *::after {
+  box-sizing: border-box;
+}
+
+.srs-hero {
+  background: linear-gradient(135deg, #eff6ff 0%, #eef2ff 55%, #f8fafc 100%);
+  border: 1px solid #c7d2fe;
+  border-radius: 16px;
+  padding: 20px 18px;
+}
+.srs-hero-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.srs-dday-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #312e81;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+}
+.srs-today-date {
+  font-size: 12px;
+  font-weight: 700;
+  color: #475569;
+}
+.srs-hero-title {
+  margin: 10px 0 12px;
+  font-size: 20px;
+  font-weight: 900;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+}
+.srs-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.srs-kpi {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px 10px;
+  text-align: center;
+}
+.srs-kpi-num {
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1.1;
+  color: #0f172a;
+}
+.srs-kpi.due .srs-kpi-num { color: #b91c1c; }
+.srs-kpi.done .srs-kpi-num { color: #047857; }
+.srs-kpi.total .srs-kpi-num { color: #3730a3; }
+.srs-kpi-lbl {
+  margin-top: 4px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #475569;
+}
+.srs-cta-btn {
+  width: 100%;
+  appearance: none;
+  border: 1px solid #3730a3;
+  background: #4338ca;
+  color: #ffffff;
+  border-radius: 11px;
+  padding: 12px 14px;
+  font-size: 14px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.08s ease, background 0.15s ease;
+}
+.srs-cta-btn:hover { background: #3730a3; }
+
+.srs-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 15px 16px;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+}
+.srs-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.srs-card-head h2, .srs-domain-head h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 800;
+  color: #0f172a;
+}
+.srs-card-sub {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.srs-forecast {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  align-items: end;
+}
+.srs-fc-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.srs-fc-cnt {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #334155;
+}
+.srs-fc-col.today .srs-fc-cnt { color: #b91c1c; }
+.srs-fc-track {
+  width: 100%;
+  max-width: 34px;
+  height: 60px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: #f1f5f9;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.srs-fc-bar {
+  width: 100%;
+  background: #6366f1;
+  border-radius: 6px 6px 0 0;
+}
+.srs-fc-col.today .srs-fc-bar {
+  background: #dc2626;
+}
+.srs-fc-lbl {
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.srs-domain-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+@media (min-width: 900px) {
+  .srs-domain-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.srs-domain-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e2e8f0;
+}
+.srs-due-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+.srs-due-badge.hot {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.srs-mod-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px dashed #e2e8f0;
+}
+.srs-mod-row:last-of-type {
+  border-bottom: none;
+}
+.srs-mod-name {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.srs-mod-name span {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #1e293b;
+}
+.srs-mod-name small {
+  font-size: 11.5px;
+  color: #64748b;
+}
+.srs-meta-line {
+  font-size: 11.5px;
+  color: #64748b;
+  padding: 6px 0 2px;
+}
+
+.srs-row-btn {
+  flex-shrink: 0;
+  appearance: none;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #1e293b;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.srs-row-btn.due {
+  background: #fef2f2;
+  border-color: #fca5a5;
+  color: #991b1b;
+}
+.srs-row-btn.primary {
+  background: #4338ca;
+  border-color: #3730a3;
+  color: #ffffff;
+}
+
+.srs-quick-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+.srs-chip-btn {
+  appearance: none;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.srs-chip-btn:hover {
+  background: #e2e8f0;
+}
+
+.srs-prio-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+.srs-prio-row:last-child { border-bottom: none; }
+.srs-prio-rank {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: #eef2ff;
+  color: #3730a3;
+  font-size: 12px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.srs-prio-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.srs-prio-info strong {
+  font-size: 13.5px;
+  color: #0f172a;
+}
+.srs-prio-info small {
+  font-size: 11.5px;
+  color: #64748b;
+}
+
+.srs-guide summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 800;
+  color: #334155;
+}
+.srs-guide ul {
+  margin: 10px 0 0;
+  padding-left: 18px;
+  font-size: 12.5px;
+  color: #475569;
+  line-height: 1.65;
+}
+
+/* Dark mode */
+body.dark .srs-hero {
+  background: linear-gradient(135deg, #172554 0%, #1e1b4b 60%, #0f172a 100%);
+  border-color: #3730a3;
+}
+body.dark .srs-today-date,
+body.dark .srs-kpi-lbl,
+body.dark .srs-card-sub,
+body.dark .srs-fc-lbl,
+body.dark .srs-mod-name small,
+body.dark .srs-meta-line,
+body.dark .srs-prio-info small,
+body.dark .srs-guide ul {
+  color: #94a3b8;
+}
+body.dark .srs-hero-title,
+body.dark .srs-kpi-num,
+body.dark .srs-card-head h2,
+body.dark .srs-domain-head h2,
+body.dark .srs-mod-name span,
+body.dark .srs-prio-info strong,
+body.dark .srs-fc-cnt,
+body.dark .srs-guide summary {
+  color: #f1f5f9;
+}
+body.dark .srs-kpi,
+body.dark .srs-card {
+  background: #1a1e27;
+  border-color: #2a3040;
+}
+body.dark .srs-kpi.due .srs-kpi-num { color: #fca5a5; }
+body.dark .srs-kpi.done .srs-kpi-num { color: #6ee7b7; }
+body.dark .srs-kpi.total .srs-kpi-num { color: #a5b4fc; }
+body.dark .srs-fc-track { background: #0f172a; }
+body.dark .srs-fc-col.today .srs-fc-cnt { color: #fca5a5; }
+body.dark .srs-domain-head,
+body.dark .srs-mod-row,
+body.dark .srs-prio-row { border-color: #2a3040; }
+body.dark .srs-due-badge {
+  background: #232838;
+  color: #cbd5e1;
+}
+body.dark .srs-due-badge.hot {
+  background: #450a0a;
+  color: #fca5a5;
+}
+body.dark .srs-row-btn,
+body.dark .srs-chip-btn {
+  background: #232838;
+  border-color: #334155;
+  color: #e2e8f0;
+}
+body.dark .srs-row-btn.due {
+  background: #450a0a;
+  border-color: #991b1b;
+  color: #fca5a5;
+}
+body.dark .srs-row-btn.primary {
+  background: #4f46e5;
+  border-color: #4f46e5;
+  color: #ffffff;
+}
+body.dark .srs-prio-rank {
+  background: #1e1b4b;
+  color: #c7d2fe;
+}
+body.dark .srs-dday-pill {
+  background: #4f46e5;
+}
+body.dark .srs-hub code {
+  background: #0f172a;
+  padding: 1px 4px;
+  border-radius: 4px;
+  color: #c7d2fe;
+}
+
 /* Responsive HUD brand and button layout fix (prevent overlap on <= 680px) */
 .law-hud-brand, .sci-hud-brand { overflow: hidden; }
 .law-hud-brand .sci-brand-title, .sci-hud-brand .sci-brand-title { overflow: hidden; text-overflow: ellipsis; }
@@ -7482,6 +7949,7 @@ body.dark .ci-empty { background: #1e293b; border-color: #475569; color: #cbd5e1
   <div class="meter"><div id="prog"></div></div>
   <div class="score" id="score"></div>
   <div class="hud-btns">
+    <button id="home-quick-btn" class="hud-btn domain-toggle-btn" type="button" title="전 과목 통합 대시보드 (SM-2 복습 만기·진도)">🏠 전체</button>
     <button id="ipr-quick-btn" class="hud-btn domain-toggle-btn" type="button" title="산업재산권법(특허·상표·디자인)으로 전환">🏛️ 산재법</button>
     <button id="civil-quick-btn" class="hud-btn domain-toggle-btn" type="button" title="민법개론(13개년 2,513지문·1,193조문·전합판례)으로 전환">⚖️ 민법</button>
     <button id="domain-btn" class="hud-btn domain-toggle-btn" type="button" title="자연과학개론(22개년 878문항·핵심개념)으로 전환">🔬 자연과학</button>
@@ -7491,8 +7959,7 @@ body.dark .ci-empty { background: #1e293b; border-color: #475569; color: #cbd5e1
   </div>
 </header>
 <nav class="modebar" id="law-modebar" aria-label="법령 학습 모드">
-  <button id="mode-today" class="modebtn active" type="button">🎯 오늘 할 일</button>
-  <button id="mode-recall" class="modebtn" type="button">📒 조문 회독</button>
+  <button id="mode-recall" class="modebtn active" type="button">📒 조문 회독</button>
   <button id="mode-memo" class="modebtn" type="button">🧠 암기 문제</button>
   <button id="mode-browse" class="modebtn" type="button">📖 조문 열람</button>
   <button id="mode-exam" class="modebtn" type="button">📋 기출 정오</button>
@@ -8035,7 +8502,8 @@ body.dark .ci-empty { background: #1e293b; border-color: #475569; color: #cbd5e1
 
   var MODE_KEY='ipquiz.mode.v1';
 
-  var mode=loadJson(MODE_KEY,'today');
+  var mode=loadJson(MODE_KEY,'recall');
+  if(mode==='today') mode='recall';
 
   var browse=loadJson(BROWSE_KEY,{law:'특허법',art:null,open:{},q:'',minStar:0,view:'text',treeMode:'theme'});
 
@@ -8697,6 +9165,646 @@ body.dark .ci-empty { background: #1e293b; border-color: #475569; color: #cbd5e1
 
 
 
+/* Global SRS Hub (window.GlobalSrs) - SM-2 lite scheduler + site-wide dashboard
+ * Overlay index stored under ipquiz.srs.v1 so existing 10+ module stores stay untouched.
+ * Zero external network/chunk dependency: renders instantly from localStorage.
+ */
+(function () {
+  "use strict";
+
+  var SRS_KEY = "ipquiz.srs.v1";
+  var DEFAULT_EXAM_DATE = "2027-02-27";
+  var MAX_CAP_DAYS = 30;
+  var suppressChange = false;
+  var onChangeCb = null;
+
+  var MODULE_META = {
+    recall_cloze: { group: "ipr", label: "조문 빈칸 회독", icon: "📒" },
+    recall_ox: { group: "ipr", label: "개념 OX", icon: "⭕" },
+    recall_trap: { group: "ipr", label: "함정 30선", icon: "⚠️" },
+    ipr_ox: { group: "ipr", label: "기출 정오 · View 약점", icon: "📋" },
+    civil_ox: { group: "civil", label: "민법 기출 정오 OX", icon: "⚖️" },
+    sci_weak_ox: { group: "science", label: "지엽 2단계 OX", icon: "⚡" },
+    sci_mcq: { group: "science", label: "22개년 기출 5지선다", icon: "📝" }
+  };
+
+  function todayKst() {
+    try {
+      return new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10);
+    } catch (e) {
+      return "2026-12-28";
+    }
+  }
+
+  function kstDayOf(ts) {
+    try {
+      var n = Number(ts || 0);
+      if (!n) return todayKst();
+      return new Date(n + 9 * 3600 * 1000).toISOString().slice(0, 10);
+    } catch (e) {
+      return todayKst();
+    }
+  }
+
+  function addDays(iso, delta) {
+    try {
+      var d = new Date(iso + "T00:00:00Z");
+      d.setUTCDate(d.getUTCDate() + (delta || 0));
+      return d.toISOString().slice(0, 10);
+    } catch (e) {
+      return todayKst();
+    }
+  }
+
+  function daysUntil(iso) {
+    try {
+      var t1 = Date.parse(todayKst() + "T00:00:00Z");
+      var t2 = Date.parse((iso || DEFAULT_EXAM_DATE) + "T00:00:00Z");
+      var d = Math.ceil((t2 - t1) / 86400000);
+      return d > 0 ? d : 1;
+    } catch (e) {
+      return 30;
+    }
+  }
+
+  function safeReadJson(key, fallback) {
+    try {
+      var raw = window.localStorage.getItem(key);
+      if (!raw) return fallback;
+      var parsed = JSON.parse(raw);
+      return (parsed && typeof parsed === "object") ? parsed : fallback;
+    } catch (e) {
+      return fallback;
+    }
+  }
+
+  function getExamDate() {
+    var rec = safeReadJson("bepatRecall.v1", null);
+    if (rec && rec.settings && rec.settings.examDate && /^\d{4}-\d{2}-\d{2}$/.test(rec.settings.examDate)) {
+      return rec.settings.examDate;
+    }
+    return DEFAULT_EXAM_DATE;
+  }
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function defaultStore() {
+    return { v: 1, backfilled: false, items: {} };
+  }
+
+  function normalizeStore(raw) {
+    if (!raw || typeof raw !== "object") return defaultStore();
+    return {
+      v: 1,
+      backfilled: !!raw.backfilled,
+      items: (raw.items && typeof raw.items === "object") ? raw.items : {}
+    };
+  }
+
+  var store = normalizeStore(safeReadJson(SRS_KEY, null));
+
+  function saveStore() {
+    try {
+      window.localStorage.setItem(SRS_KEY, JSON.stringify(store));
+    } catch (e) {
+      // Ignore storage quota errors
+    }
+    if (!suppressChange && typeof onChangeCb === "function") {
+      try { onChangeCb(); } catch (e2) {}
+    }
+  }
+
+  function computeNext(prev, grade, examDate, baseDay) {
+    var today = baseDay || todayKst();
+    var cap = Math.max(1, Math.min(MAX_CAP_DAYS, daysUntil(examDate || getExamDate())));
+    var p = prev && typeof prev === "object" ? prev : {};
+    var reps = Number(p.reps || 0);
+    var iv = Number(p.iv || 0);
+    var ef = Number(p.ef || 2.5);
+    var lapsed = Number(p.lapsed || 0);
+    if (!isFinite(ef) || ef < 1.3) ef = 2.5;
+
+    if (grade === "again") {
+      reps = 0;
+      iv = 1;
+      ef = Math.max(1.3, Number((ef - 0.2).toFixed(2)));
+      lapsed += 1;
+    } else if (grade === "unsure") {
+      reps = Math.max(1, reps);
+      iv = reps <= 1 ? 1 : Math.min(cap, Math.max(2, Math.round(iv * 1.2)));
+      ef = Math.max(1.3, Number((ef - 0.1).toFixed(2)));
+    } else if (grade === "easy") {
+      reps += 1;
+      iv = reps === 1 ? 4 : Math.min(cap, Math.max(4, Math.round((iv || 1) * ef * 1.3)));
+      ef = Math.min(2.8, Number((ef + 0.1).toFixed(2)));
+    } else {
+      // good (확신 정답 / 알았음)
+      reps += 1;
+      if (reps === 1) iv = 1;
+      else if (reps === 2) iv = 3;
+      else if (reps === 3) iv = 7;
+      else iv = Math.round(iv * ef);
+      iv = Math.max(1, Math.min(cap, iv));
+    }
+
+    return {
+      reps: reps,
+      iv: iv,
+      ef: ef,
+      lapsed: lapsed,
+      last: today,
+      lastTs: Date.now(),
+      due: addDays(today, iv)
+    };
+  }
+
+  function record(id, moduleKey, grade, opts) {
+    if (!id || !moduleKey) return null;
+    var o = opts || {};
+    var prev = store.items[id] || null;
+    if (o.sameDayRetry && prev) {
+      // Learning-science guard: same-day retry after wrong/unsure keeps item due rather than inflating interval
+      return prev;
+    }
+    var next = computeNext(prev, grade, o.examDate || getExamDate(), o.baseDay);
+    next.m = moduleKey;
+    if (o.gradeLabel) next.g = o.gradeLabel;
+    else next.g = grade;
+    store.items[id] = next;
+    saveStore();
+    return next;
+  }
+
+  function getItem(id) {
+    return store.items[id] || null;
+  }
+
+  function isDue(id, today) {
+    var it = store.items[id];
+    if (!it || !it.due) return false;
+    return it.due <= (today || todayKst());
+  }
+
+  function classifyOxGrade(pick, answer, conf) {
+    if (pick !== answer) return "again";
+    if (conf === "unsure") return "unsure";
+    return "good";
+  }
+
+  function backfillFromExisting(opts) {
+    var force = !!(opts && opts.force);
+    if (store.backfilled && !force) return 0;
+    var today = todayKst();
+    var added = 0;
+
+    function putIfMissing(id, moduleKey, grade, lastDay, ts) {
+      if (!id || store.items[id]) return;
+      var day = lastDay || today;
+      var next;
+      if (grade === "again") {
+        // Unresolved wrong item -> due immediately today
+        next = {
+          m: moduleKey, g: "again", reps: 0, iv: 0, ef: 2.3,
+          lapsed: 1, last: day, lastTs: Number(ts || 0) || Date.now(), due: today
+        };
+      } else if (grade === "unsure") {
+        next = {
+          m: moduleKey, g: "unsure", reps: 1, iv: 1, ef: 2.4,
+          lapsed: 0, last: day, lastTs: Number(ts || 0) || Date.now(),
+          due: day < today ? today : addDays(day, 1)
+        };
+      } else {
+        next = {
+          m: moduleKey, g: "good", reps: 1, iv: 1, ef: 2.5,
+          lapsed: 0, last: day, lastTs: Number(ts || 0) || Date.now(),
+          due: addDays(day, 1)
+        };
+      }
+      store.items[id] = next;
+      added += 1;
+    }
+
+    // 1. bepatRecall.v1 (조문 회독: cloze, ox, trap)
+    var rec = safeReadJson("bepatRecall.v1", null);
+    if (rec && rec.cards) {
+      Object.keys(rec.cards).forEach(function (cid) {
+        var c = rec.cards[cid];
+        if (!c || !(c.seen > 0)) return;
+        var mk = cid.indexOf("-ox-") >= 0 || cid.indexOf("ox-") >= 0
+          ? "recall_ox"
+          : (cid.indexOf("trap-") >= 0 ? "recall_trap" : "recall_cloze");
+        var g = (c.againNextDay || c.lastResult === "again")
+          ? "again"
+          : (c.lastResult === "unsure" ? "unsure" : "good");
+        putIfMissing(cid, mk, g, c.lastSeen || today, 0);
+      });
+    }
+
+    // 2. ipquiz.ox.v1 (기출 정오 & View 약점 OX — answer 비교는 answer가 없어도 conf/retry/wrong 추정 없이 안전 처리)
+    // 정확 채점은 opts.oxAnswerLookup(id)가 주어지면 사용, 없으면 기존 저장소 기준 보수적 백필
+    var ox = safeReadJson("ipquiz.ox.v1", null);
+    if (ox && typeof ox === "object") {
+      Object.keys(ox).forEach(function (qid) {
+        var r = ox[qid];
+        if (!r || typeof r !== "object") return;
+        var mk = qid.indexOf("ox|민법|") === 0 ? "civil_ox" : "ipr_ox";
+        var day = kstDayOf(r.t);
+        var g = "good";
+        if (opts && typeof opts.oxAnswerLookup === "function") {
+          var ans = opts.oxAnswerLookup(qid);
+          if (ans === "O" || ans === "X") {
+            g = classifyOxGrade(r.pick, ans, r.conf);
+          } else if (r.conf === "unsure") {
+            g = "unsure";
+          }
+        } else if (r.conf === "unsure") {
+          g = "unsure";
+        }
+        putIfMissing(qid, mk, g, day, r.t);
+      });
+    }
+
+    // 3. ipquiz.science_log.v1 (자연과학 기출 5지선다)
+    var sci = safeReadJson("ipquiz.science_log.v1", null);
+    if (sci && typeof sci === "object") {
+      Object.keys(sci).forEach(function (qid) {
+        var r = sci[qid];
+        if (!r || typeof r !== "object") return;
+        var g = !r.correct ? "again" : (r.unsure ? "unsure" : "good");
+        putIfMissing(qid, "sci_mcq", g, kstDayOf(r.ts), r.ts);
+      });
+    }
+
+    // 4. ipquiz.sci_weak_ox.v1 (자연과학 지엽 2단계 OX)
+    var sw = safeReadJson("ipquiz.sci_weak_ox.v1", null);
+    if (sw && sw.records && typeof sw.records === "object") {
+      Object.keys(sw.records).forEach(function (qid) {
+        var r = sw.records[qid];
+        if (!r || typeof r !== "object") return;
+        var g = (!r.ok || r.corrOk === false) ? "again" : (r.conf === "unsure" ? "unsure" : "good");
+        putIfMissing(qid, "sci_weak_ox", g, kstDayOf(r.t), r.t);
+      });
+    }
+
+    store.backfilled = true;
+    suppressChange = true;
+    try { saveStore(); } finally { suppressChange = false; }
+    return added;
+  }
+
+  function reconcileOxAnswers(oxAnswerLookup) {
+    if (typeof oxAnswerLookup !== "function") return 0;
+    var ox = safeReadJson("ipquiz.ox.v1", null);
+    if (!ox || typeof ox !== "object") return 0;
+    var today = todayKst();
+    var changed = 0;
+    Object.keys(ox).forEach(function (qid) {
+      var r = ox[qid];
+      var it = store.items[qid];
+      if (!r || typeof r !== "object" || !it) return;
+      // Only reconcile items originally created by backfill (never override live SM-2 history with >= 2 reps or explicit non-backfill grade)
+      if (it.iv > 1 || it.reps > 1 || it.lapsed > 0) return;
+      var ans = oxAnswerLookup(qid);
+      if (ans !== "O" && ans !== "X") return;
+      var realGrade = classifyOxGrade(r.pick, ans, r.conf);
+      if (realGrade === "again" && it.g !== "again") {
+        it.g = "again";
+        it.reps = 0;
+        it.iv = 0;
+        it.ef = Math.max(1.3, Number(((it.ef || 2.5) - 0.2).toFixed(2)));
+        it.lapsed = 1;
+        it.due = today;
+        changed += 1;
+      }
+    });
+    if (changed > 0) {
+      suppressChange = true;
+      try { saveStore(); } finally { suppressChange = false; }
+    }
+    return changed;
+  }
+
+  function computeSummary() {
+    var today = todayKst();
+    var examDate = getExamDate();
+    var dLeft = daysUntil(examDate);
+
+    var byMod = {};
+    Object.keys(MODULE_META).forEach(function (k) {
+      byMod[k] = { key: k, total: 0, due: 0, overdue: 0, wrong: 0, unsure: 0, todayDone: 0, mastered: 0 };
+    });
+
+    var groups = {
+      ipr: { due: 0, wrong: 0, unsure: 0, total: 0, todayDone: 0 },
+      civil: { due: 0, wrong: 0, unsure: 0, total: 0, todayDone: 0 },
+      science: { due: 0, wrong: 0, unsure: 0, total: 0, todayDone: 0 }
+    };
+
+    var forecast = [];
+    var forecastIdx = {};
+    for (var f = 0; f < 7; f++) {
+      var dayIso = addDays(today, f);
+      forecast.push({ day: dayIso, label: f === 0 ? "오늘" : (f === 1 ? "내일" : "+" + f + "일"), count: 0 });
+      forecastIdx[dayIso] = f;
+    }
+
+    var totalDue = 0;
+    var totalDoneToday = 0;
+    var totalTracked = 0;
+
+    Object.keys(store.items).forEach(function (id) {
+      var it = store.items[id];
+      if (!it || !it.m || !byMod[it.m]) return;
+      var st = byMod[it.m];
+      var grp = groups[MODULE_META[it.m].group];
+      st.total += 1;
+      grp.total += 1;
+      totalTracked += 1;
+
+      if (it.last === today) {
+        st.todayDone += 1;
+        grp.todayDone += 1;
+        totalDoneToday += 1;
+      }
+      if (it.g === "again") {
+        st.wrong += 1;
+        grp.wrong += 1;
+      } else if (it.g === "unsure") {
+        st.unsure += 1;
+        grp.unsure += 1;
+      } else if (it.reps >= 2) {
+        st.mastered += 1;
+      }
+
+      if (it.due && it.due <= today) {
+        st.due += 1;
+        grp.due += 1;
+        totalDue += 1;
+        if (it.due < today) st.overdue += 1;
+        forecast[0].count += 1;
+      } else if (it.due && forecastIdx[it.due] !== undefined) {
+        forecast[forecastIdx[it.due]].count += 1;
+      }
+    });
+
+    // Extra localStorage counts (instant, zero chunk load)
+    var memoLaw = safeReadJson("ipquiz.memo_drill.v1", null);
+    var memoLawSolved = (memoLaw && memoLaw.drills && typeof memoLaw.drills === "object")
+      ? Object.keys(memoLaw.drills).length : 0;
+    var memoSci = safeReadJson("ipquiz.sci_memo_drill.v1", null);
+    var memoSciSolved = (memoSci && memoSci.drills && typeof memoSci.drills === "object")
+      ? Object.keys(memoSci.drills).length : 0;
+    var pDrill = safeReadJson("ipquiz.pdrill_log.v1", {});
+    var pBuild = safeReadJson("ipquiz.pbuild_log.v1", {});
+    var cBuild = safeReadJson("ipquiz.chem_build.v1", null);
+    var cInter = safeReadJson("ipquiz.chem_interactive.v1", null);
+    var chemBuildCnt = (cBuild && cBuild.logs && typeof cBuild.logs === "object")
+      ? Object.keys(cBuild.logs).length : (cBuild && typeof cBuild === "object" ? Object.keys(cBuild).length : 0);
+    var chemInterCnt = (cInter && cInter.logs && typeof cInter.logs === "object")
+      ? Object.keys(cInter.logs).length : 0;
+
+    return {
+      today: today,
+      examDate: examDate,
+      daysLeft: dLeft,
+      totalDue: totalDue,
+      totalDoneToday: totalDoneToday,
+      totalTracked: totalTracked,
+      byMod: byMod,
+      groups: groups,
+      forecast: forecast,
+      extra: {
+        memoLawSolved: memoLawSolved,
+        memoSciSolved: memoSciSolved,
+        physDrillSolved: Object.keys(pDrill || {}).length + Object.keys(pBuild || {}).length,
+        chemExtraSolved: chemBuildCnt + chemInterCnt
+      }
+    };
+  }
+
+  function renderHub(container, actions) {
+    if (!container) return;
+    var act = actions || {};
+    var sum = computeSummary();
+    var m = sum.byMod;
+    var g = sum.groups;
+
+    // Pick top priority queue across all domains
+    var priorityList = [
+      { key: "ipr_ox", title: "산재법 기출·View 약점", due: m.ipr_ox.due, wrong: m.ipr_ox.wrong, icon: "📋", action: "ipr-ox-wrong" },
+      { key: "recall_cloze", title: "조문 회독 (빈칸)", due: m.recall_cloze.due + m.recall_trap.due, wrong: m.recall_cloze.wrong + m.recall_trap.wrong, icon: "📒", action: "ipr-recall" },
+      { key: "recall_ox", title: "개념 OX (3법 통합)", due: m.recall_ox.due, wrong: m.recall_ox.wrong, icon: "⭕", action: "ipr-recall-ox" },
+      { key: "civil_ox", title: "민법 기출 정오 OX", due: m.civil_ox.due, wrong: m.civil_ox.wrong, icon: "⚖️", action: "civil-ox-wrong" },
+      { key: "sci_weak_ox", title: "자연과학 지엽 2단계 OX", due: m.sci_weak_ox.due, wrong: m.sci_weak_ox.wrong, icon: "⚡", action: "sci-weak-ox" },
+      { key: "sci_mcq", title: "자연과학 22개년 기출", due: m.sci_mcq.due, wrong: m.sci_mcq.wrong, icon: "📝", action: "sci-mcq-wrong" }
+    ];
+    var ranked = priorityList.slice().sort(function (a, b) {
+      return (b.due - a.due) || (b.wrong - a.wrong);
+    });
+    var topTarget = ranked[0];
+
+    var maxForecast = 1;
+    sum.forecast.forEach(function (f) { if (f.count > maxForecast) maxForecast = f.count; });
+
+    var html = '<div class="srs-hub">';
+
+    // 1. Hero summary card
+    html += '<section class="srs-hero">';
+    html += '<div class="srs-hero-top">';
+    html += '<span class="srs-dday-pill">1차 D-' + sum.daysLeft + ' · ' + esc(sum.examDate) + '</span>';
+    html += '<span class="srs-today-date">' + esc(sum.today) + '</span>';
+    html += '</div>';
+    html += '<h1 class="srs-hero-title">전 과목 복습 대시보드</h1>';
+    html += '<div class="srs-kpi-grid">';
+    html += '<div class="srs-kpi due"><div class="srs-kpi-num">' + sum.totalDue + '</div><div class="srs-kpi-lbl">오늘 복습 만기</div></div>';
+    html += '<div class="srs-kpi done"><div class="srs-kpi-num">' + sum.totalDoneToday + '</div><div class="srs-kpi-lbl">오늘 학습</div></div>';
+    html += '<div class="srs-kpi total"><div class="srs-kpi-num">' + sum.totalTracked + '</div><div class="srs-kpi-lbl">추적 카드</div></div>';
+    html += '</div>';
+    if (topTarget && (topTarget.due > 0 || topTarget.wrong > 0)) {
+      html += '<button type="button" class="srs-cta-btn" data-srs-go="' + esc(topTarget.action) + '">'
+        + topTarget.icon + ' 최우선 복습 시작: ' + esc(topTarget.title) + ' (' + (topTarget.due || topTarget.wrong) + '건) →</button>';
+    } else {
+      html += '<button type="button" class="srs-cta-btn" data-srs-go="ipr-recall">📒 조문 회독 이어하기 →</button>';
+    }
+    html += '</section>';
+
+    // 2. 7-day SM-2 review forecast
+    html += '<section class="srs-card">';
+    html += '<div class="srs-card-head"><h2>📅 7일 복습 만기 예보 (SM-2 lite)</h2><span class="srs-card-sub">시험일 상한 캡</span></div>';
+    html += '<div class="srs-forecast">';
+    sum.forecast.forEach(function (f, idx) {
+      var h = f.count > 0 ? Math.max(10, Math.round((f.count / maxForecast) * 58)) : 4;
+      html += '<div class="srs-fc-col' + (idx === 0 && f.count > 0 ? ' today' : '') + '">';
+      html += '<div class="srs-fc-cnt">' + f.count + '</div>';
+      html += '<div class="srs-fc-track"><div class="srs-fc-bar" style="height:' + h + 'px"></div></div>';
+      html += '<div class="srs-fc-lbl">' + esc(f.label) + '</div>';
+      html += '</div>';
+    });
+    html += '</div></section>';
+
+    // 3. Domain Hub Cards (Anki-style overview, zero chunk preload)
+    html += '<div class="srs-domain-grid">';
+
+    // --- 산업재산권법 ---
+    html += '<section class="srs-card srs-domain ipr">';
+    html += '<div class="srs-domain-head"><h2>🏛️ 산업재산권법</h2><span class="srs-due-badge' + (g.ipr.due ? ' hot' : '') + '">만기 ' + g.ipr.due + '</span></div>';
+    html += renderModRow("📒 조문 빈칸 · 함정", m.recall_cloze.due + m.recall_trap.due, m.recall_cloze.wrong + m.recall_trap.wrong, m.recall_cloze.total + m.recall_trap.total, "ipr-recall");
+    html += renderModRow("⭕ 개념 OX (3법 통합)", m.recall_ox.due, m.recall_ox.wrong, m.recall_ox.total, "ipr-recall-ox");
+    html += renderModRow("📋 기출 정오 · View 약점", m.ipr_ox.due, m.ipr_ox.wrong, m.ipr_ox.total, "ipr-ox-wrong");
+    html += '<div class="srs-quick-links">'
+      + '<button type="button" class="srs-chip-btn" data-srs-go="ipr-view-weak">📌 View 약점 OX</button>'
+      + '<button type="button" class="srs-chip-btn" data-srs-go="ipr-memo">🧠 암기표 (' + sum.extra.memoLawSolved + '표)</button>'
+      + '<button type="button" class="srs-chip-btn" data-srs-go="ipr-browse">📖 조문 열람</button>'
+      + '<button type="button" class="srs-chip-btn" data-srs-go="ipr-matrix">📊 약점 진단</button>'
+      + '</div>';
+    html += '</section>';
+
+    // --- 민법개론 ---
+    html += '<section class="srs-card srs-domain civil">';
+    html += '<div class="srs-domain-head"><h2>⚖️ 민법개론</h2><span class="srs-due-badge' + (g.civil.due ? ' hot' : '') + '">만기 ' + g.civil.due + '</span></div>';
+    html += renderModRow("📋 민법 기출 정오 OX", m.civil_ox.due, m.civil_ox.wrong, m.civil_ox.total, "civil-ox-wrong");
+    html += '<div class="srs-meta-line">오늘 학습 ' + g.civil.todayDone + '건 · 오답 ' + g.civil.wrong + ' · 애매 ' + g.civil.unsure + '</div>';
+    html += '<div class="srs-quick-links">'
+      + '<button type="button" class="srs-chip-btn" data-srs-go="civil-exam">📝 최신 기출 풀기</button>'
+      + '<button type="button" class="srs-chip-btn" data-srs-go="civil-browse">📖 민법 조문</button>'
+      + '<button type="button" class="srs-chip-btn" data-srs-go="civil-cases">⚖️ 전합 판례</button>'
+      + '<button type="button" class="srs-chip-btn" data-srs-go="civil-matrix">📊 약점 진단</button>'
+      + '</div>';
+    html += '</section>';
+
+    // --- 자연과학개론 ---
+    html += '<section class="srs-card srs-domain science">';
+    html += '<div class="srs-domain-head"><h2>🔬 자연과학개론</h2><span class="srs-due-badge' + (g.science.due ? ' hot' : '') + '">만기 ' + g.science.due + '</span></div>';
+    html += renderModRow("⚡ 지엽 2단계 OX", m.sci_weak_ox.due, m.sci_weak_ox.wrong, m.sci_weak_ox.total, "sci-weak-ox");
+    html += renderModRow("📝 22개년 기출 5지선다", m.sci_mcq.due, m.sci_mcq.wrong, m.sci_mcq.total, "sci-mcq-wrong");
+    html += '<div class="srs-meta-line">물리 드릴 ' + sum.extra.physDrillSolved + '건 · 화학 드릴 ' + sum.extra.chemExtraSolved + '건 · 대조표 ' + sum.extra.memoSciSolved + '표</div>';
+    html += '<div class="srs-quick-links">'
+      + '<button type="button" class="srs-chip-btn" data-srs-go="sci-phys-drill">⚛️ 물리 공식·함정</button>'
+      + '<button type="button" class="srs-chip-btn" data-srs-go="sci-chem-drill">🧪 화학 공식·도해</button>'
+      + '<button type="button" class="srs-chip-btn" data-srs-go="sci-bio-weak">🧬 생물 지엽</button>'
+      + '<button type="button" class="srs-chip-btn" data-srs-go="sci-earth-weak">🌍 지구 지엽</button>'
+      + '</div>';
+    html += '</section>';
+
+    html += '</div>'; // srs-domain-grid
+
+    // 4. Priority Review Top 3
+    var dueTop = ranked.filter(function (x) { return x.due > 0 || x.wrong > 0; }).slice(0, 3);
+    if (dueTop.length) {
+      html += '<section class="srs-card">';
+      html += '<div class="srs-card-head"><h2>🎯 우선 복습 큐 TOP ' + dueTop.length + '</h2><span class="srs-card-sub">만기·오답 순</span></div>';
+      dueTop.forEach(function (t, i) {
+        html += '<div class="srs-prio-row">'
+          + '<span class="srs-prio-rank">' + (i + 1) + '</span>'
+          + '<div class="srs-prio-info"><strong>' + t.icon + ' ' + esc(t.title) + '</strong>'
+          + '<small>만기 ' + t.due + '건 · 오답 ' + t.wrong + '건</small></div>'
+          + '<button type="button" class="srs-row-btn primary" data-srs-go="' + esc(t.action) + '">시작 →</button>'
+          + '</div>';
+      });
+      html += '</section>';
+    }
+
+    // 5. Collapsible SM-2 explanation
+    html += '<details class="srs-card srs-guide"><summary>ℹ️ SM-2 lite 복습 주기 기준</summary>'
+      + '<ul>'
+      + '<li><b>오답 (Again)</b>: 다음 날(+1일) 복습 만기 · 당일 재시도는 중간 재출제로만 처리</li>'
+      + '<li><b>애매 정답 (Hard)</b>: 1일 → 1.2배(최대 30일, 시험일 상한 캡)</li>'
+      + '<li><b>확신 정답 (Good)</b>: 1일 → 3일 → 7일 → 이전 간격 × ef (최대 30일, 시험일 상한 캡)</li>'
+      + '<li>기존 기록(<code>ipquiz.ox.v1</code>, <code>bepatRecall.v1</code>, 과학 기록)은 그대로 보존되며, <code>ipquiz.srs.v1</code>에 복습 일정만 얹어 Firebase와 함께 동기화됩니다.</li>'
+      + '</ul></details>';
+
+    html += '</div>';
+    container.innerHTML = html;
+
+    if (typeof act.onNavigate === "function") {
+      container.querySelectorAll("[data-srs-go]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          act.onNavigate(btn.getAttribute("data-srs-go"));
+        });
+      });
+    }
+  }
+
+  function renderModRow(label, due, wrong, total, action) {
+    return '<div class="srs-mod-row">'
+      + '<div class="srs-mod-name"><span>' + esc(label) + '</span>'
+      + '<small>누적 ' + total + (wrong ? ' · 오답 ' + wrong : '') + '</small></div>'
+      + '<button type="button" class="srs-row-btn' + (due > 0 ? ' due' : '') + '" data-srs-go="' + esc(action) + '">'
+      + (due > 0 ? ('만기 ' + due + ' →') : '열기 →')
+      + '</button></div>';
+  }
+
+  function exportData() {
+    return store;
+  }
+
+  function importData(incoming, isMerge) {
+    if (!incoming || typeof incoming !== "object") return 0;
+    var inc = normalizeStore(incoming);
+    var changed = 0;
+    if (!isMerge) {
+      store = inc;
+      changed = Object.keys(store.items).length;
+    } else {
+      Object.keys(inc.items).forEach(function (id) {
+        var r = inc.items[id];
+        if (!r || typeof r !== "object") return;
+        var l = store.items[id];
+        if (!l) {
+          store.items[id] = Object.assign({}, r);
+          changed += 1;
+          return;
+        }
+        var rTs = Number(r.lastTs || 0);
+        var lTs = Number(l.lastTs || 0);
+        var rNewer = rTs > lTs || (rTs === lTs && String(r.last || "") > String(l.last || ""));
+        if (rNewer) {
+          store.items[id] = Object.assign({}, l, r, {
+            lapsed: Math.max(Number(l.lapsed || 0), Number(r.lapsed || 0))
+          });
+          changed += 1;
+        }
+      });
+      if (inc.backfilled) store.backfilled = true;
+    }
+    suppressChange = !!isMerge;
+    try { saveStore(); } finally { suppressChange = false; }
+    return changed;
+  }
+
+  function setOnChange(fn) {
+    onChangeCb = fn;
+  }
+
+  function reloadFromStorage() {
+    store = normalizeStore(safeReadJson(SRS_KEY, null));
+  }
+
+  window.GlobalSrs = {
+    STORAGE_KEY: SRS_KEY,
+    computeNext: computeNext,
+    record: record,
+    getItem: getItem,
+    isDue: isDue,
+    classifyOxGrade: classifyOxGrade,
+    backfillFromExisting: backfillFromExisting,
+    reconcileOxAnswers: reconcileOxAnswers,
+    computeSummary: computeSummary,
+    renderHub: renderHub,
+    exportData: exportData,
+    importData: importData,
+    setOnChange: setOnChange,
+    reloadFromStorage: reloadFromStorage
+  };
+})();
+
+
 // ==========================================
 // NATURAL SCIENCE CLIENT MODULE (OMR Single-Question & Wide Split View)
 // ==========================================
@@ -8718,7 +9826,8 @@ var SCI_ACCENTS = {
 };
 
 var DOMAIN_KEY = 'ipquiz.domain_mode.v1';
-var domainMode = loadJson(DOMAIN_KEY, 'law'); // 'law' | 'science'
+var domainMode = loadJson(DOMAIN_KEY, 'home'); // 'home' | 'law' | 'science'
+if(domainMode !== 'home' && domainMode !== 'law' && domainMode !== 'science') domainMode = 'home';
 
 var SCI_LOG_KEY = 'ipquiz.science_log.v1';
 var sciLog = loadJson(SCI_LOG_KEY, {}); // { [qid]: { pick: 1~5, correct: bool, ts: 12345 } }
@@ -9028,6 +10137,18 @@ function getConceptById(subj, cid){
 }
 
 // ── DOMAIN & SUBJECT QUICK SWITCHER SETUP ──
+var homeQuickBtn = document.getElementById('home-quick-btn');
+if(homeQuickBtn){
+  homeQuickBtn.addEventListener('click', function(){
+    clearSciTimers();
+    resetSciWrongSnap();
+    domainMode = 'home';
+    saveJson(DOMAIN_KEY, domainMode);
+    render();
+    window.scrollTo(0, 0);
+  });
+}
+
 var domainBtn = document.getElementById('domain-btn');
 if(domainBtn){
   domainBtn.addEventListener('click', function(){
@@ -9162,15 +10283,17 @@ function renderScienceTabs(){
 // ── SCIENCE MAIN RENDER DISPATCHER ──
 function renderScienceMode(){
   clearSciTimers();
+  var homeQuickBtn = document.getElementById('home-quick-btn');
   var domainBtn = document.getElementById('domain-btn');
   var iprQuickBtn = document.getElementById('ipr-quick-btn');
   var civilQuickBtn = document.getElementById('civil-quick-btn');
+  if(homeQuickBtn) homeQuickBtn.classList.remove('active-domain');
   if(domainBtn) domainBtn.classList.add('active-domain');
   if(iprQuickBtn) iprQuickBtn.classList.remove('active-domain');
   if(civilQuickBtn) civilQuickBtn.classList.remove('active-domain');
 
   document.body.classList.add('domain-science');
-  document.body.classList.remove('domain-law', 'browse', 'cases', 'matrix', 'today', 'has-art');
+  document.body.classList.remove('domain-home', 'domain-law', 'browse', 'cases', 'matrix', 'today', 'has-art');
 
   if(sciState.subj === SCI_DRILL_SUBJ){
     sciState.subj = '물리';
@@ -9880,7 +11003,8 @@ function bindSciCardEvents(container, subj, qs, isWrongTab){
       // retry 필드에만 남기고, 다른 날 다시 맞혔을 때만 새 기록으로 덮어써 오답 노트에서 빠지게 한다.
       var nowTs = Date.now(), prevRec = sciLog[qid];
       var pendingUnsure = !!sciPendingUnsure[qid];
-      if(prevRec && !prevRec.correct && isCorrect && sciKstDay(prevRec.ts) === sciKstDay(nowTs)){
+      var isSameDayRetry = !!(prevRec && !prevRec.correct && isCorrect && sciKstDay(prevRec.ts) === sciKstDay(nowTs));
+      if(isSameDayRetry){
         prevRec.retry = { pick: choiceNum, correct: true, ts: nowTs };
         if(pendingUnsure) prevRec.unsure = true;
       } else {
@@ -9890,6 +11014,10 @@ function bindSciCardEvents(container, subj, qs, isWrongTab){
           ts: nowTs
         };
         if(pendingUnsure) sciLog[qid].unsure = true;
+      }
+      if(window.GlobalSrs && window.GlobalSrs.record){
+        var sciGrade = !isCorrect ? 'again' : (pendingUnsure ? 'unsure' : 'good');
+        window.GlobalSrs.record(qid, 'sci_mcq', sciGrade, { sameDayRetry: isSameDayRetry });
       }
       delete sciPendingUnsure[qid];
       delete sciRetrying[qid];
@@ -13055,7 +14183,7 @@ document.addEventListener('keydown', function(e){
         newCards.push(c);
         return;
       }
-      var needsReview = !!rec.againNextDay || rec.lastResult === "again" || (rec.lastResult === "unsure" && c.kind !== "ox");
+      var needsReview = !!rec.againNextDay || rec.lastResult === "again" || (rec.lastResult === "unsure" && c.kind !== "ox") || !!(window.GlobalSrs && window.GlobalSrs.isDue && window.GlobalSrs.isDue(c.id));
       if (needsReview) dueWrong.push(c);
     });
     dueWrong.sort(function (a, b) {
@@ -13373,6 +14501,7 @@ document.addEventListener('keydown', function(e){
       }
     }
 
+    var isSameSessionRetry = !!(session.againIds && session.againIds[card.id]);
     if (grade === "again") {
       rec.againNextDay = true;
       if (!session.againIds[card.id]) {
@@ -13391,6 +14520,11 @@ document.addEventListener('keydown', function(e){
     }
 
     session.results.push({ cardId: card.id, grade: grade, wrong: cardHadWrong });
+    if (window.GlobalSrs && window.GlobalSrs.record) {
+      var srsMod = card.kind === "ox" ? "recall_ox" : (card.kind === "trap" ? "recall_trap" : "recall_cloze");
+      var srsGrade = grade === "again" ? "again" : (grade === "unsure" ? "unsure" : "good");
+      window.GlobalSrs.record(card.id, srsMod, srsGrade, { baseDay: todayKst(), examDate: state.settings.examDate, sameDayRetry: isSameSessionRetry });
+    }
     saveState();
 
     session.idx += 1;
@@ -17980,10 +19114,15 @@ document.addEventListener('keydown', function(e){
       corrPick: corrPick || null,
       t: nowTs
     };
-    if (prev && isWeakRecord(prev) && ok && conf === "sure" && corrOk !== false && kstDay(prev.t) === kstDay(nowTs)) {
+    var isSameDayRetry = !!(prev && isWeakRecord(prev) && ok && conf === "sure" && corrOk !== false && kstDay(prev.t) === kstDay(nowTs));
+    if (isSameDayRetry) {
       prev.retry = entry;
     } else {
       oxState.records[item.id] = entry;
+    }
+    if (window.GlobalSrs && window.GlobalSrs.record) {
+      var swGrade = (!ok || corrOk === false) ? "again" : (conf === "unsure" ? "unsure" : "good");
+      window.GlobalSrs.record(item.id, "sci_weak_ox", swGrade, { sameDayRetry: isSameDayRetry });
     }
     delete pendingCorr[item.id];
     delete retryingMap[item.id];
@@ -19243,6 +20382,11 @@ if (window.MemoDrill && window.MemoDrill.init) {
     }
   });
 }
+if (window.GlobalSrs && window.GlobalSrs.setOnChange) {
+  window.GlobalSrs.setOnChange(function () {
+    if (typeof syncSchedulePush === 'function') syncSchedulePush();
+  });
+}
 
 var prevRecallMode = null;
 if (window.RecallMode && window.RecallMode.init) {
@@ -19293,6 +20437,7 @@ function renderArchive() {
   var chunkLoaded = {};
   var chunkPromises = {};
   var chunkRenderToken = 0;
+  var pendingRecallOxLimit = 0;
 
   function hydrateChunk(key, data){
     if(key === 'ox-ipr' || key === 'ox-civil'){
@@ -19302,6 +20447,9 @@ function renderArchive() {
         }
         applyCustomLinks();
         if(typeof rebuildCaseToOx === 'function') rebuildCaseToOx();
+        if(window.GlobalSrs && window.GlobalSrs.reconcileOxAnswers){
+          window.GlobalSrs.reconcileOxAnswers(function(id){ var it = findOxItem(id); return it ? it.a : null; });
+        }
       }
       return;
     }
@@ -19388,6 +20536,7 @@ function renderArchive() {
 
   function requiredChunksForCurrentView(){
     if(!CHUNK_MANIFEST || !CHUNK_MANIFEST.chunks) return [];
+    if(domainMode === 'home') return [];
     if(domainMode === 'science'){
       return ['science-data', 'principle-drill-data', 'science-weak-ox-data', 'science-memo-drill-data', 'chem-eq-builds-data', 'chem-interactive-data'];
     }
@@ -19413,7 +20562,14 @@ function renderArchive() {
       + '<div style="margin-top:6px;font-size:12px;font-weight:500;color:var(--ink-muted,#525b6c)">최초 1회만 다운로드하며 이후 오프라인으로 캐시됩니다.</div>'
       + '</div>';
     Promise.all(missing.map(loadChunk)).then(function(){
-      if(myToken === chunkRenderToken) render();
+      if(myToken === chunkRenderToken){
+        render();
+        if(pendingRecallOxLimit && domainMode === 'law' && mode === 'recall' && window.RecallMode && window.RecallMode.startConceptOx){
+          var lim = pendingRecallOxLimit;
+          pendingRecallOxLimit = 0;
+          window.RecallMode.startConceptOx(lim);
+        }
+      }
     }).catch(function(err){
       if(myToken !== chunkRenderToken) return;
       area.innerHTML = '<div role="alert" style="padding:28px 20px;text-align:center;border-radius:12px;background:var(--surface,#fff);border:1px solid var(--line,#e2e8f0);color:var(--ink,#1e293b);font-size:14px">'
@@ -19427,30 +20583,148 @@ function renderArchive() {
     return true;
   }
 
+function handleSrsNavigate(action){
+  if(typeof clearSciTimers === 'function') clearSciTimers();
+  if(typeof resetSciWrongSnap === 'function') resetSciWrongSnap();
+  if(typeof resetExamSnap === 'function') resetExamSnap();
+  if(action === 'ipr-recall'){
+    domainMode = 'law'; saveJson(DOMAIN_KEY, domainMode);
+    if(window.RecallMode && window.RecallMode.goHome) window.RecallMode.goHome();
+    mode = 'recall'; render(); window.scrollTo(0, 0); return;
+  }
+  if(action === 'ipr-recall-ox'){
+    domainMode = 'law'; saveJson(DOMAIN_KEY, domainMode);
+    mode = 'recall';
+    pendingRecallOxLimit = 20;
+    render();
+    if(pendingRecallOxLimit && (!CHUNK_MANIFEST || !CHUNK_MANIFEST.chunks || chunkLoaded['recall-data'])){
+      var lim0 = pendingRecallOxLimit;
+      pendingRecallOxLimit = 0;
+      if(window.RecallMode && window.RecallMode.startConceptOx) window.RecallMode.startConceptOx(lim0);
+    }
+    window.scrollTo(0, 0); return;
+  }
+  if(action === 'ipr-ox-wrong'){
+    domainMode = 'law'; saveJson(DOMAIN_KEY, domainMode);
+    mode = 'exam'; delete exam.case; delete exam.matrixDrill;
+    if(exam.law === '민법') exam.law = '특허법';
+    exam.round = 'wrong'; exam.filter = 'all'; exam.idx = 0; saveJson(EXAM_KEY, exam);
+    render(); window.scrollTo(0, 0); return;
+  }
+  if(action === 'ipr-view-weak'){
+    domainMode = 'law'; saveJson(DOMAIN_KEY, domainMode);
+    mode = 'exam'; delete exam.case; delete exam.matrixDrill;
+    if(exam.law === '민법') exam.law = '특허법';
+    exam.round = 'view_weak'; exam.filter = 'all'; exam.idx = 0; saveJson(EXAM_KEY, exam);
+    render(); window.scrollTo(0, 0); return;
+  }
+  if(action === 'ipr-memo'){
+    domainMode = 'law'; saveJson(DOMAIN_KEY, domainMode);
+    if(window.MemoDrill && window.MemoDrill.goHome) window.MemoDrill.goHome();
+    mode = 'memo'; render(); window.scrollTo(0, 0); return;
+  }
+  if(action === 'ipr-browse'){
+    domainMode = 'law'; saveJson(DOMAIN_KEY, domainMode);
+    if(browse.law === '민법'){ browse.law = '특허법'; browse.art = null; saveBrowse(); }
+    mode = 'browse'; render(); window.scrollTo(0, 0); return;
+  }
+  if(action === 'ipr-matrix'){
+    domainMode = 'law'; saveJson(DOMAIN_KEY, domainMode);
+    if(matrixState.law === '민법'){ matrixState.law = '특허법'; saveJson(MATRIX_KEY, matrixState); }
+    mode = 'matrix'; render(); window.scrollTo(0, 0); return;
+  }
+  if(action === 'civil-ox-wrong' || action === 'civil-exam'){
+    domainMode = 'law'; saveJson(DOMAIN_KEY, domainMode);
+    mode = 'exam'; delete exam.case; delete exam.matrixDrill;
+    exam.law = '민법'; exam.round = (action === 'civil-ox-wrong' ? 'wrong' : null);
+    exam.filter = 'all'; exam.part = ''; exam.idx = 0; saveJson(EXAM_KEY, exam);
+    render(); window.scrollTo(0, 0); return;
+  }
+  if(action === 'civil-browse'){
+    domainMode = 'law'; saveJson(DOMAIN_KEY, domainMode);
+    browse.law = '민법'; browse.art = null; saveBrowse();
+    mode = 'browse'; render(); window.scrollTo(0, 0); return;
+  }
+  if(action === 'civil-cases'){
+    domainMode = 'law'; saveJson(DOMAIN_KEY, domainMode);
+    casesFilter.court = '민법'; saveJson(CASES_FILTER_KEY, casesFilter);
+    mode = 'cases'; render(); window.scrollTo(0, 0); return;
+  }
+  if(action === 'civil-matrix'){
+    domainMode = 'law'; saveJson(DOMAIN_KEY, domainMode);
+    matrixState.law = '민법'; saveJson(MATRIX_KEY, matrixState);
+    mode = 'matrix'; render(); window.scrollTo(0, 0); return;
+  }
+  if(action === 'sci-weak-ox' || action === 'sci-bio-weak' || action === 'sci-earth-weak'){
+    domainMode = 'science'; saveJson(DOMAIN_KEY, domainMode);
+    if(typeof sciState !== 'undefined'){
+      sciState.subj = action === 'sci-earth-weak' ? '지구과학' : '생물';
+      sciState.tab = 'drill';
+      saveJson(SCI_STATE_KEY, sciState);
+    }
+    render(); window.scrollTo(0, 0); return;
+  }
+  if(action === 'sci-mcq-wrong'){
+    domainMode = 'science'; saveJson(DOMAIN_KEY, domainMode);
+    if(typeof sciState !== 'undefined'){ sciState.tab = 'wrong'; saveJson(SCI_STATE_KEY, sciState); }
+    render(); window.scrollTo(0, 0); return;
+  }
+  if(action === 'sci-phys-drill'){
+    domainMode = 'science'; saveJson(DOMAIN_KEY, domainMode);
+    if(typeof sciState !== 'undefined'){ sciState.subj = '물리'; sciState.tab = 'drill'; saveJson(SCI_STATE_KEY, sciState); }
+    render(); window.scrollTo(0, 0); return;
+  }
+  if(action === 'sci-chem-drill'){
+    domainMode = 'science'; saveJson(DOMAIN_KEY, domainMode);
+    if(typeof sciState !== 'undefined'){ sciState.subj = '화학'; sciState.tab = 'drill'; saveJson(SCI_STATE_KEY, sciState); }
+    render(); window.scrollTo(0, 0); return;
+  }
+}
+
 function render(){
+  var homeQuickBtn = document.getElementById('home-quick-btn');
   var domainBtn = document.getElementById('domain-btn');
   var iprQuickBtn = document.getElementById('ipr-quick-btn');
   var civilQuickBtn = document.getElementById('civil-quick-btn');
+  var isHomeActive = (domainMode === 'home');
   var isCivilActive = (domainMode === 'law') && (
     (mode === 'exam' && exam.law === '민법') ||
     (mode === 'browse' && browse.law === '민법') ||
     (mode === 'matrix' && matrixState.law === '민법') ||
     (mode === 'cases' && casesFilter.court === '민법')
   );
+  if(homeQuickBtn) homeQuickBtn.classList.toggle('active-domain', isHomeActive);
   if(domainBtn) domainBtn.classList.toggle('active-domain', domainMode === 'science');
   if(iprQuickBtn) iprQuickBtn.classList.toggle('active-domain', domainMode === 'law' && !isCivilActive);
   if(civilQuickBtn) civilQuickBtn.classList.toggle('active-domain', isCivilActive);
   var lawBrandTitle = document.getElementById('law-brand-title');
   var lawBrandBadge = document.getElementById('law-brand-badge');
   if(lawBrandTitle){
-    lawBrandTitle.textContent = isCivilActive ? '⚖️ 민법개론' : '🏛️ 산업재산권법';
+    lawBrandTitle.textContent = isHomeActive ? '🏠 변리사 1차 통합 허브' : (isCivilActive ? '⚖️ 민법개론' : '🏛️ 산업재산권법');
   }
   if(lawBrandBadge){
-    lawBrandBadge.textContent = isCivilActive ? '13개년 2,513지문 · 1,193조문' : '특허·상표·디자인 조문·기출';
+    lawBrandBadge.textContent = isHomeActive ? ('전 과목 SM-2 복습') : (isCivilActive ? '13개년 2,513지문 · 1,193조문' : '특허·상표·디자인 조문·기출');
   }
 
+  document.body.classList.toggle('domain-home', isHomeActive);
   document.body.classList.toggle('domain-science', domainMode === 'science');
   document.body.classList.toggle('domain-law', domainMode === 'law');
+
+  if(isHomeActive){
+    if(prevRecallMode==='recall'&&window.RecallMode&&window.RecallMode.unmount) window.RecallMode.unmount();
+    if(prevRecallMode==='memo'&&window.MemoDrill&&window.MemoDrill.unmount) window.MemoDrill.unmount();
+    prevRecallMode = 'home';
+    document.body.classList.remove('browse', 'cases', 'matrix', 'today', 'recall', 'memo', 'archive', 'has-art');
+    if(window.GlobalSrs){
+      window.GlobalSrs.backfillFromExisting({
+        oxAnswerLookup: function(id){ var it = (typeof findOxItem==='function') ? findOxItem(id) : null; return it ? it.a : null; }
+      });
+      var sumNow = window.GlobalSrs.computeSummary();
+      if(lawBrandBadge) lawBrandBadge.textContent = 'D-' + sumNow.daysLeft + ' · 만기 ' + sumNow.totalDue + '건';
+      window.GlobalSrs.renderHub(area, { onNavigate: handleSrsNavigate });
+    }
+    return;
+  }
 
   if(domainMode === 'science'){
     if(typeof resetExamSnap === 'function') resetExamSnap();
@@ -19490,7 +20764,6 @@ function render(){
 
     document.body.classList.toggle('has-art',mode==='browse'&&!!browse.art);
 
-    document.getElementById('mode-today').classList.toggle('active',mode==='today');
 
     var mrBtn=document.getElementById('mode-recall');
     if(mrBtn)mrBtn.classList.toggle('active',mode==='recall');
@@ -20603,11 +21876,9 @@ function render(){
     var btnGoToday=document.getElementById('btn-go-today');
 
     if(btnGoToday) btnGoToday.addEventListener('click',function(){
-
-      mode='today';
-
+      domainMode='home';
+      saveJson(DOMAIN_KEY,domainMode);
       render();
-
     });
 
   }
@@ -20719,21 +21990,17 @@ function render(){
     var revGoToday=document.getElementById('rev-go-today');
 
     if(revGoToday)revGoToday.addEventListener('click',function(){
-
-      mode='today';
-
+      domainMode='home';
+      saveJson(DOMAIN_KEY,domainMode);
       render();
-
     });
 
     var doneGoToday=document.getElementById('done-go-today');
 
     if(doneGoToday)doneGoToday.addEventListener('click',function(){
-
-      mode='today';
-
+      domainMode='home';
+      saveJson(DOMAIN_KEY,domainMode);
       render();
-
     });
 
     var moreNew=document.getElementById('more-new');
@@ -21118,6 +22385,8 @@ function render(){
 
       today: (typeof getTodayState==='function'?getTodayState():null),
 
+      srs: (window.GlobalSrs&&window.GlobalSrs.exportData?window.GlobalSrs.exportData():null),
+
       bepatRecall: (window.RecallMode&&window.RecallMode.exportData?window.RecallMode.exportData():null),
 
       memoDrill: (window.MemoDrill&&window.MemoDrill.exportData?window.MemoDrill.exportData():null),
@@ -21370,7 +22639,7 @@ function render(){
 
       .then(function(remote){
 
-        var got=0,gotOx=0,gotSci=0,gotPd=0,gotPb=0,gotToday=0,gotRecall=0,gotMemo=0,gotSciWeak=0;
+        var got=0,gotOx=0,gotSci=0,gotPd=0,gotPb=0,gotToday=0,gotRecall=0,gotMemo=0,gotSciWeak=0,gotSrs=0;
 
         if(remote&&typeof remote==='object'){
 
@@ -21480,6 +22749,12 @@ function render(){
 
           }
 
+          if(remote.srs&&typeof remote.srs==='object'&&window.GlobalSrs&&window.GlobalSrs.importData){
+
+            try{gotSrs=window.GlobalSrs.importData(remote.srs,true)||0;}catch(e){}
+
+          }
+
           if(remote.memoDrill&&typeof remote.memoDrill==='object'&&window.MemoDrill&&window.MemoDrill.importData){
 
             try{if(window.MemoDrill.importData(remote.memoDrill,true))gotMemo=1;}catch(e){}
@@ -21528,7 +22803,7 @@ function render(){
 
           if(!res.ok)throw new Error('올리기 실패 ('+res.status+')');
 
-          return {got:got,gotOx:gotOx,gotSci:gotSci,gotPd:gotPd,gotPb:gotPb,gotToday:gotToday,gotRecall:gotRecall,gotMemo:gotMemo,gotSciWeak:gotSciWeak};
+          return {got:got,gotOx:gotOx,gotSci:gotSci,gotPd:gotPd,gotPb:gotPb,gotToday:gotToday,gotRecall:gotRecall,gotMemo:gotMemo,gotSciWeak:gotSciWeak,gotSrs:gotSrs};
 
         });
 
@@ -21546,7 +22821,7 @@ function render(){
 
           +' · 내려받아 합친 기록 '+r.got+'개'+(r.gotOx?' (정오 '+r.gotOx+'개)':'')+(recCnt?' (회독 '+recCnt+'건)':'')+(r.gotMemo?' (암기표)':'')+(extra?' (과학/물리 '+extra+'개)':''));
 
-        if(r.got||r.gotOx||extra||r.gotToday||recCnt||r.gotMemo){
+        if(r.got||r.gotOx||extra||r.gotToday||recCnt||r.gotMemo||r.gotSrs){
 
           updateDataSummary();
 
@@ -21771,6 +23046,12 @@ function render(){
       if(backup.bepatRecall&&typeof backup.bepatRecall==='object'&&window.RecallMode&&window.RecallMode.importData){
 
         window.RecallMode.importData(backup.bepatRecall,isMerge);
+
+      }
+
+      if(backup.srs&&typeof backup.srs==='object'&&window.GlobalSrs&&window.GlobalSrs.importData){
+
+        window.GlobalSrs.importData(backup.srs,isMerge);
 
       }
 
@@ -23582,10 +24863,16 @@ function render(){
     var prevWeak=!!(prev&&item&&(prev.pick!==item.a||prev.conf==='unsure'));
     var rec={pick:pick,t:now};
     if(conf==='sure'||conf==='unsure') rec.conf=conf;
-    if(prevWeak&&item&&pick===item.a&&kstDayOf(prev.t)===kstDayOf(now)){
+    var isSameDayRetry = !!(prevWeak&&item&&pick===item.a&&kstDayOf(prev.t)===kstDayOf(now));
+    if(isSameDayRetry){
       prev.retry=rec;
     }else{
       oxLog[id]=rec;
+    }
+    if(window.GlobalSrs&&item){
+      var srsMod = String(id||'').indexOf('ox|민법|')===0 ? 'civil_ox' : 'ipr_ox';
+      var srsGrade = window.GlobalSrs.classifyOxGrade(pick, item.a, conf);
+      window.GlobalSrs.record(id, srsMod, srsGrade, { sameDayRetry: isSameDayRetry });
     }
   }
 
@@ -28798,7 +30085,6 @@ function render(){
 
 
 
-  document.getElementById('mode-today').addEventListener('click',function(){mode='today';render();});
 
   var mrModeBtn=document.getElementById('mode-recall');
   if(mrModeBtn)mrModeBtn.addEventListener('click',function(){

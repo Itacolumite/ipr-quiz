@@ -8648,9 +8648,15 @@ if (!sciState.shown || sciState.shown < 20) sciState.shown = 20;
 if (!sciState.viewMode) sciState.viewMode = 'single';
 if (typeof sciState.qIdx !== 'number' || sciState.qIdx < 0) sciState.qIdx = 0;
 if (typeof sciState.wrongIdx !== 'number' || sciState.wrongIdx < 0) sciState.wrongIdx = 0;
-if (sciState.tab === 'pdrill') {
-  sciState.subj = SCI_DRILL_SUBJ;
-  sciState.tab = 'mcq';
+if (sciState.tab === 'pdrill' || sciState.subj === SCI_DRILL_SUBJ) {
+  var wasDrillSubj = (sciState.subj === SCI_DRILL_SUBJ);
+  var prevTab = sciState.tab;
+  sciState.subj = '물리';
+  if (wasDrillSubj && (prevTab === 'wrong' || prevTab === 'stats' || prevTab === 'concept')) {
+    sciState.tab = prevTab;
+  } else {
+    sciState.tab = 'drill';
+  }
   saveJson(SCI_STATE_KEY, sciState);
 }
 
@@ -9007,8 +9013,8 @@ if(civilQuickBtn){
     btn.addEventListener('click', function(){
       clearSciTimers();
       resetSciWrongSnap();
-      if(t === 'drill' && sciState.subj !== '화학' && sciState.subj !== '생물' && sciState.subj !== '지구과학'){
-        sciState.subj = '생물';
+      if(t === 'drill' && SCI_SUBJECTS.indexOf(sciState.subj) < 0){
+        sciState.subj = '물리';
       }
       sciState.tab = t;
       saveJson(SCI_STATE_KEY, sciState);
@@ -9021,28 +9027,13 @@ if(civilQuickBtn){
 // ── SCIENCE SUBJECT TABS ──
 function renderScienceTabs(){
   var html = '';
-  var icons = { '물리': '⚛️', '물리_연습': '✏️', '화학': '🧪', '생물': '🧬', '지구과학': '🌍' };
-  var hasDrill = (typeof PDRILL !== 'undefined' && PDRILL && Array.isArray(PDRILL.questions));
-  var tabItems = [
-    {
-      key: '물리',
-      label: (typeof pdUi === 'function' && pdUi('tab_exam_label')) || '물리 기출',
-      total: (SCIENCE['물리'] && SCIENCE['물리'].total) || 0
-    }
-  ];
-  if(hasDrill){
-    tabItems.push({
-      key: SCI_DRILL_SUBJ,
-      label: (typeof pdUi === 'function' && pdUi('tab_drill_label')) || '물리 연습문제',
-      total: PDRILL.questions.length
-    });
-  }
-  ['화학', '생물', '지구과학'].forEach(function(s){
-    tabItems.push({
+  var icons = { '물리': '⚛️', '화학': '🧪', '생물': '🧬', '지구과학': '🌍' };
+  var tabItems = SCI_SUBJECTS.map(function(s){
+    return {
       key: s,
       label: s,
       total: (SCIENCE[s] && SCIENCE[s].total) || 0
-    });
+    };
   });
   tabItems.forEach(function(item){
     var active = (sciState.subj === item.key) ? ' active' : '';
@@ -9060,12 +9051,6 @@ function renderScienceTabs(){
       resetSciWrongSnap();
       var nextSubj = this.getAttribute('data-sci-subj');
       sciState.subj = nextSubj;
-      if(nextSubj === SCI_DRILL_SUBJ && (sciState.tab === 'concept' || sciState.tab === 'drill')){
-        sciState.tab = 'mcq';
-      }
-      if(nextSubj === '물리' && sciState.tab === 'drill'){
-        sciState.tab = 'mcq';
-      }
       sciState.chFilter = 'all';
       sciState.conceptIdFilter = '';
       sciState.shown = 20;
@@ -9091,6 +9076,11 @@ function renderScienceMode(){
   document.body.classList.add('domain-science');
   document.body.classList.remove('domain-law', 'browse', 'cases', 'matrix', 'today', 'has-art');
 
+  if(sciState.subj === SCI_DRILL_SUBJ){
+    sciState.subj = '물리';
+    if(sciState.tab === 'mcq') sciState.tab = 'drill';
+  }
+
   var accentColor = SCI_ACCENTS[sciState.subj] || '#2563EB';
   document.documentElement.style.setProperty('--accent', accentColor);
 
@@ -9100,29 +9090,24 @@ function renderScienceMode(){
   });
   var drillBtn = document.getElementById('sci-mode-drill');
   if(drillBtn){
-    drillBtn.textContent = (sciState.subj === '화학') ? '📐 공식·함정' : '🧠 지엽 암기';
+    drillBtn.textContent = (sciState.subj === '물리' || sciState.subj === '화학') ? '📐 공식·함정' : '🧠 지엽 암기';
   }
 
   renderScienceTabs();
 
-  if(sciState.tab === 'drill' && typeof window.ScienceWeak !== 'undefined' && window.ScienceWeak.render){
-    if(sciState.subj !== '화학' && sciState.subj !== '생물' && sciState.subj !== '지구과학'){
-      sciState.subj = '생물';
-    }
-    window.ScienceWeak.render(area, sciState.subj);
-  } else if(sciState.subj === SCI_DRILL_SUBJ && typeof renderPrincipleDrill === 'function'){
-    if(sciState.tab === 'wrong'){
-      renderPrincipleDrill(true);
-    } else if(sciState.tab === 'concept'){
-      renderSciConcepts();
-    } else if(sciState.tab === 'stats'){
-      renderSciStats();
+  if(sciState.tab === 'drill'){
+    if(sciState.subj === '물리' && typeof renderPrincipleDrill === 'function'){
+      renderPrincipleDrill(false);
+    } else if(typeof window.ScienceWeak !== 'undefined' && window.ScienceWeak.render){
+      if(sciState.subj !== '화학' && sciState.subj !== '생물' && sciState.subj !== '지구과학'){
+        sciState.subj = '생물';
+      }
+      window.ScienceWeak.render(area, sciState.subj);
     } else {
       sciState.tab = 'mcq';
-      renderPrincipleDrill(false);
+      renderSciMcq();
     }
   } else {
-    if(sciState.subj === SCI_DRILL_SUBJ) sciState.subj = '물리';
     if(sciState.tab === 'mcq'){
       renderSciMcq();
     } else if(sciState.tab === 'concept'){
@@ -9931,6 +9916,7 @@ document.addEventListener('keydown', function(e){
   if(domainMode !== 'science') return;
   if(sciState.subj === SCI_DRILL_SUBJ) return;
   if(sciState.tab !== 'mcq' && sciState.tab !== 'wrong') return;
+  if(sciState.tab === 'wrong' && sciWrongSubTab !== 'mcq') return;
   if(sciState.viewMode !== 'single') return;
   if(e.metaKey || e.ctrlKey || e.altKey) return;
   var tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : '';
@@ -10104,16 +10090,20 @@ function renderSciConcepts(){
 }
 
 // ── 3. 오답 노트 (WRONG) ──
-var sciWrongSubTab = 'mcq'; // 'mcq' | 'weak_ox' | 'chem_build' | 'chem_interactive'
+var sciWrongSubTab = 'mcq'; // 'mcq' | 'phys_drill' | 'weak_ox' | 'chem_build' | 'chem_interactive'
 function renderSciWrong(){
   var subj = sciState.subj;
+  var isPhys = (subj === '물리') && typeof renderPrincipleDrill === 'function';
   var isChem = (subj === '화학');
   var hasWeakSubj = (isChem || subj === '생물' || subj === '지구과학') && typeof window.ScienceWeak !== 'undefined';
-  if(!hasWeakSubj) sciWrongSubTab = 'mcq';
+  if(!hasWeakSubj && !isPhys) sciWrongSubTab = 'mcq';
+  if(isPhys && sciWrongSubTab !== 'mcq' && sciWrongSubTab !== 'phys_drill') sciWrongSubTab = 'mcq';
+  if(!isPhys && sciWrongSubTab === 'phys_drill') sciWrongSubTab = 'mcq';
   if(!isChem && (sciWrongSubTab === 'chem_build' || sciWrongSubTab === 'chem_interactive')) sciWrongSubTab = 'mcq';
   var weakOxCnt = hasWeakSubj ? window.ScienceWeak.countWrongOx(subj) : 0;
   var chemBuildCnt = (isChem && hasWeakSubj && window.ScienceWeak.countWrongBuild) ? window.ScienceWeak.countWrongBuild() : 0;
   var chemCiCnt = (isChem && window.ChemInteractive && window.ChemInteractive.countWrong) ? window.ChemInteractive.countWrong() : 0;
+  var physDrillCnt = (isPhys && typeof countPdWrong === 'function') ? countPdWrong() : 0;
 
   var snap = getSciWrongSnapshotQs(subj);
   var wrongQs = snap.wrongQs;
@@ -10124,7 +10114,12 @@ function renderSciWrong(){
   if(sciState.wrongIdx < 0) sciState.wrongIdx = 0;
 
   var html = '';
-  if(hasWeakSubj){
+  if(isPhys){
+    html += '<div class="sw-wrong-subbar">';
+    html += '  <button type="button" class="sw-sub-btn' + (sciWrongSubTab === 'mcq' ? ' active' : '') + '" data-sci-wsub="mcq">📝 기출 오답 (' + liveWrongCount + ')</button>';
+    html += '  <button type="button" class="sw-sub-btn' + (sciWrongSubTab === 'phys_drill' ? ' active' : '') + '" data-sci-wsub="phys_drill">📐 공식·원리 오답 (' + physDrillCnt + ')</button>';
+    html += '</div>';
+  } else if(hasWeakSubj){
     html += '<div class="sw-wrong-subbar">';
     html += '  <button type="button" class="sw-sub-btn' + (sciWrongSubTab === 'mcq' ? ' active' : '') + '" data-sci-wsub="mcq">📝 기출 오답 (' + liveWrongCount + ')</button>';
     if(isChem){
@@ -10133,6 +10128,19 @@ function renderSciWrong(){
     }
     html += '  <button type="button" class="sw-sub-btn' + (sciWrongSubTab === 'weak_ox' ? ' active' : '') + '" data-sci-wsub="weak_ox">' + (isChem ? '⚡ 함정 OX 오답·애매 (' : '🧠 지엽 OX 오답·애매 (') + weakOxCnt + ')</button>';
     html += '</div>';
+  }
+  if(isPhys && sciWrongSubTab === 'phys_drill'){
+    html += '<div id="sci-wrong-weak-root"></div>';
+    area.innerHTML = html;
+    area.querySelectorAll('[data-sci-wsub]').forEach(function(b){
+      b.addEventListener('click', function(){
+        sciWrongSubTab = this.getAttribute('data-sci-wsub');
+        renderSciWrong();
+      });
+    });
+    var pdRoot = document.getElementById('sci-wrong-weak-root');
+    if(pdRoot) renderPrincipleDrill(true, pdRoot);
+    return;
   }
   if(hasWeakSubj && sciWrongSubTab === 'chem_interactive' && window.ChemInteractive && window.ChemInteractive.renderWrong){
     html += '<div id="sci-wrong-weak-root"></div>';
@@ -11551,10 +11559,24 @@ function pbGo(newIdx, isWrongMode){
   window.scrollTo(0, 0);
 }
 
-function renderPrincipleDrill(isWrongMode){
+function countPdWrong(){
+  if(!PDRILL) return 0;
+  var c = (PDRILL.questions || []).filter(function(q){
+    var rec = pdLog[q.id];
+    return !!(rec && !rec.correct);
+  }).length;
+  var b = (PDRILL.builds || []).filter(function(item){
+    var rec = pbLog[item.id];
+    return !!(rec && !rec.correct);
+  }).length;
+  return c + b;
+}
+
+function renderPrincipleDrill(isWrongMode, hostEl){
   isWrongMode = !!isWrongMode;
+  var host = hostEl || area;
   if(!PDRILL){
-    area.innerHTML = '<div class="sci-empty">principle drill data is missing</div>';
+    host.innerHTML = '<div class="sci-empty">principle drill data is missing</div>';
     return;
   }
   if(isWrongMode && !pdLastWasWrong){
@@ -11666,8 +11688,8 @@ function renderPrincipleDrill(isWrongMode){
       h += '</div>';
     }
 
-    area.innerHTML = h;
-    pdRenderMath(area);
+    host.innerHTML = h;
+    pdRenderMath(host);
     bindSubmodeTabs();
 
     var bUnitSel = document.getElementById('pb-unit-filter');
@@ -11719,8 +11741,8 @@ function renderPrincipleDrill(isWrongMode){
     });
     var bGoDrill = document.getElementById('pb-go-drill');
     if(bGoDrill) bGoDrill.addEventListener('click', function(){
-      if(PD_SUBJ_KEY) sciState.subj = PD_SUBJ_KEY;
-      sciState.tab = 'mcq';
+      sciState.subj = '물리';
+      sciState.tab = 'drill';
       saveJson(SCI_STATE_KEY, sciState);
       render();
       window.scrollTo(0, 0);
@@ -11888,8 +11910,8 @@ function renderPrincipleDrill(isWrongMode){
     h += '</div>';
   }
 
-  area.innerHTML = h;
-  pdRenderMath(area);
+  host.innerHTML = h;
+  pdRenderMath(host);
   bindSubmodeTabs();
 
   // Top bar bindings (normal mode)
@@ -11945,8 +11967,8 @@ function renderPrincipleDrill(isWrongMode){
   });
   var goDrill = document.getElementById('pd-go-drill');
   if(goDrill) goDrill.addEventListener('click', function(){
-    if(PD_SUBJ_KEY) sciState.subj = PD_SUBJ_KEY;
-    sciState.tab = 'mcq';
+    sciState.subj = '물리';
+    sciState.tab = 'drill';
     saveJson(SCI_STATE_KEY, sciState);
     render();
     window.scrollTo(0, 0);
@@ -12093,8 +12115,8 @@ function bindPdStatsEvents(container){
         pdState.onlyOpen = false;
         pdBuildOrder();
       }
-      if(PD_SUBJ_KEY) sciState.subj = PD_SUBJ_KEY;
-      sciState.tab = 'mcq';
+      sciState.subj = '물리';
+      sciState.tab = 'drill';
       saveJson(SCI_STATE_KEY, sciState);
       render();
       window.scrollTo(0, 0);
@@ -12104,13 +12126,15 @@ function bindPdStatsEvents(container){
 
 document.addEventListener('keydown', function(e){
   if(domainMode !== 'science' || !PDRILL) return;
-  if(!PD_SUBJ_KEY || sciState.subj !== PD_SUBJ_KEY) return;
-  if(sciState.tab !== 'mcq' && sciState.tab !== 'wrong') return;
+  if(sciState.subj !== '물리') return;
+  var isDrillActive = (sciState.tab === 'drill');
+  var isWrongDrillActive = (sciState.tab === 'wrong' && typeof sciWrongSubTab !== 'undefined' && sciWrongSubTab === 'phys_drill');
+  if(!isDrillActive && !isWrongDrillActive) return;
   if(e.metaKey || e.ctrlKey || e.altKey) return;
   var tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : '';
   if(tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
 
-  var isWrongMode = (sciState.tab === 'wrong');
+  var isWrongMode = isWrongDrillActive;
 
   if(pdState.submode === 'build'){
     var bIds = isWrongMode ? pbCurrentWrongIds : pdState.buildOrder;

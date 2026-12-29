@@ -9271,9 +9271,9 @@ body.dark .cvc-list-row { border-bottom-color: #1e293b; }
 
       syncSchedulePush();
 
-      if(mode==='exam')renderExam();
+      if(getLawViewMode()==='exam')renderExam();
 
-      else if(mode==='browse')paintDetail();
+      else if(getLawViewMode()==='browse')paintDetail();
 
     }
 
@@ -10871,6 +10871,11 @@ if(civilQuickBtn){
       } else if(ct === 'exam'){
         delete exam.case;
         delete exam.matrixDrill;
+        if(exam.law !== '민법' || exam.round === 'view_weak'){
+          exam.round = null;
+          exam.part = '';
+          exam.idx = 0;
+        }
         exam.law = '민법';
         saveJson(EXAM_KEY, exam);
       } else if(ct === 'browse'){
@@ -22319,6 +22324,10 @@ function handleSrsNavigate(action){
   }
 }
 
+function getLawViewMode(){
+  return (domainMode === 'civil') ? civilTab : mode;
+}
+
 function setLawViewMode(targetMode){
   if(domainMode === 'civil'){
     civilTab = targetMode;
@@ -23871,7 +23880,7 @@ function render(){
 
     }
 
-    if(mode==='recall'||mode==='archive')return;
+    if(domainMode==='civil'||mode==='recall'||mode==='archive')return;
 
     if(e.key==='?'){e.preventDefault();toggleHelp();return;}
 
@@ -27728,6 +27737,7 @@ function render(){
 
     var db=OXDB[exam.law]||{},rounds=Object.keys(db.byRound||{}).map(Number).sort(function(a,b){return b-a;});
 
+    if(exam.law==='민법'&&exam.round==='view_weak') exam.round=rounds[0]||null;
     if(exam.round!=='fav'&&exam.round!=='note'&&exam.round!=='wrong'&&exam.round!=='unsure'&&exam.round!=='view_weak'&&(exam.round===null||rounds.indexOf(exam.round)<0))exam.round=rounds[0]||null;
     if((exam.round==='wrong'||exam.round==='unsure') && (exam.filter==='todo'||exam.filter==='wrong'||exam.filter==='unsure')) exam.filter='all';
     if((exam.round==='fav'&&exam.filter==='fav') || (exam.round==='note'&&exam.filter==='note')) exam.filter='all';
@@ -28445,7 +28455,7 @@ function render(){
 
     area.addEventListener('click',function(e){
 
-      if(mode!=='exam')return;
+      if(getLawViewMode()!=='exam')return;
 
       var viewBtn = e.target.closest('[data-exam-view]');
 
@@ -29355,7 +29365,7 @@ function render(){
 
     area.addEventListener('input', function(e){
 
-      if(mode !== 'cases') return;
+      if(getLawViewMode() !== 'cases') return;
 
       if(e.target.id === 'cases-search-input'){
 
@@ -29373,7 +29383,7 @@ function render(){
 
     area.addEventListener('click', function(e){
 
-      if(mode !== 'cases') return;
+      if(getLawViewMode() !== 'cases') return;
 
       if(e.target.id === 'cases-clear-btn'){
 
@@ -30378,7 +30388,7 @@ function render(){
 
     area.addEventListener('click', function(e){
 
-      if(mode !== 'matrix') return;
+      if(getLawViewMode() !== 'matrix') return;
 
 
 
